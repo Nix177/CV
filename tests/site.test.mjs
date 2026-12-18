@@ -128,3 +128,24 @@ test("Current employment is retrieved for HIS and job questions in all three lan
     assert.match(prompt,/Université de Fribourg/)
   }
 })
+
+test("Fact cards load in all languages, with a working aggregate and seen filter",async()=>{
+  const {default:handler}=await import("../api/ff-batch.js")
+  const combined=JSON.parse(read("public/ff-dataset.json")).items
+  for (const lang of ["fr","en","de"]) {
+    const local=JSON.parse(read("public/ff-dataset."+lang+".json"))
+    assert.equal(combined.filter(c=>c.lang===lang).length,local.length)
+    async function batch(seen="") {
+      let cards
+      await handler({query:{lang,count:"3",seed:"12",seen}},{
+        setHeader(){},status(code){assert.equal(code,200);return this},json(data){cards=data}
+      })
+      return cards
+    }
+    const cards=await batch()
+    assert.equal(cards.length,3)
+    assert.ok(cards.every(c=>local.some(item=>c.claim===item.claim)))
+    const fresh=await batch(cards[0].id)
+    assert.ok(fresh.every(c=>c.id!==cards[0].id))
+  }
+})

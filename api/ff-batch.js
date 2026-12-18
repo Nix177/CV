@@ -4,7 +4,6 @@ export const config = { runtime: 'nodejs' };
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import url from 'node:url';
 
 const DEFAULT_COUNT = 24;
 
@@ -44,20 +43,11 @@ function getQuery(req) {
   }
 }
 
-// -------- dataset loader --------
-// On lit public/ff-dataset.json (dataset combiné FR/EN/DE ; chaque item a {lang,claim,explain,source})
-async function loadDataset() {
-  try {
-    const modPath = url.fileURLToPath(import.meta.url);
-    const repoRoot = path.dirname(path.dirname(modPath));
-    const filePath = path.join(repoRoot, 'public', 'ff-dataset.json');
-    const raw = await fs.readFile(filePath, 'utf8');
-    const data = JSON.parse(raw);
-    const items = Array.isArray(data?.items) ? data.items : (Array.isArray(data) ? data : []);
-    return items;
-  } catch {
-    return [];
-  }
+// Load one of the same three checked-in sources as the browser.
+async function loadDataset(lang) {
+  if (!["fr","en","de"].includes(lang)) return [];
+  const dataset = path.join(process.cwd(), "public", "ff-dataset."+lang+".json");
+  return JSON.parse(await fs.readFile(dataset,"utf8"));
 }
 
 export default async function handler(req, res) {
@@ -75,16 +65,15 @@ export default async function handler(req, res) {
       seenCsv ? seenCsv.split(',').map(s => s.trim()).filter(Boolean) : []
     );
 
-    const all = await loadDataset();
-    // filtre par langue
-    let pool = all.filter(it => (it.lang || 'fr').slice(0,2).toLowerCase() === lang);
+    let pool = await loadDataset(lang);
 
-    // exclusion par shortHash(id) OU shortHash(claim) pour être compatible avec le front
+    // Accept the returned ID as well as the hash used by older versions.
     if (seenSet.size) {
       pool = pool.filter(it => {
-        const sid = shortHash(it.id || '');
+        const id = it.id || shortHash(it.claim+'|'+it.source);
+        const sid = shortHash(id);
         const sc  = shortHash(it.claim || '');
-        return !seenSet.has(sid) && !seenSet.has(sc);
+        return !seenSet.has(id) && !seenSet.has(sid) && !seenSet.has(sc);
       });
     }
 
@@ -99,7 +88,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json(out);
   } catch {
-    // jamais 500 : on renvoie un tableau vide
-    return res.status(200).json([]);
+    res.setHeader("Cache-Control","no-store");
+    return res.status(503).json({error:"Fact cards unavailable"});
   }
 }
