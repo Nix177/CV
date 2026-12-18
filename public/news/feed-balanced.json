@@ -10,7 +10,6 @@
     "analysisFailed": true,
     "usedLLM": false,
     "useOpenAIEnv": true,
-    "hasOpenAIKey": true,
     "minPublish": 12,
     "weightsUsed": {
       "research": 35,
@@ -101,9 +100,6 @@
       "source": "Journal of Computer Assisted Learning (Wiley)",
       "published": "2026-12-18T03:16:43.000Z",
       "score": 50,
-      "summary_en": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "summary_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "resume_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -112,7 +108,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://www.google.com/s2/favicons?domain=onlinelibrary.wiley.com&sz=128"
+      "analysis": "source",
+      "snippet": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027."
     },
     {
       "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
@@ -120,9 +117,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-17T18:59:19.000Z",
       "score": 50,
-      "summary_en": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel",
-      "summary_fr": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel",
-      "resume_fr": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -131,7 +125,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel"
     },
     {
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
@@ -139,9 +134,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-17T18:56:28.000Z",
       "score": 70,
-      "summary_en": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action",
-      "summary_fr": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action",
-      "resume_fr": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -150,7 +142,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Robot imitation learning performance depends critically on the quality of demonstration data. Even successful demonstrations may omit action-relevant information, an aspect of data quality that remains underexplored in robot data curation. We introduce FOCUS, an information-theoretic framework for quantifying observability in offline robot demonstrations, defined as the extent to which policy observations contain the action-relevant information needed to determine an appropriate action. Our key idea is to test whether an auxiliary observation provides information about the demonstration action"
     },
     {
       "title": "WAMology: What Matters in World Action Modeling",
@@ -158,9 +151,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-17T18:47:30.000Z",
       "score": 70,
-      "summary_en": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint v",
-      "summary_fr": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint v",
-      "resume_fr": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint v",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -169,7 +159,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "World action models (WAMs) jointly predict future video and actions, typically building on pretrained language-conditioned video models to yield generalist robot policies. Because WAMs are expensive to train, their numerous design choices remain largely under-studied, and new models often inherit them from prior work. We perform a large-scale study of WAMs, training over 200 policies and running over 3 million closed-loop trials on four benchmarks: LIBERO-based suites, RoboDojo, RoboLab, and MolmoSpaces. We first disentangle the three components that define WAMs: video pretraining, the joint v"
     },
     {
       "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
@@ -177,9 +168,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-17T18:44:06.000Z",
       "score": 85,
-      "summary_en": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a",
-      "summary_fr": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a",
-      "resume_fr": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -188,7 +176,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a"
     },
     {
       "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
@@ -196,9 +185,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-17T18:34:37.000Z",
       "score": 70,
-      "summary_en": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances d",
-      "summary_fr": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances d",
-      "resume_fr": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances d",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -207,7 +193,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances d"
     },
     {
       "title": "On Confidence Estimation in Knowledge-Based Visual Question Answering",
@@ -215,9 +202,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-17T16:44:23.000Z",
       "score": 50,
-      "summary_en": "Vision-language models (VLMs) are increasingly deployed in user-facing applications such as smart glasses, museum guides, and educational tools. While these systems retrieve from external knowledge bases in an attempt to ground their responses, they can still confidently generate incorrect information. This remains a key challenge for visual question answering (VQA) systems, as untruthful responses can spread misinformation and erode user trust. We introduce Dual, a lightweight MLP-based confidence estimator trained on a frozen VLM's hidden states and grounded in both the image and the retriev",
-      "summary_fr": "Vision-language models (VLMs) are increasingly deployed in user-facing applications such as smart glasses, museum guides, and educational tools. While these systems retrieve from external knowledge bases in an attempt to ground their responses, they can still confidently generate incorrect information. This remains a key challenge for visual question answering (VQA) systems, as untruthful responses can spread misinformation and erode user trust. We introduce Dual, a lightweight MLP-based confidence estimator trained on a frozen VLM's hidden states and grounded in both the image and the retriev",
-      "resume_fr": "Vision-language models (VLMs) are increasingly deployed in user-facing applications such as smart glasses, museum guides, and educational tools. While these systems retrieve from external knowledge bases in an attempt to ground their responses, they can still confidently generate incorrect information. This remains a key challenge for visual question answering (VQA) systems, as untruthful responses can spread misinformation and erode user trust. We introduce Dual, a lightweight MLP-based confidence estimator trained on a frozen VLM's hidden states and grounded in both the image and the retriev",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -226,7 +210,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Vision-language models (VLMs) are increasingly deployed in user-facing applications such as smart glasses, museum guides, and educational tools. While these systems retrieve from external knowledge bases in an attempt to ground their responses, they can still confidently generate incorrect information. This remains a key challenge for visual question answering (VQA) systems, as untruthful responses can spread misinformation and erode user trust. We introduce Dual, a lightweight MLP-based confidence estimator trained on a frozen VLM's hidden states and grounded in both the image and the retriev"
     },
     {
       "title": "An Empirical Case Study of Human-AI Workflow in Mathematics Lecture Preparation",
@@ -234,9 +219,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-17T15:13:16.000Z",
       "score": 50,
-      "summary_en": "Generative artificial intelligence (GenAI) offers opportunities to support educators in developing digital teaching materials, but converting handwritten mathematical notes into lecture presentations requires human review. This paper investigates a human-AI workflow for producing LaTeX Beamer presentations across six lectures comprising 18 hours of teaching material. A retrospective case study examines differences between initial and final source files, supported by preserved lecturer-GenAI conversations. Recorded interventions are classified into mathematical, pedagogical, visual and technica",
-      "summary_fr": "Generative artificial intelligence (GenAI) offers opportunities to support educators in developing digital teaching materials, but converting handwritten mathematical notes into lecture presentations requires human review. This paper investigates a human-AI workflow for producing LaTeX Beamer presentations across six lectures comprising 18 hours of teaching material. A retrospective case study examines differences between initial and final source files, supported by preserved lecturer-GenAI conversations. Recorded interventions are classified into mathematical, pedagogical, visual and technica",
-      "resume_fr": "Generative artificial intelligence (GenAI) offers opportunities to support educators in developing digital teaching materials, but converting handwritten mathematical notes into lecture presentations requires human review. This paper investigates a human-AI workflow for producing LaTeX Beamer presentations across six lectures comprising 18 hours of teaching material. A retrospective case study examines differences between initial and final source files, supported by preserved lecturer-GenAI conversations. Recorded interventions are classified into mathematical, pedagogical, visual and technica",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -245,7 +227,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Generative artificial intelligence (GenAI) offers opportunities to support educators in developing digital teaching materials, but converting handwritten mathematical notes into lecture presentations requires human review. This paper investigates a human-AI workflow for producing LaTeX Beamer presentations across six lectures comprising 18 hours of teaching material. A retrospective case study examines differences between initial and final source files, supported by preserved lecturer-GenAI conversations. Recorded interventions are classified into mathematical, pedagogical, visual and technica"
     },
     {
       "title": "Longitudinal insights into emotional engagement in student–AI dialogues",
@@ -253,9 +236,6 @@
       "source": "British Journal of Educational Technology (Wiley)",
       "published": "2026-12-17T02:03:41.000Z",
       "score": 50,
-      "summary_en": "British Journal of Educational Technology, EarlyView.",
-      "summary_fr": "British Journal of Educational Technology, EarlyView.",
-      "resume_fr": "British Journal of Educational Technology, EarlyView.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -264,7 +244,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://www.google.com/s2/favicons?domain=bera-journals.onlinelibrary.wiley.com&sz=128"
+      "analysis": "source",
+      "snippet": "British Journal of Educational Technology, EarlyView."
     },
     {
       "title": "Beyond role‐play: A data‐grounded cognitive LLM simulation to enhance teacher self‐efficacy in collaborative learning design",
@@ -272,9 +253,6 @@
       "source": "British Journal of Educational Technology (Wiley)",
       "published": "2026-12-17T02:02:02.000Z",
       "score": 50,
-      "summary_en": "British Journal of Educational Technology, EarlyView.",
-      "summary_fr": "British Journal of Educational Technology, EarlyView.",
-      "resume_fr": "British Journal of Educational Technology, EarlyView.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -283,7 +261,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://www.google.com/s2/favicons?domain=bera-journals.onlinelibrary.wiley.com&sz=128"
+      "analysis": "source",
+      "snippet": "British Journal of Educational Technology, EarlyView."
     },
     {
       "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
@@ -291,9 +270,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-16T18:59:53.000Z",
       "score": 50,
-      "summary_en": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in betw",
-      "summary_fr": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in betw",
-      "resume_fr": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in betw",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -302,7 +278,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in betw"
     },
     {
       "title": "You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models",
@@ -310,9 +287,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-16T18:43:51.000Z",
       "score": 70,
-      "summary_en": "Recent advances in world action models (WAMs) have reduced the time spent on future imagination at inference. Yet many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAMs' inference efficiency. Simply reducing action denoising to one step can substantially degrade task success. We introduce L1FT ($L_1$-based one-step fine-tuning), a simple fine-tuning recipe that turns pretrained WAMs from iterative action denoising to one-pass prediction. L1FT directly supervises one-step denoised actions with only an $L_1$ loss against demonstrated action ch",
-      "summary_fr": "Recent advances in world action models (WAMs) have reduced the time spent on future imagination at inference. Yet many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAMs' inference efficiency. Simply reducing action denoising to one step can substantially degrade task success. We introduce L1FT ($L_1$-based one-step fine-tuning), a simple fine-tuning recipe that turns pretrained WAMs from iterative action denoising to one-pass prediction. L1FT directly supervises one-step denoised actions with only an $L_1$ loss against demonstrated action ch",
-      "resume_fr": "Recent advances in world action models (WAMs) have reduced the time spent on future imagination at inference. Yet many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAMs' inference efficiency. Simply reducing action denoising to one step can substantially degrade task success. We introduce L1FT ($L_1$-based one-step fine-tuning), a simple fine-tuning recipe that turns pretrained WAMs from iterative action denoising to one-pass prediction. L1FT directly supervises one-step denoised actions with only an $L_1$ loss against demonstrated action ch",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -321,7 +295,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Recent advances in world action models (WAMs) have reduced the time spent on future imagination at inference. Yet many of these methods still retain iterative action denoising, which is becoming a major bottleneck of WAMs' inference efficiency. Simply reducing action denoising to one step can substantially degrade task success. We introduce L1FT ($L_1$-based one-step fine-tuning), a simple fine-tuning recipe that turns pretrained WAMs from iterative action denoising to one-pass prediction. L1FT directly supervises one-step denoised actions with only an $L_1$ loss against demonstrated action ch"
     },
     {
       "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
@@ -329,9 +304,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-16T18:03:34.000Z",
       "score": 70,
-      "summary_en": "An articulated object's appearance does not fully specify how a robot should interact with it. A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updating this kinematic knowledge alongside task progress and interaction outcomes. We present Act2See, a vision-language-model-guided framework that maintains this information as structured memory for a single-arm robot. The memory comprises an explicit URDF representing the object's geometry and joint parameters, together with separately recorded task progress and interaction outco",
-      "summary_fr": "An articulated object's appearance does not fully specify how a robot should interact with it. A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updating this kinematic knowledge alongside task progress and interaction outcomes. We present Act2See, a vision-language-model-guided framework that maintains this information as structured memory for a single-arm robot. The memory comprises an explicit URDF representing the object's geometry and joint parameters, together with separately recorded task progress and interaction outco",
-      "resume_fr": "An articulated object's appearance does not fully specify how a robot should interact with it. A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updating this kinematic knowledge alongside task progress and interaction outcomes. We present Act2See, a vision-language-model-guided framework that maintains this information as structured memory for a single-arm robot. The memory comprises an explicit URDF representing the object's geometry and joint parameters, together with separately recorded task progress and interaction outco",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -340,7 +312,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "An articulated object's appearance does not fully specify how a robot should interact with it. A short interaction can reveal part of the object's kinematics, but planning subsequent actions requires retaining and updating this kinematic knowledge alongside task progress and interaction outcomes. We present Act2See, a vision-language-model-guided framework that maintains this information as structured memory for a single-arm robot. The memory comprises an explicit URDF representing the object's geometry and joint parameters, together with separately recorded task progress and interaction outco"
     },
     {
       "title": "Learner Insight Tracing: Natural Language Knowledge States that Predict Future Work",
@@ -348,9 +321,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-16T17:29:03.000Z",
       "score": 50,
-      "summary_en": "Summarizing what a student understands is at the heart of nearly every task in education, yet reliably automating this process has remained a grand challenge. Large language models offer a new opportunity: they can ingest rich records of student work and produce concise natural-language summaries that are interpretable by teachers and transferable across systems. But using these summaries effectively requires a principled way to measure their quality. We introduce Learner Insight Tracing (LIT), a framework for generating short natural-language insights that describe what a student understands ",
-      "summary_fr": "Summarizing what a student understands is at the heart of nearly every task in education, yet reliably automating this process has remained a grand challenge. Large language models offer a new opportunity: they can ingest rich records of student work and produce concise natural-language summaries that are interpretable by teachers and transferable across systems. But using these summaries effectively requires a principled way to measure their quality. We introduce Learner Insight Tracing (LIT), a framework for generating short natural-language insights that describe what a student understands ",
-      "resume_fr": "Summarizing what a student understands is at the heart of nearly every task in education, yet reliably automating this process has remained a grand challenge. Large language models offer a new opportunity: they can ingest rich records of student work and produce concise natural-language summaries that are interpretable by teachers and transferable across systems. But using these summaries effectively requires a principled way to measure their quality. We introduce Learner Insight Tracing (LIT), a framework for generating short natural-language insights that describe what a student understands ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -359,7 +329,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Summarizing what a student understands is at the heart of nearly every task in education, yet reliably automating this process has remained a grand challenge. Large language models offer a new opportunity: they can ingest rich records of student work and produce concise natural-language summaries that are interpretable by teachers and transferable across systems. But using these summaries effectively requires a principled way to measure their quality. We introduce Learner Insight Tracing (LIT), a framework for generating short natural-language insights that describe what a student understands "
     },
     {
       "title": "Efficient Graph-based Tactile Processing with Canonical Marker Coding",
@@ -367,9 +338,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-16T17:04:55.000Z",
       "score": 70,
-      "summary_en": "Graph-based processing methods are a natural fit for the discrete marker features of marker-vision-based tactile sensor (marker-VBTS). However, current methods assign each marker an index from its previous reference or need a real-time mesh generation, which stands in the way of an efficient single-frame graph-construction strategy. At the same time, graph neural networks (GNNs) depend on both node features and edge relations, and this extra layer of data processing has limited their exploration in marker-VBTS applications. To fill these gaps, we proposed Canonical Marker Coding (CMC), which d",
-      "summary_fr": "Graph-based processing methods are a natural fit for the discrete marker features of marker-vision-based tactile sensor (marker-VBTS). However, current methods assign each marker an index from its previous reference or need a real-time mesh generation, which stands in the way of an efficient single-frame graph-construction strategy. At the same time, graph neural networks (GNNs) depend on both node features and edge relations, and this extra layer of data processing has limited their exploration in marker-VBTS applications. To fill these gaps, we proposed Canonical Marker Coding (CMC), which d",
-      "resume_fr": "Graph-based processing methods are a natural fit for the discrete marker features of marker-vision-based tactile sensor (marker-VBTS). However, current methods assign each marker an index from its previous reference or need a real-time mesh generation, which stands in the way of an efficient single-frame graph-construction strategy. At the same time, graph neural networks (GNNs) depend on both node features and edge relations, and this extra layer of data processing has limited their exploration in marker-VBTS applications. To fill these gaps, we proposed Canonical Marker Coding (CMC), which d",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -378,7 +346,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Graph-based processing methods are a natural fit for the discrete marker features of marker-vision-based tactile sensor (marker-VBTS). However, current methods assign each marker an index from its previous reference or need a real-time mesh generation, which stands in the way of an efficient single-frame graph-construction strategy. At the same time, graph neural networks (GNNs) depend on both node features and edge relations, and this extra layer of data processing has limited their exploration in marker-VBTS applications. To fill these gaps, we proposed Canonical Marker Coding (CMC), which d"
     },
     {
       "title": "Student Perceptions of QMplus Usability in a Sino-British Transnational Education Programme",
@@ -386,9 +355,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-16T16:17:35.000Z",
       "score": 50,
-      "summary_en": "Virtual learning environments (VLEs) form an important part of transnational education, but students may experience difficulties when platforms operate across languages and institutional systems. This study examines how Queen Mary students in Hainan within a Sino-British computational sciences and engineering programme perceive the usability of QMplus and what changes they believe would improve their experience. A questionnaire collected 97 responses across four years of study, with most respondents in Year 3. The analysis combined descriptive statistics, four exploratory Spearman correlations",
-      "summary_fr": "Virtual learning environments (VLEs) form an important part of transnational education, but students may experience difficulties when platforms operate across languages and institutional systems. This study examines how Queen Mary students in Hainan within a Sino-British computational sciences and engineering programme perceive the usability of QMplus and what changes they believe would improve their experience. A questionnaire collected 97 responses across four years of study, with most respondents in Year 3. The analysis combined descriptive statistics, four exploratory Spearman correlations",
-      "resume_fr": "Virtual learning environments (VLEs) form an important part of transnational education, but students may experience difficulties when platforms operate across languages and institutional systems. This study examines how Queen Mary students in Hainan within a Sino-British computational sciences and engineering programme perceive the usability of QMplus and what changes they believe would improve their experience. A questionnaire collected 97 responses across four years of study, with most respondents in Year 3. The analysis combined descriptive statistics, four exploratory Spearman correlations",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -397,7 +363,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Virtual learning environments (VLEs) form an important part of transnational education, but students may experience difficulties when platforms operate across languages and institutional systems. This study examines how Queen Mary students in Hainan within a Sino-British computational sciences and engineering programme perceive the usability of QMplus and what changes they believe would improve their experience. A questionnaire collected 97 responses across four years of study, with most respondents in Year 3. The analysis combined descriptive statistics, four exploratory Spearman correlations"
     },
     {
       "title": "Multimodal Learning Analytics in Open-Ended Learning Environments",
@@ -405,9 +372,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-16T14:06:34.000Z",
       "score": 50,
-      "summary_en": "This chapter provides an overview of Multimodal Learning Analytics (MMLA) and introduces a Human-AI framework for implementing MMLA in K-12 open-ended learning environments. In these contexts, learning encompasses conversation, gestures, emotional expressions, and rich interactions that extend beyond clickstream data collected from computer-based learning environments. We outline a comprehensive data collection and analysis pipeline that ensures aligned data capture. This pipeline uses a Human-AI approach to define relevant educational constructs, guiding modality-specific modeling, fusion, an",
-      "summary_fr": "This chapter provides an overview of Multimodal Learning Analytics (MMLA) and introduces a Human-AI framework for implementing MMLA in K-12 open-ended learning environments. In these contexts, learning encompasses conversation, gestures, emotional expressions, and rich interactions that extend beyond clickstream data collected from computer-based learning environments. We outline a comprehensive data collection and analysis pipeline that ensures aligned data capture. This pipeline uses a Human-AI approach to define relevant educational constructs, guiding modality-specific modeling, fusion, an",
-      "resume_fr": "This chapter provides an overview of Multimodal Learning Analytics (MMLA) and introduces a Human-AI framework for implementing MMLA in K-12 open-ended learning environments. In these contexts, learning encompasses conversation, gestures, emotional expressions, and rich interactions that extend beyond clickstream data collected from computer-based learning environments. We outline a comprehensive data collection and analysis pipeline that ensures aligned data capture. This pipeline uses a Human-AI approach to define relevant educational constructs, guiding modality-specific modeling, fusion, an",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -416,7 +380,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "This chapter provides an overview of Multimodal Learning Analytics (MMLA) and introduces a Human-AI framework for implementing MMLA in K-12 open-ended learning environments. In these contexts, learning encompasses conversation, gestures, emotional expressions, and rich interactions that extend beyond clickstream data collected from computer-based learning environments. We outline a comprehensive data collection and analysis pipeline that ensures aligned data capture. This pipeline uses a Human-AI approach to define relevant educational constructs, guiding modality-specific modeling, fusion, an"
     },
     {
       "title": "Correction to ‘The Impact of Gender, Academic Performance, and Programming Ability on Computational Thinking: Epistemic Network Analysis Based on Programming Tests’",
@@ -424,9 +389,6 @@
       "source": "Journal of Computer Assisted Learning (Wiley)",
       "published": "2026-12-16T11:50:53.000Z",
       "score": 70,
-      "summary_en": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "summary_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "resume_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -435,7 +397,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://www.google.com/s2/favicons?domain=onlinelibrary.wiley.com&sz=128"
+      "analysis": "source",
+      "snippet": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027."
     },
     {
       "title": "Supporting Self‐Regulated Time Management in Adult Online Education: Effects on Engagement Regularity, Self‐Perceptions and Quiz Performance",
@@ -443,9 +406,6 @@
       "source": "Journal of Computer Assisted Learning (Wiley)",
       "published": "2026-12-16T05:33:07.000Z",
       "score": 50,
-      "summary_en": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "summary_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
-      "resume_fr": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -454,7 +414,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://www.google.com/s2/favicons?domain=onlinelibrary.wiley.com&sz=128"
+      "analysis": "source",
+      "snippet": "Journal of Computer Assisted Learning, Volume 43, Issue 1, February 2027."
     },
     {
       "title": "Wearable haptic feedback for medical and combat medic training: a critical review of sensing, actuation and validation",
@@ -462,9 +423,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-15T19:36:09.000Z",
       "score": 85,
-      "summary_en": "Wearable haptic interfaces offer a potential means of supplementing visual medical simulation with task-relevant touch cues, yet advances in flexible sensors and actuators do not establish that these systems reproduce clinically meaningful sensations or improve procedural skill transfer. This critical narrative review integrates selected literature on tactile and force sensing, wearable actuation, virtual reality training and physiological signal characterization. We distinguish component demonstrations from integrated interfaces and educational validation, and compare candidate technologies a",
-      "summary_fr": "Wearable haptic interfaces offer a potential means of supplementing visual medical simulation with task-relevant touch cues, yet advances in flexible sensors and actuators do not establish that these systems reproduce clinically meaningful sensations or improve procedural skill transfer. This critical narrative review integrates selected literature on tactile and force sensing, wearable actuation, virtual reality training and physiological signal characterization. We distinguish component demonstrations from integrated interfaces and educational validation, and compare candidate technologies a",
-      "resume_fr": "Wearable haptic interfaces offer a potential means of supplementing visual medical simulation with task-relevant touch cues, yet advances in flexible sensors and actuators do not establish that these systems reproduce clinically meaningful sensations or improve procedural skill transfer. This critical narrative review integrates selected literature on tactile and force sensing, wearable actuation, virtual reality training and physiological signal characterization. We distinguish component demonstrations from integrated interfaces and educational validation, and compare candidate technologies a",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -473,7 +431,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Wearable haptic interfaces offer a potential means of supplementing visual medical simulation with task-relevant touch cues, yet advances in flexible sensors and actuators do not establish that these systems reproduce clinically meaningful sensations or improve procedural skill transfer. This critical narrative review integrates selected literature on tactile and force sensing, wearable actuation, virtual reality training and physiological signal characterization. We distinguish component demonstrations from integrated interfaces and educational validation, and compare candidate technologies a"
     },
     {
       "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
@@ -481,9 +440,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-15T18:58:23.000Z",
       "score": 50,
-      "summary_en": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units fi",
-      "summary_fr": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units fi",
-      "resume_fr": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units fi",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -492,7 +448,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units fi"
     },
     {
       "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
@@ -500,9 +457,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-15T18:56:04.000Z",
       "score": 50,
-      "summary_en": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We argue that the bottleneck is structural: audio tokens do not expose the translation symmetry of log-frequency pitch. We introduce Pitch-RoPE, a lightweight side stream that brings rotary position embeddings (RoPE) to pitch. It rotates attention by log-frequency, making intervals invariant to transposition. A third-order chroma bispectrum separates chords that share the same pairwise intervals, such",
-      "summary_fr": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We argue that the bottleneck is structural: audio tokens do not expose the translation symmetry of log-frequency pitch. We introduce Pitch-RoPE, a lightweight side stream that brings rotary position embeddings (RoPE) to pitch. It rotates attention by log-frequency, making intervals invariant to transposition. A third-order chroma bispectrum separates chords that share the same pairwise intervals, such",
-      "resume_fr": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We argue that the bottleneck is structural: audio tokens do not expose the translation symmetry of log-frequency pitch. We introduce Pitch-RoPE, a lightweight side stream that brings rotary position embeddings (RoPE) to pitch. It rotates attention by log-frequency, making intervals invariant to transposition. A third-order chroma bispectrum separates chords that share the same pairwise intervals, such",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -511,7 +465,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We argue that the bottleneck is structural: audio tokens do not expose the translation symmetry of log-frequency pitch. We introduce Pitch-RoPE, a lightweight side stream that brings rotary position embeddings (RoPE) to pitch. It rotates attention by log-frequency, making intervals invariant to transposition. A third-order chroma bispectrum separates chords that share the same pairwise intervals, such"
     },
     {
       "title": "Digital personas, human biases: Measuring math-related gender biases and anxiety in LLMs",
@@ -519,9 +474,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-15T18:29:18.000Z",
       "score": 50,
-      "summary_en": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence.",
-      "summary_fr": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence.",
-      "resume_fr": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence.",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -530,7 +482,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence."
     },
     {
       "title": "Modeling Interaction-Aware Driving Behavior using Graph-Based Representations and Multi-Agent Reinforcement Learning",
@@ -538,9 +491,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-15T18:25:18.000Z",
       "score": 70,
-      "summary_en": "Modeling the driving behavior of traffic participants in highly interactive traffic situations, such as roundabouts, poses a significant challenge due to the complex interactions and the variety of traffic situations. To address this task, we propose a combination of graph-based representations of the environment with MARL. By utilizing a graph-based representation of the local environment of each vehicle, our approach efficiently accounts for road structures and a varying number of surrounding vehicles interacting with each other. Building upon this representation, MARL enables us to learn a ",
-      "summary_fr": "Modeling the driving behavior of traffic participants in highly interactive traffic situations, such as roundabouts, poses a significant challenge due to the complex interactions and the variety of traffic situations. To address this task, we propose a combination of graph-based representations of the environment with MARL. By utilizing a graph-based representation of the local environment of each vehicle, our approach efficiently accounts for road structures and a varying number of surrounding vehicles interacting with each other. Building upon this representation, MARL enables us to learn a ",
-      "resume_fr": "Modeling the driving behavior of traffic participants in highly interactive traffic situations, such as roundabouts, poses a significant challenge due to the complex interactions and the variety of traffic situations. To address this task, we propose a combination of graph-based representations of the environment with MARL. By utilizing a graph-based representation of the local environment of each vehicle, our approach efficiently accounts for road structures and a varying number of surrounding vehicles interacting with each other. Building upon this representation, MARL enables us to learn a ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -549,7 +499,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Modeling the driving behavior of traffic participants in highly interactive traffic situations, such as roundabouts, poses a significant challenge due to the complex interactions and the variety of traffic situations. To address this task, we propose a combination of graph-based representations of the environment with MARL. By utilizing a graph-based representation of the local environment of each vehicle, our approach efficiently accounts for road structures and a varying number of surrounding vehicles interacting with each other. Building upon this representation, MARL enables us to learn a "
     },
     {
       "title": "Grounding Dexterous World Action Models in Physical Representations",
@@ -557,9 +508,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-15T18:01:01.000Z",
       "score": 70,
-      "summary_en": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two pro",
-      "summary_fr": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two pro",
-      "resume_fr": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two pro",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -568,7 +516,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "World action models (WAMs) learn robot policies from the physical priors of video generators by jointly predicting future videos and actions, yet leave the correspondence between the two to be learned implicitly. This suffices for parallel grippers, whose actions translate almost directly into visible motion, but breaks down for dexterous hands, where pixels reflect an action only through hand-object interaction and finger articulation, two processes that images expose only partially. Our key insight is that dexterous video-action correspondence can be physically factorized along these two pro"
     },
     {
       "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
@@ -576,9 +525,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-15T18:01:01.000Z",
       "score": 70,
-      "summary_en": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and exis",
-      "summary_fr": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and exis",
-      "resume_fr": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and exis",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -587,7 +533,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Modeled on the human hand, multi-fingered dexterous hands can directly reuse the tools and manipulation strategies designed for human hands, and are therefore regarded as the key end effector for general-purpose embodied manipulation, whether mounted on humanoid robots or on robot arms. In recent years, simulation-based reinforcement learning, learning from demonstration, and foundation models such as vision-language-action (VLA) models and world action models (WAMs) have each driven the development of dexterous manipulation; however, these works act on different levels of the system, and exis"
     },
     {
       "title": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
@@ -595,9 +542,6 @@
       "source": "IEEE Spectrum – AI",
       "published": "2026-12-15T09:00:02.000Z",
       "score": 70,
-      "summary_en": "This article is brought to you by TARSBOT. For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied intelligence will not mature merely by attaching a large language model (LLM) to a robot. Industrial deployment requires a different kind of foundation model — one trained for the physical world, not only ",
-      "summary_fr": "This article is brought to you by TARSBOT. For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied intelligence will not mature merely by attaching a large language model (LLM) to a robot. Industrial deployment requires a different kind of foundation model — one trained for the physical world, not only ",
-      "resume_fr": "This article is brought to you by TARSBOT. For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied intelligence will not mature merely by attaching a large language model (LLM) to a robot. Industrial deployment requires a different kind of foundation model — one trained for the physical world, not only ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -606,7 +550,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://spectrum.ieee.org/media-library/humanoid-robots-with-multi-jointed-arms-assembling-components-in-a-high-tech-factory.png?id=68721547&width=1200&height=600&coordinates=0%2C106%2C0%2C107"
+      "analysis": "source",
+      "snippet": "This article is brought to you by TARSBOT. For the past few years, embodied AI has often been discussed through high-profile demonstrations: humanoid robots performing on the stage, dexterous hands manipulating objects, or an embodied AI model learning household tasks. However, a more consequential transition is now underway elsewhere: on real production lines. TARSBOT contends that embodied intelligence will not mature merely by attaching a large language model (LLM) to a robot. Industrial deployment requires a different kind of foundation model — one trained for the physical world, not only "
     },
     {
       "title": "Computed Torque Controls Any Chain Through Implicit Force-Sensorless Actuation Models",
@@ -614,9 +559,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-15T03:48:21.000Z",
       "score": 70,
-      "summary_en": "Computed torque control improves tracking by accounting for multibody dynamics, yet most robots rely on position control because real transmissions, including gear reductions, introduce backlash, vibration, and friction that break the linear current-to-torque relation. Moreover, joint torque sensors add cost, reduce joint stiffness, and are infeasible for complex mechanisms, and many actuators expose only current or PWM inputs. We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors. From closed-loop motion logs, we infer",
-      "summary_fr": "Computed torque control improves tracking by accounting for multibody dynamics, yet most robots rely on position control because real transmissions, including gear reductions, introduce backlash, vibration, and friction that break the linear current-to-torque relation. Moreover, joint torque sensors add cost, reduce joint stiffness, and are infeasible for complex mechanisms, and many actuators expose only current or PWM inputs. We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors. From closed-loop motion logs, we infer",
-      "resume_fr": "Computed torque control improves tracking by accounting for multibody dynamics, yet most robots rely on position control because real transmissions, including gear reductions, introduce backlash, vibration, and friction that break the linear current-to-torque relation. Moreover, joint torque sensors add cost, reduce joint stiffness, and are infeasible for complex mechanisms, and many actuators expose only current or PWM inputs. We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors. From closed-loop motion logs, we infer",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -625,7 +567,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Computed torque control improves tracking by accounting for multibody dynamics, yet most robots rely on position control because real transmissions, including gear reductions, introduce backlash, vibration, and friction that break the linear current-to-torque relation. Moreover, joint torque sensors add cost, reduce joint stiffness, and are infeasible for complex mechanisms, and many actuators expose only current or PWM inputs. We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors. From closed-loop motion logs, we infer"
     },
     {
       "title": "InDIM: Compact Encoders for Indian Languages",
@@ -633,9 +576,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-15T03:39:53.000Z",
       "score": 70,
-      "summary_en": "Indian-language text arrives in native scripts, in Latin-script romanization and mixed with English, yet most Indic encoders are trained mainly on native-script text and spend most of their parameters on large vocabularies. We present InDIM-small, a 32M-parameter encoder for 12 Indian languages and English. It pairs a 128K-piece Unigram tokenizer, built for native, romanized and code-mixed text, with a factorized 128-dimensional embedding that keeps the large vocabulary cheap. We initialise it from mmBERT-small and continue training on Indian-language text. Along the way we find that an activa",
-      "summary_fr": "Indian-language text arrives in native scripts, in Latin-script romanization and mixed with English, yet most Indic encoders are trained mainly on native-script text and spend most of their parameters on large vocabularies. We present InDIM-small, a 32M-parameter encoder for 12 Indian languages and English. It pairs a 128K-piece Unigram tokenizer, built for native, romanized and code-mixed text, with a factorized 128-dimensional embedding that keeps the large vocabulary cheap. We initialise it from mmBERT-small and continue training on Indian-language text. Along the way we find that an activa",
-      "resume_fr": "Indian-language text arrives in native scripts, in Latin-script romanization and mixed with English, yet most Indic encoders are trained mainly on native-script text and spend most of their parameters on large vocabularies. We present InDIM-small, a 32M-parameter encoder for 12 Indian languages and English. It pairs a 128K-piece Unigram tokenizer, built for native, romanized and code-mixed text, with a factorized 128-dimensional embedding that keeps the large vocabulary cheap. We initialise it from mmBERT-small and continue training on Indian-language text. Along the way we find that an activa",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -644,7 +584,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Indian-language text arrives in native scripts, in Latin-script romanization and mixed with English, yet most Indic encoders are trained mainly on native-script text and spend most of their parameters on large vocabularies. We present InDIM-small, a 32M-parameter encoder for 12 Indian languages and English. It pairs a 128K-piece Unigram tokenizer, built for native, romanized and code-mixed text, with a factorized 128-dimensional embedding that keeps the large vocabulary cheap. We initialise it from mmBERT-small and continue training on Indian-language text. Along the way we find that an activa"
     },
     {
       "title": "SCALPEL: a SCoped Action-Level Patching and Evaluation Loop for Robot Code Policies",
@@ -652,9 +593,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-15T03:17:28.000Z",
       "score": 85,
-      "summary_en": "A robot policy is never finished at deployment. Every failure needs a fix, and every fix must be shown not to break what already worked. On physical robots, each check takes robot time, so verification can cost more than the repair itself. Code policies should make repairs local, since behavior is built from editable action functions. Whole-program refinement loses this advantage. In our simulated experiments on LIBERO, 73.3% of revisions modify functions other than the one that failed, and 46.7% break a previously passing case. Verification takes 73.1% of refinement time. We argue that the sc",
-      "summary_fr": "A robot policy is never finished at deployment. Every failure needs a fix, and every fix must be shown not to break what already worked. On physical robots, each check takes robot time, so verification can cost more than the repair itself. Code policies should make repairs local, since behavior is built from editable action functions. Whole-program refinement loses this advantage. In our simulated experiments on LIBERO, 73.3% of revisions modify functions other than the one that failed, and 46.7% break a previously passing case. Verification takes 73.1% of refinement time. We argue that the sc",
-      "resume_fr": "A robot policy is never finished at deployment. Every failure needs a fix, and every fix must be shown not to break what already worked. On physical robots, each check takes robot time, so verification can cost more than the repair itself. Code policies should make repairs local, since behavior is built from editable action functions. Whole-program refinement loses this advantage. In our simulated experiments on LIBERO, 73.3% of revisions modify functions other than the one that failed, and 46.7% break a previously passing case. Verification takes 73.1% of refinement time. We argue that the sc",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -663,7 +601,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "A robot policy is never finished at deployment. Every failure needs a fix, and every fix must be shown not to break what already worked. On physical robots, each check takes robot time, so verification can cost more than the repair itself. Code policies should make repairs local, since behavior is built from editable action functions. Whole-program refinement loses this advantage. In our simulated experiments on LIBERO, 73.3% of revisions modify functions other than the one that failed, and 46.7% break a previously passing case. Verification takes 73.1% of refinement time. We argue that the sc"
     },
     {
       "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
@@ -671,9 +610,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-14T17:55:25.000Z",
       "score": 70,
-      "summary_en": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A light",
-      "summary_fr": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A light",
-      "resume_fr": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A light",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -682,7 +618,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A light"
     },
     {
       "title": "Possibilities and Challenges for Artificial Intelligence in Military Applications",
@@ -690,9 +627,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-14T11:00:11.000Z",
       "score": 65,
-      "summary_en": "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining. Therefore, there are many efforts to exploit these developments for military applications, such as surveillance, reconnaissance, threat evaluation, underwater mine warfare, cyber security, intelligence analysis, command and control, and education and training. However, despite the possibilities for AI in military applications, there are many challenges to consider. For instance, 1) high risks mea",
-      "summary_fr": "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining. Therefore, there are many efforts to exploit these developments for military applications, such as surveillance, reconnaissance, threat evaluation, underwater mine warfare, cyber security, intelligence analysis, command and control, and education and training. However, despite the possibilities for AI in military applications, there are many challenges to consider. For instance, 1) high risks mea",
-      "resume_fr": "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining. Therefore, there are many efforts to exploit these developments for military applications, such as surveillance, reconnaissance, threat evaluation, underwater mine warfare, cyber security, intelligence analysis, command and control, and education and training. However, despite the possibilities for AI in military applications, there are many challenges to consider. For instance, 1) high risks mea",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -701,7 +635,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Recent developments in artificial intelligence (AI) have resulted in a breakthrough for many classical AI-applications, such as computer vision, natural language processing, robotics, and data mining. Therefore, there are many efforts to exploit these developments for military applications, such as surveillance, reconnaissance, threat evaluation, underwater mine warfare, cyber security, intelligence analysis, command and control, and education and training. However, despite the possibilities for AI in military applications, there are many challenges to consider. For instance, 1) high risks mea"
     },
     {
       "title": "Spatial statistical learning shapes the suppression of threat-associated distractors",
@@ -709,9 +644,6 @@
       "source": "npj Science of Learning (Nature)",
       "published": "2026-12-14T00:00:00.000Z",
       "score": 70,
-      "summary_en": "",
-      "summary_fr": "",
-      "resume_fr": "",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -720,7 +652,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://www.google.com/s2/favicons?domain=www.nature.com&sz=128"
+      "analysis": "source",
+      "snippet": ""
     },
     {
       "title": "User-aligned optimization of a compact particle accelerator",
@@ -728,9 +661,6 @@
       "source": "Nature Machine Intelligence",
       "published": "2026-12-14T00:00:00.000Z",
       "score": 70,
-      "summary_en": "",
-      "summary_fr": "",
-      "resume_fr": "",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -739,7 +669,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs42256-026-01341-6/MediaObjects/42256_2026_1341_Fig1_HTML.png"
+      "analysis": "source",
+      "snippet": ""
     },
     {
       "title": "Predicting the Multidimensional Impact of Generative AI in Education: Integrating Computational, Educational and Viability Benchmarks",
@@ -747,9 +678,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-13T19:10:53.000Z",
       "score": 85,
-      "summary_en": "While educational evaluation has a longstanding scientific tradition, the integration of generative artificial intelligence (GenAI) into educational technology (EdTech) introduces new measurement uncertainties concerning the relationships between computational capabilities, pedagogical behaviour and educational outcomes. An integrated measurement architecture is needed to examine whether and under what conditions superior computational performance translates into greater educational impact. Drawing on previous work that specified five dimensions of educational impact (efficacy, effectiveness, ",
-      "summary_fr": "While educational evaluation has a longstanding scientific tradition, the integration of generative artificial intelligence (GenAI) into educational technology (EdTech) introduces new measurement uncertainties concerning the relationships between computational capabilities, pedagogical behaviour and educational outcomes. An integrated measurement architecture is needed to examine whether and under what conditions superior computational performance translates into greater educational impact. Drawing on previous work that specified five dimensions of educational impact (efficacy, effectiveness, ",
-      "resume_fr": "While educational evaluation has a longstanding scientific tradition, the integration of generative artificial intelligence (GenAI) into educational technology (EdTech) introduces new measurement uncertainties concerning the relationships between computational capabilities, pedagogical behaviour and educational outcomes. An integrated measurement architecture is needed to examine whether and under what conditions superior computational performance translates into greater educational impact. Drawing on previous work that specified five dimensions of educational impact (efficacy, effectiveness, ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -758,7 +686,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "While educational evaluation has a longstanding scientific tradition, the integration of generative artificial intelligence (GenAI) into educational technology (EdTech) introduces new measurement uncertainties concerning the relationships between computational capabilities, pedagogical behaviour and educational outcomes. An integrated measurement architecture is needed to examine whether and under what conditions superior computational performance translates into greater educational impact. Drawing on previous work that specified five dimensions of educational impact (efficacy, effectiveness, "
     },
     {
       "title": "When Do Students Turn to GenAI? Help-Seeking, Independent Effort, and Learning Practices in Computing Education",
@@ -766,9 +695,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-13T09:59:08.000Z",
       "score": 85,
-      "summary_en": "Generative AI (GenAI) is increasingly used by computing students for academic support, raising concerns about independent problem-solving, peer learning, and institutional practices. This study examines how undergraduate computing students in Bangladesh integrate GenAI into their learning and how help-seeking patterns and academic conditions shape its use. We employed a sequential explanatory mixed-methods design, combining a survey across 11 public and private universities with follow-up interviews. Students who turned to GenAI as their first step on assignments reported lower confidence in w",
-      "summary_fr": "Generative AI (GenAI) is increasingly used by computing students for academic support, raising concerns about independent problem-solving, peer learning, and institutional practices. This study examines how undergraduate computing students in Bangladesh integrate GenAI into their learning and how help-seeking patterns and academic conditions shape its use. We employed a sequential explanatory mixed-methods design, combining a survey across 11 public and private universities with follow-up interviews. Students who turned to GenAI as their first step on assignments reported lower confidence in w",
-      "resume_fr": "Generative AI (GenAI) is increasingly used by computing students for academic support, raising concerns about independent problem-solving, peer learning, and institutional practices. This study examines how undergraduate computing students in Bangladesh integrate GenAI into their learning and how help-seeking patterns and academic conditions shape its use. We employed a sequential explanatory mixed-methods design, combining a survey across 11 public and private universities with follow-up interviews. Students who turned to GenAI as their first step on assignments reported lower confidence in w",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -777,7 +703,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Generative AI (GenAI) is increasingly used by computing students for academic support, raising concerns about independent problem-solving, peer learning, and institutional practices. This study examines how undergraduate computing students in Bangladesh integrate GenAI into their learning and how help-seeking patterns and academic conditions shape its use. We employed a sequential explanatory mixed-methods design, combining a survey across 11 public and private universities with follow-up interviews. Students who turned to GenAI as their first step on assignments reported lower confidence in w"
     },
     {
       "title": "Retrieval practice and targeted memory reactivation: a state-gated reactivation framework for memory consolidation",
@@ -785,9 +712,6 @@
       "source": "npj Science of Learning (Nature)",
       "published": "2026-12-13T00:00:00.000Z",
       "score": 70,
-      "summary_en": "",
-      "summary_fr": "",
-      "resume_fr": "",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -796,7 +720,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://www.google.com/s2/favicons?domain=www.nature.com&sz=128"
+      "analysis": "source",
+      "snippet": ""
     },
     {
       "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
@@ -804,9 +729,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-11T18:59:17.000Z",
       "score": 70,
-      "summary_en": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual even",
-      "summary_fr": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual even",
-      "resume_fr": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual even",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -815,7 +737,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual even"
     },
     {
       "title": "True Friends: Cross-Lingual Alignment for Similar Words in Subword, Character-Based and PIXEL Models",
@@ -823,9 +746,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-11T18:58:56.000Z",
       "score": 70,
-      "summary_en": "Subword tokenizers often split closely related word forms into entirely different tokens. This has motivated the development of alternative input representations such as characters or visually rendered text. We study how the input representations affect the alignment of words with high surface similarity across languages, both within a script and across the Latin and Cyrillic scripts. To this end, we build a dataset of \\textit{true friends}: word pairs with similar form and shared meaning across related languages, covering 21 Slavic and Germanic languages in Latin and Cyrillic script. We use i",
-      "summary_fr": "Subword tokenizers often split closely related word forms into entirely different tokens. This has motivated the development of alternative input representations such as characters or visually rendered text. We study how the input representations affect the alignment of words with high surface similarity across languages, both within a script and across the Latin and Cyrillic scripts. To this end, we build a dataset of \\textit{true friends}: word pairs with similar form and shared meaning across related languages, covering 21 Slavic and Germanic languages in Latin and Cyrillic script. We use i",
-      "resume_fr": "Subword tokenizers often split closely related word forms into entirely different tokens. This has motivated the development of alternative input representations such as characters or visually rendered text. We study how the input representations affect the alignment of words with high surface similarity across languages, both within a script and across the Latin and Cyrillic scripts. To this end, we build a dataset of \\textit{true friends}: word pairs with similar form and shared meaning across related languages, covering 21 Slavic and Germanic languages in Latin and Cyrillic script. We use i",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -834,7 +754,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Subword tokenizers often split closely related word forms into entirely different tokens. This has motivated the development of alternative input representations such as characters or visually rendered text. We study how the input representations affect the alignment of words with high surface similarity across languages, both within a script and across the Latin and Cyrillic scripts. To this end, we build a dataset of \\textit{true friends}: word pairs with similar form and shared meaning across related languages, covering 21 Slavic and Germanic languages in Latin and Cyrillic script. We use i"
     },
     {
       "title": "Why dim software factories are the way forward",
@@ -842,9 +763,6 @@
       "source": "MIT Technology Review – Artificial Intelligence",
       "published": "2026-12-11T18:23:07.000Z",
       "score": 50,
-      "summary_en": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…",
-      "summary_fr": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…",
-      "resume_fr": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…",
       "tags": [],
       "breakdown": {
         "research": 0,
@@ -853,7 +771,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=0, Politiques=35, Institution=15, Impact=0.",
-      "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=1200,600"
+      "analysis": "source",
+      "snippet": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992, Lexus (Toyota’s luxury brand) ran a commercial showing a ball bearing rolling…"
     },
     {
       "title": "Beyond Single-Turn Safety: Evaluating Privacy and Documentation Boundaries in Multi-Turn Clinical AI Interactions",
@@ -861,9 +780,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-11T17:10:41.000Z",
       "score": 85,
-      "summary_en": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues sp",
-      "summary_fr": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues sp",
-      "resume_fr": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues sp",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -872,7 +788,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues sp"
     },
     {
       "title": "Influencing factors of university students GenAI usage: an empirical analysis based on fsQCA",
@@ -880,9 +797,6 @@
       "source": "Educational Technology Research and Development (Springer)",
       "published": "2026-12-11T00:00:00.000Z",
       "score": 85,
-      "summary_en": "This study aims to explore the mechanisms behind the formation of university students’ usage of Generative Artificial Intelligence (GenAI), with a focus on uncovering the synergistic interaction paths between technological cognitive factors and learning context demands in various condition combinations. Based on the Unified Theory of Acceptance and Use of Technology (UTAUT) and the Job Demands-Resources (JD-R) model, we construct a comprehensive analytical framework that includes both technological cognition and task context. Fuzzy-set Qualitative Comparative Analysis (fsQCA) is used to analyz",
-      "summary_fr": "This study aims to explore the mechanisms behind the formation of university students’ usage of Generative Artificial Intelligence (GenAI), with a focus on uncovering the synergistic interaction paths between technological cognitive factors and learning context demands in various condition combinations. Based on the Unified Theory of Acceptance and Use of Technology (UTAUT) and the Job Demands-Resources (JD-R) model, we construct a comprehensive analytical framework that includes both technological cognition and task context. Fuzzy-set Qualitative Comparative Analysis (fsQCA) is used to analyz",
-      "resume_fr": "This study aims to explore the mechanisms behind the formation of university students’ usage of Generative Artificial Intelligence (GenAI), with a focus on uncovering the synergistic interaction paths between technological cognitive factors and learning context demands in various condition combinations. Based on the Unified Theory of Acceptance and Use of Technology (UTAUT) and the Job Demands-Resources (JD-R) model, we construct a comprehensive analytical framework that includes both technological cognition and task context. Fuzzy-set Qualitative Comparative Analysis (fsQCA) is used to analyz",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -891,7 +805,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://media.springernature.com/m685/springer-static/image/art%3A10.1007%2Fs11423-026-10771-3/MediaObjects/11423_2026_10771_Fig1_HTML.png"
+      "analysis": "source",
+      "snippet": "This study aims to explore the mechanisms behind the formation of university students’ usage of Generative Artificial Intelligence (GenAI), with a focus on uncovering the synergistic interaction paths between technological cognitive factors and learning context demands in various condition combinations. Based on the Unified Theory of Acceptance and Use of Technology (UTAUT) and the Job Demands-Resources (JD-R) model, we construct a comprehensive analytical framework that includes both technological cognition and task context. Fuzzy-set Qualitative Comparative Analysis (fsQCA) is used to analyz"
     },
     {
       "title": "Scaffolding epistemic agency in AI-supported learning: a mixed-methods study of behavioural agency types in programming dialogue",
@@ -899,9 +814,6 @@
       "source": "Educational Technology Research and Development (Springer)",
       "published": "2026-12-11T00:00:00.000Z",
       "score": 50,
-      "summary_en": "Generative artificial intelligence can help students diagnose and revise programs, but assisted task completion does not establish that learners retain responsibility for understanding a solution. This study examined observable indicators of epistemic agency in undergraduate object-oriented programming dialogues with a reciprocal learning agent. Fifty students completed the pretest and AI-supported Java programming tasks; 49 completed the post-test. Multidimensional dialogue coding was combined with exploratory student-level analyses of post-test performance. Coding distinguished engagement, c",
-      "summary_fr": "Generative artificial intelligence can help students diagnose and revise programs, but assisted task completion does not establish that learners retain responsibility for understanding a solution. This study examined observable indicators of epistemic agency in undergraduate object-oriented programming dialogues with a reciprocal learning agent. Fifty students completed the pretest and AI-supported Java programming tasks; 49 completed the post-test. Multidimensional dialogue coding was combined with exploratory student-level analyses of post-test performance. Coding distinguished engagement, c",
-      "resume_fr": "Generative artificial intelligence can help students diagnose and revise programs, but assisted task completion does not establish that learners retain responsibility for understanding a solution. This study examined observable indicators of epistemic agency in undergraduate object-oriented programming dialogues with a reciprocal learning agent. Fifty students completed the pretest and AI-supported Java programming tasks; 49 completed the post-test. Multidimensional dialogue coding was combined with exploratory student-level analyses of post-test performance. Coding distinguished engagement, c",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -910,7 +822,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://media.springernature.com/m685/springer-static/image/art%3A10.1007%2Fs11423-026-10775-z/MediaObjects/11423_2026_10775_Fig1_HTML.png"
+      "analysis": "source",
+      "snippet": "Generative artificial intelligence can help students diagnose and revise programs, but assisted task completion does not establish that learners retain responsibility for understanding a solution. This study examined observable indicators of epistemic agency in undergraduate object-oriented programming dialogues with a reciprocal learning agent. Fifty students completed the pretest and AI-supported Java programming tasks; 49 completed the post-test. Multidimensional dialogue coding was combined with exploratory student-level analyses of post-test performance. Coding distinguished engagement, c"
     },
     {
       "title": "Transformer-in-Paper and The Next Word Lab: An open hands-on resource for language-model literacy",
@@ -918,9 +831,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-10T19:38:50.000Z",
       "score": 65,
-      "summary_en": "Language-model interfaces reveal little about how text predictions are computed or how training differs from inference. We developed Transformer-in-Paper and The Next Word Lab, an open-source educational resource connecting manual arithmetic to model training, domain adaptation, and the distinction between prediction and factual verification. Designed for researchers, educators, administrators, and students without programming or advanced mathematics, the package combines printable worksheets, a web-based softmax calculator, a visual bridge, and a containerized application. Learners calculate ",
-      "summary_fr": "Language-model interfaces reveal little about how text predictions are computed or how training differs from inference. We developed Transformer-in-Paper and The Next Word Lab, an open-source educational resource connecting manual arithmetic to model training, domain adaptation, and the distinction between prediction and factual verification. Designed for researchers, educators, administrators, and students without programming or advanced mathematics, the package combines printable worksheets, a web-based softmax calculator, a visual bridge, and a containerized application. Learners calculate ",
-      "resume_fr": "Language-model interfaces reveal little about how text predictions are computed or how training differs from inference. We developed Transformer-in-Paper and The Next Word Lab, an open-source educational resource connecting manual arithmetic to model training, domain adaptation, and the distinction between prediction and factual verification. Designed for researchers, educators, administrators, and students without programming or advanced mathematics, the package combines printable worksheets, a web-based softmax calculator, a visual bridge, and a containerized application. Learners calculate ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -929,7 +839,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Language-model interfaces reveal little about how text predictions are computed or how training differs from inference. We developed Transformer-in-Paper and The Next Word Lab, an open-source educational resource connecting manual arithmetic to model training, domain adaptation, and the distinction between prediction and factual verification. Designed for researchers, educators, administrators, and students without programming or advanced mathematics, the package combines printable worksheets, a web-based softmax calculator, a visual bridge, and a containerized application. Learners calculate "
     },
     {
       "title": "R3Coach: Reconstruction, Recommendation, and Responsive Guidance for In-situ XR Fitness Training",
@@ -937,9 +848,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-10T19:11:13.000Z",
       "score": 85,
-      "summary_en": "Low-intensity exercise has become a common choice for at-home fitness. Despite advances in immersive fitness training, existing systems still lack a unified in-situ training loop. They provide limited support for real-time self-observation and intent-driven movement selection, while corrective feedback remains difficult to act on without interrupting practice. To address these challenges, we present R$^{3}$Coach, a multi-agent in-situ extended reality (XR) system for low-intensity fitness training. Inspired by the exercise-prescription framework in physical education, R$^{3}$Coach implements a",
-      "summary_fr": "Low-intensity exercise has become a common choice for at-home fitness. Despite advances in immersive fitness training, existing systems still lack a unified in-situ training loop. They provide limited support for real-time self-observation and intent-driven movement selection, while corrective feedback remains difficult to act on without interrupting practice. To address these challenges, we present R$^{3}$Coach, a multi-agent in-situ extended reality (XR) system for low-intensity fitness training. Inspired by the exercise-prescription framework in physical education, R$^{3}$Coach implements a",
-      "resume_fr": "Low-intensity exercise has become a common choice for at-home fitness. Despite advances in immersive fitness training, existing systems still lack a unified in-situ training loop. They provide limited support for real-time self-observation and intent-driven movement selection, while corrective feedback remains difficult to act on without interrupting practice. To address these challenges, we present R$^{3}$Coach, a multi-agent in-situ extended reality (XR) system for low-intensity fitness training. Inspired by the exercise-prescription framework in physical education, R$^{3}$Coach implements a",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -948,7 +856,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Low-intensity exercise has become a common choice for at-home fitness. Despite advances in immersive fitness training, existing systems still lack a unified in-situ training loop. They provide limited support for real-time self-observation and intent-driven movement selection, while corrective feedback remains difficult to act on without interrupting practice. To address these challenges, we present R$^{3}$Coach, a multi-agent in-situ extended reality (XR) system for low-intensity fitness training. Inspired by the exercise-prescription framework in physical education, R$^{3}$Coach implements a"
     },
     {
       "title": "Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations",
@@ -956,9 +865,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-10T18:59:32.000Z",
       "score": 70,
-      "summary_en": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not the corresponding joint commands. This missing information is crucial during contact, when applying forces to objects or the environment requires joint commands to differ from the hand's observed configuration. Robot teleoperation data directly capture this missing information through the residual between commanded joint targets and observed hand states. In th",
-      "summary_fr": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not the corresponding joint commands. This missing information is crucial during contact, when applying forces to objects or the environment requires joint commands to differ from the hand's observed configuration. Robot teleoperation data directly capture this missing information through the residual between commanded joint targets and observed hand states. In th",
-      "resume_fr": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not the corresponding joint commands. This missing information is crucial during contact, when applying forces to objects or the environment requires joint commands to differ from the hand's observed configuration. Robot teleoperation data directly capture this missing information through the residual between commanded joint targets and observed hand states. In th",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -967,7 +873,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "For dexterous hands, kinematic demonstrations from motion-capture gloves and DexUMI-style exoskeletons are easier and faster to collect than demonstrations collected via robot teleoperation, but they record only observed hand motion, not the corresponding joint commands. This missing information is crucial during contact, when applying forces to objects or the environment requires joint commands to differ from the hand's observed configuration. Robot teleoperation data directly capture this missing information through the residual between commanded joint targets and observed hand states. In th"
     },
     {
       "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
@@ -975,9 +882,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-10T18:59:12.000Z",
       "score": 70,
-      "summary_en": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream constraints unverified until trajectories and feedback barriers are evaluated. We present DexReach, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and onlin",
-      "summary_fr": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream constraints unverified until trajectories and feedback barriers are evaluated. We present DexReach, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and onlin",
-      "resume_fr": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream constraints unverified until trajectories and feedback barriers are evaluated. We present DexReach, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and onlin",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -986,7 +890,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Task-driven multifingered manipulation requires contacts sustaining prescribed task wrenches within friction cones and effort bounds at the reached posture, alongside collision-free acquisition, waypoint transport, receptacle placement, release, and withdrawal. Because contact Jacobians and gravity torques vary across the chain, floating-hand load checks can fail after arm inverse kinematics (IK), leaving downstream constraints unverified until trajectories and feedback barriers are evaluated. We present DexReach, a GPU-accelerated, task-driven whole-body grasp, contact-aware motion, and onlin"
     },
     {
       "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
@@ -994,9 +899,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-10T18:57:36.000Z",
       "score": 70,
-      "summary_en": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the ",
-      "summary_fr": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the ",
-      "resume_fr": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1005,7 +907,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "On-policy self-distillation (OPSD) is a post-training technique in which a model teaches itself by distilling from a copy which is granted privileged context, such as the ground-truth answer to the task. It has been reported to match or outperform reinforcement learning with verifiable rewards, such as GRPO, while producing much shorter reasoning. However, on some tasks OPSD cuts reasoning so aggressively that accuracy drops sharply, a phenomenon called thinking collapse. Using the framework of usable, or $\\mathcal{V}$-, information, we find that the longer and more relevant to the answer the "
     },
     {
       "title": "FACT: Curating Learned Dynamics for MPPI When Most Logs Are Wrong",
@@ -1013,9 +916,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-10T18:41:47.000Z",
       "score": 70,
-      "summary_en": "A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot. FACT (Failure-Anchored Curation of Training logs) uses a short trusted trajectory from that robot, typically a failure, as an attribution target. It removes every log whose mean gradient-alignment score opposes the reference and retrains, with no removal count to tune. On a quadrotor simulated from real NeuroBEM logs, with 67% of descent data faulty, one crash dive lowers the crash rat",
-      "summary_fr": "A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot. FACT (Failure-Anchored Curation of Training logs) uses a short trusted trajectory from that robot, typically a failure, as an attribution target. It removes every log whose mean gradient-alignment score opposes the reference and retrains, with no removal count to tune. On a quadrotor simulated from real NeuroBEM logs, with 67% of descent data faulty, one crash dive lowers the crash rat",
-      "resume_fr": "A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot. FACT (Failure-Anchored Curation of Training logs) uses a short trusted trajectory from that robot, typically a failure, as an attribution target. It removes every log whose mean gradient-alignment score opposes the reference and retrains, with no removal count to tune. On a quadrotor simulated from real NeuroBEM logs, with 67% of descent data faulty, one crash dive lowers the crash rat",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1024,7 +924,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "A dynamics model trained on consistently wrong logs can make MPPI confidently unsafe. When faulty logs form a majority in a regime, the logs alone cannot reliably identify which group matches the deployed robot. FACT (Failure-Anchored Curation of Training logs) uses a short trusted trajectory from that robot, typically a failure, as an attribution target. It removes every log whose mean gradient-alignment score opposes the reference and retrains, with no removal count to tune. On a quadrotor simulated from real NeuroBEM logs, with 67% of descent data faulty, one crash dive lowers the crash rat"
     },
     {
       "title": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
@@ -1032,9 +933,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-10T17:59:09.000Z",
       "score": 70,
-      "summary_en": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while geometric foundation models (GFMs) encode spatial knowledge but lack vision-instruction priors for task-conditioned control. We present WarpGeo-VLA, which combines VLA instruction understanding with geometric prediction and action refinement. To support future prediction under large UAV viewpoint changes, we use current depth and a VLA motion proposal to warp the",
-      "summary_fr": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while geometric foundation models (GFMs) encode spatial knowledge but lack vision-instruction priors for task-conditioned control. We present WarpGeo-VLA, which combines VLA instruction understanding with geometric prediction and action refinement. To support future prediction under large UAV viewpoint changes, we use current depth and a VLA motion proposal to warp the",
-      "resume_fr": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while geometric foundation models (GFMs) encode spatial knowledge but lack vision-instruction priors for task-conditioned control. We present WarpGeo-VLA, which combines VLA instruction understanding with geometric prediction and action refinement. To support future prediction under large UAV viewpoint changes, we use current depth and a VLA motion proposal to warp the",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1043,7 +941,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Language-guided UAV navigation requires connecting instructions to three-dimensional motion and its visual consequences. Vision-language-action models (VLAs) and world action models (WAMs) often leave spatial structure implicit, while geometric foundation models (GFMs) encode spatial knowledge but lack vision-instruction priors for task-conditioned control. We present WarpGeo-VLA, which combines VLA instruction understanding with geometric prediction and action refinement. To support future prediction under large UAV viewpoint changes, we use current depth and a VLA motion proposal to warp the"
     },
     {
       "title": "LLM-Human Agreement in AES: A Meta-Analysis of Studies Using TOEFL11",
@@ -1051,9 +950,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-10T16:18:07.000Z",
       "score": 65,
-      "summary_en": "Reported agreement between large language model (LLM) scores and human ratings in automated essay scoring (AES) varies substantially across studies, which differ in educational contexts, writing tasks, datasets, scoring rubrics, prompting strategies, model types, and agreement metrics, etc. To improve comparability, this meta-analysis focused on studies using the TOEFL11 corpus and reporting quadratic weighted kappa (QWK). A systematic search of published and unpublished studies from January 2022 to August 2026 identified 12 eligible studies contributing 91 QWK estimates, of which 89 were reta",
-      "summary_fr": "Reported agreement between large language model (LLM) scores and human ratings in automated essay scoring (AES) varies substantially across studies, which differ in educational contexts, writing tasks, datasets, scoring rubrics, prompting strategies, model types, and agreement metrics, etc. To improve comparability, this meta-analysis focused on studies using the TOEFL11 corpus and reporting quadratic weighted kappa (QWK). A systematic search of published and unpublished studies from January 2022 to August 2026 identified 12 eligible studies contributing 91 QWK estimates, of which 89 were reta",
-      "resume_fr": "Reported agreement between large language model (LLM) scores and human ratings in automated essay scoring (AES) varies substantially across studies, which differ in educational contexts, writing tasks, datasets, scoring rubrics, prompting strategies, model types, and agreement metrics, etc. To improve comparability, this meta-analysis focused on studies using the TOEFL11 corpus and reporting quadratic weighted kappa (QWK). A systematic search of published and unpublished studies from January 2022 to August 2026 identified 12 eligible studies contributing 91 QWK estimates, of which 89 were reta",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1062,7 +958,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Reported agreement between large language model (LLM) scores and human ratings in automated essay scoring (AES) varies substantially across studies, which differ in educational contexts, writing tasks, datasets, scoring rubrics, prompting strategies, model types, and agreement metrics, etc. To improve comparability, this meta-analysis focused on studies using the TOEFL11 corpus and reporting quadratic weighted kappa (QWK). A systematic search of published and unpublished studies from January 2022 to August 2026 identified 12 eligible studies contributing 91 QWK estimates, of which 89 were reta"
     },
     {
       "title": "From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG",
@@ -1070,9 +967,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-10T09:19:46.000Z",
       "score": 65,
-      "summary_en": "The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper builds a light tier with a single agent and a heavy tier that separates generation from verification, and evaluates both with a two-stage framework to quantify \"stably exceeding experts\"",
-      "summary_fr": "The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper builds a light tier with a single agent and a heavy tier that separates generation from verification, and evaluates both with a two-stage framework to quantify \"stably exceeding experts\"",
-      "resume_fr": "The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper builds a light tier with a single agent and a heavy tier that separates generation from verification, and evaluates both with a two-stage framework to quantify \"stably exceeding experts\"",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1081,7 +975,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "The non-determinism of large language models is the fundamental obstacle to deploying them in high-precision domains such as finance, law, medicine, and education, and no sampling parameter can remove it from inside a monolithic model. What these domains need is not a probably correct answer but a deterministic one that is deliverable, auditable, and accountable. On a tax-regulation knowledge graph, this paper builds a light tier with a single agent and a heavy tier that separates generation from verification, and evaluates both with a two-stage framework to quantify \"stably exceeding experts\""
     },
     {
       "title": "Modeling the Dynamic Interplay of Students' Empathic Responses and Problem Solving During Interaction with a Role-Playing AI Agent",
@@ -1089,9 +984,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-10T06:49:40.000Z",
       "score": 85,
-      "summary_en": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
-      "summary_fr": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
-      "resume_fr": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1100,7 +992,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its"
     },
     {
       "title": "Modeling the Dynamic Interplay of Students' Empathic Responses and Problem Solving During Interaction with a Role-Playing AI Agent",
@@ -1108,9 +1001,6 @@
       "source": "arXiv – cs.HC + education",
       "published": "2026-12-10T06:49:40.000Z",
       "score": 85,
-      "summary_en": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
-      "summary_fr": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
-      "resume_fr": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1119,7 +1009,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "As AI agents become increasingly involved in problem solving, it is important to understand how students coordinate cognitive and social processes when working with them. This study examined how students' empathic responses and problem-solving behaviors co-occurred over time while they collaborated with a role-playing agent that represented a human stakeholder, i.e., a virtual teacher whose lesson had failed. Fifty-one college students completed a 30-minute consultation with the agent. Each student utterance was coded for its empathic response to the teacher's expressed perspective and for its"
     },
     {
       "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
@@ -1127,9 +1018,6 @@
       "source": "arXiv – cs.LG + learning analytics",
       "published": "2026-12-09T18:59:52.000Z",
       "score": 50,
-      "summary_en": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training",
-      "summary_fr": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training",
-      "resume_fr": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1138,7 +1026,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation. However, prior approaches typically contrast a task-specific, RL-trained teacher with a base policy, limiting scalability to larger teacher models and broader task domains. We instead propose to contrast a strong teacher with a negatively steered version of itself, using a natural-language description encouraging undesirable behaviors. This removes the need for task-specific RL training"
     },
     {
       "title": "MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing",
@@ -1146,9 +1035,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-09T18:11:18.000Z",
       "score": 50,
-      "summary_en": "Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and contrastive losses, reward complete match between the representations of parallel sentences without explicitly distinguishing task-relevant differences from language identity. In a controlled steering exp",
-      "summary_fr": "Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and contrastive losses, reward complete match between the representations of parallel sentences without explicitly distinguishing task-relevant differences from language identity. In a controlled steering exp",
-      "resume_fr": "Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and contrastive losses, reward complete match between the representations of parallel sentences without explicitly distinguishing task-relevant differences from language identity. In a controlled steering exp",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1157,7 +1043,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and contrastive losses, reward complete match between the representations of parallel sentences without explicitly distinguishing task-relevant differences from language identity. In a controlled steering exp"
     },
     {
       "title": "The Learning Self-Tuning Regulator Revived and Extended for Robot Tasks That Repeat but Not Exactly",
@@ -1165,9 +1052,6 @@
       "source": "arXiv – cs.RO (Robotics)",
       "published": "2026-12-09T18:08:19.000Z",
       "score": 70,
-      "summary_en": "Robots repeat their tasks, but rarely identically. The Learning Self-Tuning Regulator (LSTR) of Li, Beigi, et al. (1990, 1993) learns a local model of the robot at every sampling instant across the repetitions. It was tested then on a piezoelectric actuator, when computers allowed only limited simulation. This paper revives it, with simulations at scale and bounds. It introduces the Extended LSTR (ELSTR), which also learns along the sampling instants, fusing the two priors by covariance intersection, and its hybrid start, the H-ELSTR. Every regulator sets its own gain. Qualitative bounds, unde",
-      "summary_fr": "Robots repeat their tasks, but rarely identically. The Learning Self-Tuning Regulator (LSTR) of Li, Beigi, et al. (1990, 1993) learns a local model of the robot at every sampling instant across the repetitions. It was tested then on a piezoelectric actuator, when computers allowed only limited simulation. This paper revives it, with simulations at scale and bounds. It introduces the Extended LSTR (ELSTR), which also learns along the sampling instants, fusing the two priors by covariance intersection, and its hybrid start, the H-ELSTR. Every regulator sets its own gain. Qualitative bounds, unde",
-      "resume_fr": "Robots repeat their tasks, but rarely identically. The Learning Self-Tuning Regulator (LSTR) of Li, Beigi, et al. (1990, 1993) learns a local model of the robot at every sampling instant across the repetitions. It was tested then on a piezoelectric actuator, when computers allowed only limited simulation. This paper revives it, with simulations at scale and bounds. It introduces the Extended LSTR (ELSTR), which also learns along the sampling instants, fusing the two priors by covariance intersection, and its hybrid start, the H-ELSTR. Every regulator sets its own gain. Qualitative bounds, unde",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1176,7 +1060,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Robots repeat their tasks, but rarely identically. The Learning Self-Tuning Regulator (LSTR) of Li, Beigi, et al. (1990, 1993) learns a local model of the robot at every sampling instant across the repetitions. It was tested then on a piezoelectric actuator, when computers allowed only limited simulation. This paper revives it, with simulations at scale and bounds. It introduces the Extended LSTR (ELSTR), which also learns along the sampling instants, fusing the two priors by covariance intersection, and its hybrid start, the H-ELSTR. Every regulator sets its own gain. Qualitative bounds, unde"
     },
     {
       "title": "HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs",
@@ -1184,9 +1069,6 @@
       "source": "arXiv – cs.CL (NLP/LLM)",
       "published": "2026-12-09T17:46:31.000Z",
       "score": 70,
-      "summary_en": "Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index, and hypergraph-guided training framework spanning 72 repository builds (17.24M declarations and 164.3M proof-premise records). We construct frozen whole-paper splits (train, val, test, and live-audi",
-      "summary_fr": "Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index, and hypergraph-guided training framework spanning 72 repository builds (17.24M declarations and 164.3M proof-premise records). We construct frozen whole-paper splits (train, val, test, and live-audi",
-      "resume_fr": "Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index, and hypergraph-guided training framework spanning 72 repository builds (17.24M declarations and 164.3M proof-premise records). We construct frozen whole-paper splits (train, val, test, and live-audi",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1195,7 +1077,8 @@
         "impact": 0
       },
       "reason": "Heuristique: Recherche=35, Politiques=35, Institution=0, Impact=0.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index, and hypergraph-guided training framework spanning 72 repository builds (17.24M declarations and 164.3M proof-premise records). We construct frozen whole-paper splits (train, val, test, and live-audi"
     },
     {
       "title": "Each Base Learner Should Have Unique Features: Interpretable Stacked Generalization in Audio-based Developmental Health Screening",
@@ -1203,9 +1086,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-09T16:48:58.000Z",
       "score": 50,
-      "summary_en": "Learning and communication disorders affect approximately 5% and 8-9% of children worldwide, respectively, yet many remain unidentified due to limited access to developmental and allied health specialists. In the Philippines, 61% of students with disabilities in the public education system lack formal diagnoses, two out of three teachers report insufficient training to screen students, and practical constraints limit specialist deployment. To address these challenges, in partnership with specialists, we co-developed SABAY (Screening using AI-Based Assistance for Young Children), an end-to-end ",
-      "summary_fr": "Learning and communication disorders affect approximately 5% and 8-9% of children worldwide, respectively, yet many remain unidentified due to limited access to developmental and allied health specialists. In the Philippines, 61% of students with disabilities in the public education system lack formal diagnoses, two out of three teachers report insufficient training to screen students, and practical constraints limit specialist deployment. To address these challenges, in partnership with specialists, we co-developed SABAY (Screening using AI-Based Assistance for Young Children), an end-to-end ",
-      "resume_fr": "Learning and communication disorders affect approximately 5% and 8-9% of children worldwide, respectively, yet many remain unidentified due to limited access to developmental and allied health specialists. In the Philippines, 61% of students with disabilities in the public education system lack formal diagnoses, two out of three teachers report insufficient training to screen students, and practical constraints limit specialist deployment. To address these challenges, in partnership with specialists, we co-developed SABAY (Screening using AI-Based Assistance for Young Children), an end-to-end ",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1214,7 +1094,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=0, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Learning and communication disorders affect approximately 5% and 8-9% of children worldwide, respectively, yet many remain unidentified due to limited access to developmental and allied health specialists. In the Philippines, 61% of students with disabilities in the public education system lack formal diagnoses, two out of three teachers report insufficient training to screen students, and practical constraints limit specialist deployment. To address these challenges, in partnership with specialists, we co-developed SABAY (Screening using AI-Based Assistance for Young Children), an end-to-end "
     },
     {
       "title": "Beyond Closed Vocabularies:A Benchmark for Continual Knowledge Tracing",
@@ -1222,9 +1103,6 @@
       "source": "arXiv – cs.AI + education/MOOC",
       "published": "2026-12-09T06:59:21.000Z",
       "score": 65,
-      "summary_en": "Knowledge tracing estimates learner knowledge from educational interaction sequences. Online platforms continually introduce new exercises, yet standard benchmarks rarely specify when an exercise identity becomes directly addressable over time. Under the same chronological split, building a global item index in advance versus expanding the vocabulary through training history alters identity exposure at each evaluation boundary. We formalize this distinction through a dynamic item-incremental benchmark that expands the visible item vocabulary only through permitted training history and audits o",
-      "summary_fr": "Knowledge tracing estimates learner knowledge from educational interaction sequences. Online platforms continually introduce new exercises, yet standard benchmarks rarely specify when an exercise identity becomes directly addressable over time. Under the same chronological split, building a global item index in advance versus expanding the vocabulary through training history alters identity exposure at each evaluation boundary. We formalize this distinction through a dynamic item-incremental benchmark that expands the visible item vocabulary only through permitted training history and audits o",
-      "resume_fr": "Knowledge tracing estimates learner knowledge from educational interaction sequences. Online platforms continually introduce new exercises, yet standard benchmarks rarely specify when an exercise identity becomes directly addressable over time. Under the same chronological split, building a global item index in advance versus expanding the vocabulary through training history alters identity exposure at each evaluation boundary. We formalize this distinction through a dynamic item-incremental benchmark that expands the visible item vocabulary only through permitted training history and audits o",
       "tags": [],
       "breakdown": {
         "research": 35,
@@ -1233,7 +1111,8 @@
         "impact": 15
       },
       "reason": "Heuristique: Recherche=35, Politiques=0, Institution=15, Impact=15.",
-      "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+      "analysis": "source",
+      "snippet": "Knowledge tracing estimates learner knowledge from educational interaction sequences. Online platforms continually introduce new exercises, yet standard benchmarks rarely specify when an exercise identity becomes directly addressable over time. Under the same chronological split, building a global item index in advance versus expanding the vocabulary through training history alters identity exposure at each evaluation boundary. We formalize this distinction through a dynamic item-incremental benchmark that expands the visible item vocabulary only through permitted training history and audits o"
     }
   ]
 }

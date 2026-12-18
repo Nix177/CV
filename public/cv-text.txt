@@ -1,9 +1,9 @@
 Nicolas Tuor — CV et contexte RAG pour chatbot
-Version RAG: sources indexées par /api/chat = public/cv-text.txt + public/portfolio-data.js.
+Version RAG: sources indexées par /api/chat = public/cv-text.txt + public/data/rag-knowledge-base.json + index technique des projets.
 Le chatbot ne doit répondre qu'à partir de ces sources et signaler clairement les informations absentes. Les PDF visibles du CV sont dans public/assets/cv/.
 
 === Profil actuel ===
-Nicolas Tuor est enseignant diplômé et titulaire d'un Master en didactique disciplinaire, orientation informatique, obtenu à la HEP Lausanne. Son profil relie enseignement primaire, didactique de l'informatique, pensée critique, vulgarisation scientifique, prototypage numérique et usages responsables de l'IA en éducation. Il travaille avec des élèves, des enseignants, des projets de médiation et des outils numériques, avec une attention forte portée à la confiance, à la vérification et à la responsabilité dans l'usage des technologies.
+Depuis octobre 2026, Nicolas Tuor est Fachspezialist KI chez HIS. Il est également enseignant diplômé et titulaire d'un Master en didactique disciplinaire, orientation informatique, obtenu à la HEP Lausanne. Son profil relie enseignement primaire, didactique de l'informatique, pensée critique, vulgarisation scientifique, prototypage numérique et usages responsables de l'IA en éducation. Son expérience réunit enseignement primaire, médiation et outils numériques, avec une attention forte portée à la confiance, à la vérification et à la responsabilité dans l'usage des technologies.
 
 === Contact public ===
 Site personnel: https://www.nicolastuor.ch
@@ -41,12 +41,15 @@ Suivi publié: dix semaines plus tard, les quatre groupes observés se souvenaie
 Limites: l'échantillon reste limité à 36 élèves et deux classes; le suivi de durabilité porte sur quatre groupes; l'efficacité observée dépend aussi de la maîtrise des concepts de programmation. Ces résultats soutiennent l'enseignement explicite et le transfert, mais ne doivent pas être généralisés sans précaution.
 
 === Expérience récente et actuelle ===
-• 2019-présent — Enseignant primaire sur divers degrés scolaires.
+• Depuis octobre 2026 — Fachspezialist KI chez HIS. Aucun détail sur les missions internes de ce poste n’est publié.
+• 2019–2026 — Enseignant primaire à différents degrés. En 2026, enseignement à l’École du Bourg à Fribourg.
   – Écoles mentionnées dans le CV : Masonnens, Villa-Thérèse, Praroman, Echarlens, Chénens, Corminboeuf, Vuisternens-devant-Romont et École du Bourg 2025-2026.
   – Projet récent en cours de musique : production de musique électronique avec les élèves dans GarageBand.
-• 2025-présent — Projet BNF à la HEP Fribourg.
+• 3 novembre 2025 – 30 avril 2026 — Assistant scientifique à 50 % en stage BNF au Centre de formation à l’enseignement pour le degré primaire de l’Université de Fribourg (UNIFR).
+  – Ressources numériques en éthique et philosophie. Conception et développement d’une maquette du jeu Belles-Terres, de ses modalités de jeu et de personnages interactifs soutenus par l’IA.
+  – Conception et développement de Philo News, https://philo-news.ch/.
   – Développement exploratoire d'outils d'IA pour l'enseignement de l'éthique.
-  – Agora Numérique : scénarios collaboratifs avec dilemmes philosophiques.
+• Projet Agora Numérique : scénarios collaboratifs avec dilemmes philosophiques.
   – Mode solo : expérience interactive de type livre dont vous êtes le héros, avec objectif de déploiement mobile.
   – URL solo : https://nix177.github.io/mode-solo-rpg-ethics/
   – URL multi : https://nix177.github.io/agora-numerique/
@@ -97,7 +100,7 @@ Projet pédagogique et muséal en cours autour des osselets, des astragales et d
 • Rover Nova & bras robotique : rover 6x6 / rocker-bogie avec bras manipulateur, architecture distribuée et alimentation actuelle 4S 18650.
 • BM-800 Mod : transformation d'un micro BM-800 avec circuit Alice/Schoeps simplifié et capsule RK-47.
 • Karaoke Studio : outil web pour créer des karaokés pédagogiques, synchroniser les paroles et exporter un lecteur HTML autonome.
-• IA News Éthique : démonstrateur React/n8n avec services externes et mode de secours simulé ; il ne vérifie pas automatiquement toute l'actualité.
+• Philo News : démonstrateur React/n8n avec services externes et mode de secours simulé ; il ne vérifie pas automatiquement toute l'actualité.
 • Agora Numérique : prototype collectif et démonstrateur solo de scénarios éthiques pour l'enseignement.
 • Documate et PetNames : démonstrations liées depuis le portfolio ; leur code ou la contribution personnelle exacte ne sont pas entièrement vérifiés dans le dépôt CV.
 • Vocal Walls : prototype web/mobile de notes audio géolocalisées avec backend Express ; les fonctions H3, audio spatial 3D et entropie ne sont pas confirmées dans le code audité.
@@ -126,7 +129,7 @@ Une partie importante des prototypes a été conçue avec l'aide d'assistants IA
 • Dépannage typique : Zener ou condensateur inversé, saletés en haute impédance, masse XLR, mauvais biais ou JFET inversé.
 
 === Chatbot de profil et RAG réel ===
-Le chatbot de profil s'appuie sur deux sources locales : public/cv-text.txt pour le contexte narratif et public/portfolio-data.js pour les projets affichés dans le portfolio. Il utilise un RAG in-memory simple, basé sur des chunks et un score lexical, puis envoie seulement les passages retenus au modèle. Le frontend est en JavaScript vanilla, l'API est une fonction serverless Vercel Node.js, et les fournisseurs LLM sont configurables via variables d'environnement. Le curseur de liberté contrôle la température et les réponses doivent rester prudentes lorsque l'information n'est pas présente dans le contexte. profile.json n'est pas utilisé par /api/chat.
+Le chatbot de profil s'appuie sur deux sources locales : public/cv-text.txt pour le contexte narratif et public/data/rag-knowledge-base.json + index technique des projets pour les projets affichés dans le portfolio. Il utilise un RAG in-memory simple, basé sur des chunks et un score lexical, puis envoie seulement les passages retenus au modèle. Le frontend est en JavaScript vanilla, l'API est une fonction serverless Vercel Node.js, et les fournisseurs LLM sont configurables via variables d'environnement. Le curseur de liberté contrôle la température et les réponses doivent rester prudentes lorsque l'information n'est pas présente dans le contexte. profile.json n'est pas utilisé par /api/chat.
 
 === Architecture du site et développements récents ===
 • Site statique déployé sur Vercel, avec fonctions serverless Node.js/ESM pour les endpoints IA.
@@ -139,7 +142,10 @@ Le chatbot de profil s'appuie sur deux sources locales : public/cv-text.txt pour
 
 === Repères multilingues pour le chatbot ===
 FR — Formation : Master en didactique disciplinaire orientation informatique à la HEP Lausanne ; Bachelor en enseignement préscolaire et primaire à la HEP Fribourg ; publication 2025 sur l'enseignement explicite du débogage au primaire.
-FR — Projets d'éducation numérique : BNF / Agora Numérique, IA News Éthique, Karaoke Studio, chatbot RAG, Histoire d'Os, travaux EdTech autour d'educa.ch, Navigator, Edulog et conformité RGPD/LPD.
+FR — Projets d'éducation numérique : BNF à l’Université de Fribourg, Belles-Terres, Agora Numérique, Philo News, Karaoke Studio, chatbot RAG, Histoire d'Os, travaux EdTech autour d'educa.ch, Navigator, Edulog et conformité RGPD/LPD.
 EN — Strengths for an EdTech role: primary teaching, computer science didactics, responsible AI, educational tool evaluation, data/privacy awareness, prototyping, n8n automation, GitHub/Codex workflows and science communication.
 DE — Digitale Bildung: Erfahrung mit Primarschule, Fachdidaktik Informatik, verantwortungsvoller KI, EdTech-Analyse, educa.ch, Navigator, Edulog, Datenschutz nach DSGVO/LPD, n8n-Automatisierung und pädagogischer Vermittlung.
 DE — Ausbildung: Master in Fachdidaktik Informatik an der PH Lausanne, Bachelor Vorschul- und Primarstufe an der PH Freiburg, Deutsch C1 mit sehr sicherem passivem Verständnis; aktive Ausdrucksfähigkeit durch Immersion reaktivierbar, Englisch C2, Französisch Muttersprache.
+
+EN — Since October 2026, Nicolas has worked as Fachspezialist KI (AI specialist) at HIS. He taught several primary grades at École du Bourg in Fribourg in 2026. From 3 November 2025 to 30 April 2026 he was a research assistant (50%, BNF placement) at the University of Fribourg, working on Belles-Terres and Philo News.
+DE — Seit Oktober 2026 arbeitet Nicolas als Fachspezialist KI bei HIS. 2026 unterrichtete er an der École du Bourg in Freiburg auf verschiedenen Primarstufen. Vom 3. November 2025 bis 30. April 2026 war er wissenschaftlicher Assistent im BNF-Praktikum (50 %) an der Universität Freiburg. Zu den Projekten gehörten Belles-Terres und Philo News.

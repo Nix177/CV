@@ -5,3 +5,10 @@ node_modules/
 .vercel/
 .rag-cache/
 .DS_Store
+
+# Private data and reproducible browser bundles
+data/ff-feedback/
+public/vendor/
+.env.*
+!.env.example
+.playwright-cli/

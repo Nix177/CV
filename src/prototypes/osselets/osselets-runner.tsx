@@ -7,7 +7,6 @@ const IMG_BASES = [
   "/assets/games/osselets/img/",       // fallback si déplacé plus tard
 ];
 const AUDIO_BASE = "/assets/games/osselets/audio/";
-const OSSELET_IMG_DIR = "osselets/";   // pour le mini-jeu (images 2D d'osselets)
 
 const AUDIO = { // MP3 uniquement
   music: "game-music-1.mp3",
@@ -198,16 +197,6 @@ function AstragalusRunner() {
     amuletsRef.current.speed  = await loadImageSmart(AMULET_FILES.speed);
     amuletsRef.current.purify = await loadImageSmart(AMULET_FILES.purify);
     amuletsRef.current.ward   = await loadImageSmart(AMULET_FILES.ward);
-  })(); }, []);
-
-  /* ---------- Mini-jeu osselets (placeholder assets) ---------- */
-  const osseletsRef = useRef({ imgs: [] });
-  useEffect(() => { (async () => {
-    // Charge 1..5 + shadow si présent (non bloquant)
-    const arr = [];
-    for (let i=1;i<=5;i++){ const im = await loadImageSmart(OSSELET_IMG_DIR + `osselet (${i}).png`); if (im) arr.push(im); }
-    const shadow = await loadImageSmart(OSSELET_IMG_DIR + "osselet-shadow.png");
-    osseletsRef.current = { imgs: arr, shadow };
   })(); }, []);
 
   /* ---------- Monde & gameplay ---------- */
@@ -863,8 +852,7 @@ function AstragalusRunner() {
           </div>
 
           <div style={{fontSize:12, color:"#6b7280", marginTop:8}}>
-            Héros via <code>hero.anim.json</code>. Ours via <code>bear.anim.json</code> ou fichiers <code>bear(1..6).png</code>/<code>bear (1..6).png</code>.  
-            Osselets 2D (mini-jeu) : <code>/assets/games/osselets/audio/img/osselets/osselet (1..5).png</code> (+ <code>osselet-shadow.png</code> optionnel).
+          ← → · ↑ / Space
           </div>
         </div>
       </div>

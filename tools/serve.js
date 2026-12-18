@@ -1,12 +1,13 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
-import chat from '../api/chat.js';
-import ff from '../api/ff-chat.js';
-import lang from '../api/lang-seed.js';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
+const routes = JSON.parse(fs.readFileSync('vercel.json','utf8'));
+
 const MIME = {
+    '.mjs': 'text/javascript', '.wasm':'application/wasm', '.mp3':'audio/mpeg', '.webp':'image/webp',
+    '.txt':'text/plain; charset=utf-8','.xml':'application/xml', '.glb':'model/gltf-binary', '.ico':'image/x-icon',
     '.html': 'text/html',
     '.css': 'text/css',
     '.js': 'text/javascript',
@@ -18,27 +19,11 @@ const MIME = {
     '.pdf': 'application/pdf'
 };
 
-const handlers = {
-    '/api/chat': chat,
-    '/api/ff-chat': ff,
-    '/api/lang-seed': lang
-};
-
-const rewrites = new Map([
-    ['/voice-assistant', '/prototypes/voice-assistant-preview.html'],
-    ['/ai-lab', '/lab.html'],
-    ['/ai-lab.html', '/lab.html'],
-    ['/ai-lab-en', '/lab.html'],
-    ['/ai-lab-en.html', '/lab.html'],
-    ['/ai-lab-de', '/lab.html'],
-    ['/ai-lab-de.html', '/lab.html'],
-    ['/lab', '/lab.html'],
-    ['/portfolio', '/portfolio.html'],
-    ['/cv', '/cv.html'],
-    ['/chatbot', '/chatbot.html'],
-    ['/fun-facts', '/fun-facts.html'],
-    ['/passions', '/passions.html']
-]);
+const handlers = {};
+for (const file of fs.readdirSync('api').filter(f => f.endsWith('.js'))) {
+    handlers['/api/' + file.slice(0,-3)] = (await import('../api/'+file)).default;
+}
+const rewrites = new Map(routes.rewrites.map(r => [r.source,r.destination]));
 
 function handleApi(req, res, handler) {
     let body = [];
@@ -73,7 +58,12 @@ function handleApi(req, res, handler) {
 
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
-    console.log(req.method, url.pathname);
+    req.query = Object.fromEntries(url.searchParams);
+    for(const {key,value} of routes.headers[0].headers) res.setHeader(key,value);
+    if(url.pathname==='/_vercel/insights/script.js'){res.writeHead(200,{'Content-Type':'application/javascript'});return res.end();}
+    const redirect=routes.redirects.find(r=>r.source===url.pathname.replace(/\.html$/,''));
+    if(redirect){res.writeHead(308,{Location:redirect.destination+url.search});return res.end();}
+
 
     if (handlers[url.pathname]) {
         return handleApi(req, res, handlers[url.pathname]);
@@ -81,7 +71,12 @@ const server = http.createServer(async (req, res) => {
 
     // Static
     const publicPath = rewrites.get(url.pathname) || (url.pathname === '/' ? '/index.html' : url.pathname);
-    let file = path.join(process.cwd(), 'public', publicPath);
+    const root = path.resolve("public");
+    let file;
+    try {
+        file = path.resolve(root, "." + decodeURIComponent(publicPath));
+        if (!file.startsWith(root + path.sep) || file.includes("\0")) throw Error();
+    } catch { res.writeHead(400); return res.end(); }
 
     // Clean URL support (e.g. /chatbot -> /chatbot.html)
     if (!fs.existsSync(file) && !path.extname(file)) {
@@ -98,6 +93,6 @@ const server = http.createServer(async (req, res) => {
     }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "127.0.0.1", () => {
     console.log(`Server started at http://localhost:${PORT}`);
 });

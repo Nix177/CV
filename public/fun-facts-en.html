@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -9,13 +9,8 @@
   <link rel="stylesheet" href="/style.css"/>
 
   <!-- hreflang -->
-  <link rel="alternate" hreflang="fr" href="/fun-facts.html">
-  <link rel="alternate" hreflang="en" href="/fun-facts-en.html">
-  <link rel="alternate" hreflang="de" href="/fun-facts-de.html">
-  <link rel="alternate" hreflang="x-default" href="/fun-facts.html">
 
   <!-- Global nav -->
-  <script defer src="/assets/js/nav.js"></script>
 
   <!-- Page-only light styles (same grid/IDs as FR page) -->
   <style>
@@ -40,9 +35,32 @@
     }
     @keyframes ff-shine{0%{background-position:100% 0}100%{background-position:0 0}}
   </style>
-  <script defer src="/_vercel/insights/script.js"></script>
+  
+<link rel="canonical" href="https://www.nicolastuor.ch/fun-facts-en">
+<meta name="description" content="Explore common myths and follow links to their sources.">
+<meta property="og:title" content="Fun Facts — Common misconceptions &amp; verified facts">
+<meta property="og:description" content="Explore common myths and follow links to their sources.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/fun-facts-en">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="fr" href="https://www.nicolastuor.ch/fun-facts">
+<link rel="alternate" hreflang="en" href="https://www.nicolastuor.ch/fun-facts-en">
+<link rel="alternate" hreflang="de" href="https://www.nicolastuor.ch/fun-facts-de">
+<link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/fun-facts">
 </head>
 <body>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#ff_root">Skip to content</a>
+<div class="nt-links"><a href="/index-en" class="nt-home" aria-label="Nicolas Tuor · Home"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-en" class="">CV</a><a href="/portfolio-en" class="nt-projects">Projects</a>
+<details><summary>Explore</summary><div class="nt-drop">
+<a href="/index-en" class="">Home</a><a href="/portfolio-en" class="nt-phone">Projects</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot-en" class="">Text assistant</a><a href="/voice-assistant?lang=en" class="">Voice assistant</a><a href="/tech-news-en" class="">Education news</a><a href="/fun-facts-en" class="" aria-current="page">Common myths</a><a href="/passions-en" class="">Interests</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Contact</a><details><summary aria-label="Languages · EN">EN</summary><div class="nt-drop"><a href="/fun-facts" class="" lang="fr">Français</a><a href="/fun-facts-en" class="" aria-current="page" lang="en">English</a><a href="/fun-facts-de" class="" lang="de">Deutsch</a></div></details></div>
+</nav>
 <main class="container section ff-wrap ff-pending" id="ff_root">
   <h1 class="title">Fun Facts — <span class="muted">Common misconceptions & verified facts</span></h1>
   <p class="lead">A playful selection — you learn something new every day.</p>
@@ -62,13 +80,12 @@
     <div id="facts-grid"></div>
   </section>
 
-  
   <!-- No fallback block here to avoid the empty square -->
 </main>
 
 <!-- Page JS -->
 <script defer src="/fun-facts.js"></script>
 <!-- Feedback badge -->
-<script defer src="/assets/js/feedback.js"></script>
+
 </body>
 </html>

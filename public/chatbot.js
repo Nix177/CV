@@ -240,7 +240,7 @@
 
     const payload = {
       message: q,
-      liberty: Number(range?.value ?? 2) || 2,
+      liberty: Number(range?.value ?? 0),
       concise: !!(concise && concise.checked),
       lang,
       provider: providerEl ? providerEl.value : "openai"
@@ -254,6 +254,12 @@
         body: JSON.stringify(payload)
       });
 
+      if (r.status === 429) {
+        const slow = {fr:"Réessayez dans quelques minutes.",en:"Please try again in a few minutes.",de:"Bitte in einigen Minuten erneut versuchen."};
+        botBubble.classList.remove("streaming");
+        botBubble.textContent = slow[lang] || slow.fr;
+        return;
+      }
       if (!r.ok) throw new Error("HTTP " + r.status);
 
       // Lecture du stream

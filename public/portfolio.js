@@ -111,7 +111,7 @@
             el("button", { id: "pfClose", class: "btn" }, T.close)
           ]),
           el("div", { class: "pf-frame" }, [
-            el("iframe", { id: "pfFrame", title: T.preview, sandbox: "allow-scripts allow-popups allow-same-origin" })
+            el("iframe", { id: "pfFrame", title: T.preview, sandbox: "allow-scripts allow-popups" })
           ]),
           el("div", { id: "pfMsg", class: "muted", style: "display:none;padding:8px 12px" }, T.blocked)
         ])
@@ -125,7 +125,7 @@
 
     if (frame) {
       frame.setAttribute("title", T.preview);
-      frame.setAttribute("sandbox", "allow-scripts allow-popups allow-same-origin");
+      frame.setAttribute("sandbox", "allow-scripts allow-popups");
       Object.assign(frame.style, { width: "100%", height: "100%", border: "0", background: "#fff" });
     }
     return { ovl, frame, title, close };
@@ -153,6 +153,8 @@
   function openOverlay(url, title) {
     if (!url) return;
     url = toAbsoluteUrl(url);
+    if (!/^https:\/\//i.test(url)) return;
+    const opener = document.activeElement;
 
     const { ovl, frame, title: titleEl, close } = getPfOverlay();
     if (!ovl || !frame || !close) return;
@@ -167,9 +169,10 @@
     ovl.classList.add("show");       // ton CSS affiche #pfOverlay quand .show est présent
     document.body.style.overflow = "hidden";
 
+    close.focus();
     // (re)charge l’iframe
     frame.removeAttribute("src");
-    frame.setAttribute("sandbox", "allow-scripts allow-popups allow-same-origin");
+    frame.setAttribute("sandbox", new URL(url).origin === location.origin ? "allow-scripts" : "allow-scripts allow-popups allow-same-origin");
 
     let loaded = false;
     const onLoad = () => { loaded = true; spin.style.display = "none"; };
@@ -186,6 +189,7 @@
       ovl.classList.remove("show");
       document.body.style.overflow = "";
       frame.removeAttribute("src");
+      opener?.focus();
       close.removeEventListener("click", closeAll);
       ovl.removeEventListener("click", onBackdrop);
       document.removeEventListener("keydown", onEsc);
@@ -209,7 +213,9 @@
     const hasUrl = url && url.length > 0;
     const video = it.video && it.video.url ? it.video : null;
 
-    const left = el("div", { class: "p-thumb", ...(img ? { style: `background-image:url(${img})` } : {}) });
+    const thumb = img?.replace(/\.(png|jpe?g)$/i, ".webp");
+    const left = el("div", { class:"p-thumb" }, thumb ?
+      el("img", { src:thumb, alt:"", loading:"lazy", decoding:"async" }) : null);
 
     // Actions : Aperçu/Visiter seulement si URL existe
     const actionsChildren = [];
@@ -249,12 +255,12 @@
     // Galerie d'images pour les entrées avec extraImages
     const galleryEl = hasGallery ? el("div", { class: "p-gallery" }, [
       // Image principale
-      el("img", { src: img, alt: title + " - résultat", class: "p-gallery-img", onClick: () => openImageModal(img, title + " - résultat") }),
+      el("img", { loading:"lazy", src: img, alt: title + " - résultat", class: "p-gallery-img", onClick: () => openImageModal(img, title + " - résultat") }),
       // Images supplémentaires
       ...extraImages.map((imgSrc, i) => {
         const labels = ["Blender", "ComfyUI", "PrusaSlicer"];
         const label = labels[i] || `Image ${i + 1}`;
-        return el("img", { src: imgSrc, alt: title + " - " + label, class: "p-gallery-img", onClick: () => openImageModal(imgSrc, title + " - " + label) });
+        return el("img", { loading:"lazy", src: imgSrc, alt: title + " - " + label, class: "p-gallery-img", onClick: () => openImageModal(imgSrc, title + " - " + label) });
       })
     ]) : null;
 
@@ -267,7 +273,7 @@
     ]) : null;
 
     const right = el("div", {}, [
-      el("h3", { class: "p-title", text: title }),
+      el("h2", { class: "p-title", text: title }),
       description ? el("p", { class: "p-desc", text: description }) : null,
       el("div", { class: "pf-tags" }, [
         el("span", { class: `badge status-badge status-${statusKey}`, text: getStatusLabel(it) }),
@@ -320,10 +326,11 @@
       filters.map(key => el("button", {
         type: "button",
         class: "btn portfolio-filter" + (key === activeFilter ? " active" : ""),
-        "data-filter": key,
+        "data-filter": key, "aria-pressed": String(key === activeFilter),
         onClick: () => {
           activeFilter = key;
           document.querySelectorAll(".portfolio-filter").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.dataset.filter === key));
             button.classList.toggle("active", button.getAttribute("data-filter") === key);
           });
           renderGrid(filterPortfolio(items, activeFilter));

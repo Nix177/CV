@@ -1,6 +1,6 @@
 import fs from "fs/promises";
-import OpenAI from "openai";
-import * as cheerio from "cheerio";
+import { analyzeBatch } from "./news-analysis.mjs";
+
 import { SOURCES } from "./sources.mjs";
 import { readFeedMaybe, dedupe } from "./rss-utils.mjs";
 
@@ -68,10 +68,6 @@ const RX = {
 
 // --------- HELPERS ----------
 function toISO(d) { try { return new Date(d).toISOString(); } catch { return null; } }
-function toHttps(u) { if (!u) return u; if (u.startsWith("//")) return "https:" + u; if (u.startsWith("http://")) return "https://" + u.slice(7); return u; }
-function host(u) { try { return new URL(u).hostname; } catch { return ""; } }
-function favicon(u, size = 128) { const h = host(u); return h ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(h)}&sz=${size}` : ""; }
-function absUrl(pageUrl, src) { try { return new URL(src, pageUrl).toString(); } catch { return null; } }
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x | 0));
 
 const DEFAULT_W = {
@@ -103,7 +99,7 @@ async function gatherAll() {
   const results = await Promise.all(SOURCES.map(async s => {
     try {
       const res = await readFeedMaybe(s);
-      console.log(`[OK] ${s.name}: ${res.items?.length || 0} items`);
+      console.log(`[${res.ok?"OK":"FAIL"}] ${s.name}: ${res.items?.length || 0} items`);
       return res;
     } catch (e) {
       console.error(`[FAIL] ${s.name}:`, e.message);
@@ -111,114 +107,10 @@ async function gatherAll() {
     }
   }));
   const all = results.flatMap(r => r.items);
-  const unique = dedupe(all);
+  const unique = dedupe(all).filter(i=>i.title?.trim() && i.published && toISO(i.published));
   unique.sort((a, b) => (new Date(b.published || 0)) - (new Date(a.published || 0)));
   console.log(`Gathered ${unique.length} unique items total.`);
   return unique.slice(0, MAX_ITEMS_TOTAL);
-}
-
-// --- LLM prompt helpers ---
-function buildPromptWeights(W) {
-  return `Pondérations (total 100) — ${LABELS.research}: ${W.research}, ${LABELS.policy}: ${W.policy}, ${LABELS.institution}: ${W.institution}, ${LABELS.impact}: ${W.impact}.` +
-    `\nDéfinitions: ${LABELS.research} = ${DESCS.research}; ${LABELS.policy} = ${DESCS.policy}; ${LABELS.institution} = ${DESCS.institution}; ${LABELS.impact} = ${DESCS.impact}.`;
-}
-
-function buildBatchedInput(items, W) {
-  return items.map(it => ({
-    role: "user",
-    content: [
-      {
-        type: "text",
-        text:
-          "Tu es un assistant de veille pour l'éducation numérique/IA.\n" +
-          "Retourne STRICTEMENT un JSON par entrée, schéma:\n" +
-          "{score:int[0..100], " +
-          " summary_en:string(2-3 phrases en anglais), " +
-          " summary_fr:string(2-3 phrases en français adaptées à des enseignant·e·s francophones en Suisse, ton neutre), " +
-          " tags:string[2..5] (inclure au moins un parmi: 'scientific', 'news', 'event', 'tech_update'), " +
-          " breakdown: object<number>, " +
-          " reason:string(1 phrase en français expliquant brièvement le score)}.\n" +
-          "Le champ breakdown DOIT contenir les clés EXACTES: research, policy, institution, impact (entiers 0..100), " +
-          "où les clés correspondent aux catégories décrites ci-dessous.\n" +
-          buildPromptWeights(W) +
-          "\nPriorise: (i) articles/journaux/conférences (Scientific), " +
-          "(ii) politiques/régulation/standards/éthique (News/Policy), " +
-          "(iii) communiqués d'institutions (Institution), (iv) updates de modèles/outils (Tech Update), (v) événements futurs (Event)."
-      },
-      { type: "input_text", text: `${it.title}\n${it.url}\n${it.snippet || ""}` }
-    ]
-  }));
-}
-
-function safeParseArray(txt) { try { const v = JSON.parse(txt); return Array.isArray(v) ? v : null; } catch { return null; } }
-
-function extractJsonArrayFromResponses(resp) {
-  if (resp?.output_text) {
-    const arr = safeParseArray(resp.output_text);
-    if (arr) return arr;
-  }
-  try {
-    const texts = [];
-    for (const blk of resp.output || []) {
-      for (const c of blk.content || []) {
-        if (c.type === "output_text" || c.type === "text") texts.push(c.text);
-      }
-    }
-    const joined = texts.join("\n");
-    const arr = safeParseArray(joined);
-    if (arr) return arr;
-  } catch { }
-  throw new Error("Impossible d'extraire le JSON structuré de la réponse OpenAI.");
-}
-
-async function analyzeWithOpenAI(items, W) {
-  // Si pas de clé ou OpenAI désactivé, on force la voie heuristique
-  if (!process.env.OPENAI_API_KEY || !USE_OPENAI) {
-    throw new Error("OPENAI_DISABLED");
-  }
-  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-  const inputBlocks = buildBatchedInput(items, W);
-
-  const resp = await openai.responses.create({
-    model: OPENAI_MODEL,
-    instructions: "Respecte EXACTEMENT le schéma JSON demandé, sans texte hors JSON.",
-    input: inputBlocks,
-    max_output_tokens: 3500,
-    text: {
-      format: {
-        type: "json_schema",
-        json_schema: {
-          name: "ActuEduList",
-          strict: true,
-          schema: {
-            type: "array",
-            items: {
-              type: "object",
-              additionalProperties: false,
-              required: ["score", "summary_en", "summary_fr", "tags", "breakdown", "reason"],
-              properties: {
-                score: { type: "integer", minimum: 0, maximum: 100 },
-                summary_en: { type: "string" },
-                summary_fr: { type: "string" },
-                tags: { type: "array", minItems: 2, maxItems: 5, items: { type: "string" } },
-                reason: { type: "string" },
-                breakdown: {
-                  type: "object",
-                  additionalProperties: {
-                    type: "integer",
-                    minimum: 0,
-                    maximum: 100
-                  },
-                  required: ["research", "policy", "institution", "impact"]
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  });
-  return extractJsonArrayFromResponses(resp);
 }
 
 function attachAnalyses(items, analyses) {
@@ -267,48 +159,6 @@ function makeHeuristic(W) {
   };
 }
 
-// --- Thumbnails (HTTPS only) ---
-async function fetchHtml(url, ms = 7000) {
-  const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), ms);
-  try {
-    const r = await fetch(url, { signal: ctrl.signal, headers: { "User-Agent": "EduNewsBot/1.0" } });
-    const ct = r.headers.get("content-type") || "";
-    if (!r.ok || !ct.includes("text/html")) return null;
-    return await r.text();
-  } catch { return null; }
-  finally { clearTimeout(tid); }
-}
-
-async function findThumbnail(u) {
-  const html = await fetchHtml(u);
-  if (!html) return favicon(u);
-  const $ = cheerio.load(html);
-  const cand = [
-    $('meta[property="og:image"]').attr("content"),
-    $('meta[name="twitter:image"]').attr("content"),
-    $('link[rel="image_src"]').attr("href")
-  ].filter(Boolean).map(x => toHttps(absUrl(u, x)));
-  const httpsImg = cand.find(x => x && x.startsWith("https://"));
-  return httpsImg || favicon(u);
-}
-
-async function enrichThumbnails(items, concurrency = 10) {
-  const top = items.slice(0, 40);
-  let i = 0;
-  async function worker() {
-    while (i < top.length) {
-      const idx = i++;
-      const it = top[idx];
-      try { it.image = await findThumbnail(it.url); }
-      catch { it.image = favicon(it.url); }
-    }
-  }
-  await Promise.all(Array.from({ length: concurrency }, worker));
-  items.slice(40).forEach(it => { it.image = favicon(it.url); });
-}
-
-// --------- Output name helper ----------
 function outName(profile, target) {
   if (target === "preview") {
     return (profile === "balanced")
@@ -388,37 +238,29 @@ async function buildForProfile(profile, gathered) {
   const MIN_PUBLISH = MIN_PUBLISH_DEF;
   const OUTPUT_CAP = OUTPUT_CAP_DEF;
 
-  let analyzed = [];
-  let analysisFailed = false;
-  let usedLLM = false;
-
-  try {
-    const analyses = await analyzeWithOpenAI(gathered, W);
-    analyzed = attachAnalyses(gathered, analyses);
-    usedLLM = true;
-  } catch (e) {
-    console.error(`[${profile}] OpenAI analysis failed/disabled:`, e?.message || e);
-    analysisFailed = true;
-
+  const existing = await readExistingForProfile(profile, PUBLISH_TARGET);
+  const previous = new Map(existing.filter(it=>it.analysis==="ai" && it.summary_en && it.summary_fr)
+    .map(it=>[keyForItem(it),it]));
+  const analyzed = [];
+  const pending = [];
+  for (const article of gathered) {
+    const known = previous.get(keyForItem(article));
+    if (known && USE_OPENAI) analyzed.push(known);
+    else pending.push(article);
+  }
+  const usedLLM = USE_OPENAI && pending.length > 0;
+  if (USE_OPENAI) {
+    for(let pos=0;pos<pending.length;pos+=5) {
+      const batch=pending.slice(pos,pos+5);
+      const results = await analyzeBatch(batch,W,OPENAI_MODEL,process.env.OPENAI_API_KEY);
+      analyzed.push(...attachAnalyses(batch,results).map(x=>({...x,analysis:"ai"})));
+    }
+  } else {
     const local = makeHeuristic(W);
-    analyzed = gathered.map(it => {
-      const s = local(it);
-      const base = it.snippet || "";
-      return {
-        title: it.title,
-        url: it.url,
-        source: it.source,
-        published: it.published ? toISO(it.published) : null,
-        score: s.score,
-        summary_en: base,
-        summary_fr: base,
-        // compat
-        resume_fr: base,
-        tags: [],
-        breakdown: s.breakdown,
-        reason: s.reason
-      };
-    });
+    for (const it of pending) {
+      analyzed.push({title:it.title,url:it.url,source:it.source,published:toISO(it.published),
+        analysis:"source",snippet:it.snippet || "",tags:[],...local(it)});
+    }
   }
 
   const ranked = [...analyzed].sort((a, b) =>
@@ -434,26 +276,21 @@ async function buildForProfile(profile, gathered) {
   }
   selected = selected.slice(0, OUTPUT_CAP);
 
-  // thumbnails pour les nouveaux éléments seulement
-  await enrichThumbnails(selected);
-
-  // chargement de l'historique existant + fusion
-  const existing = await readExistingForProfile(profile, PUBLISH_TARGET);
-  const mergedItems = mergeItems(existing, selected, OUTPUT_CAP);
+  const mergedItems = mergeItems(existing.filter(it=>it.analysis && it.title && it.published), selected, OUTPUT_CAP);
+  if (!mergedItems.length) throw new Error("No results to publish");
 
   const payload = {
     generatedAt: new Date().toISOString(),
-    model: OPENAI_MODEL,
+    model: USE_OPENAI ? OPENAI_MODEL : null,
     profile,
     threshold: SCORE_THRESHOLD,
     totalAnalyzed: analyzed.length,
     totalPublished: mergedItems.length,
     publishTarget: PUBLISH_TARGET,
     debug: {
-      analysisFailed,
+      analysisFailed: false,
       usedLLM,
       useOpenAIEnv: USE_OPENAI,
-      hasOpenAIKey: !!process.env.OPENAI_API_KEY,
       minPublish: MIN_PUBLISH,
       weightsUsed: W,
       labelsUsed: LABELS,
@@ -478,12 +315,12 @@ async function buildForProfile(profile, gathered) {
 
 // --------- MAIN ----------
 async function main() {
-  // Ne jette plus si API key absente : on tombera en heuristique.
   const gathered = await gatherAll();
+  if (!gathered.length) throw new Error("All news sources unavailable, keeping previous feed");
   console.log(`Gathered ${gathered.length} unique items (max=${MAX_ITEMS_TOTAL}).`);
 
   const wanted = Array.from(new Set(PROFILES)).filter(p => ["balanced", "research", "policy"].includes(p));
-  if (!wanted.length) wanted.push(PROFILE_DEFAULT);
+  if (!wanted.length) throw new Error("Invalid profile");
 
   for (const p of wanted) {
     await buildForProfile(p, gathered);

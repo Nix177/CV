@@ -1,4 +1,4 @@
-# IA News Éthique
+# Philo News
 
 ## Statut vérifié
 demo - vérifié le 2026-07-14.
@@ -64,4 +64,4 @@ Prototypage assisté par IA/Codex.
 
 ## Dépôt et démonstration
 - https://github.com/Nix177/ia-news-ethique-ecole (main)
-- Démonstration: https://nix177.github.io/ia-news-ethique-ecole/
+- Démonstration: https://philo-news.ch/

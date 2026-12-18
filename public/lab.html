@@ -333,23 +333,42 @@
     }
   </style>
 
-  <!-- pdf.js sans SRI -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
-  <!-- diff-match-patch -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/diff_match_patch/20121119/diff_match_patch.min.js"></script>
-
+  <script defer src="/vendor/diff.min.js"></script>
   <!-- nav + feedback + site (analytics injecté ici) -->
-  <script defer src="/assets/js/nav.js"></script>
-  <script defer src="/assets/js/feedback.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+
+<style>
+    .shell .pipeline-container .step .label { color: #e7f4ff; opacity:1 }
+    .shell .tab { font: inherit; text-align:left; color:#eaf4ff; }
+    .shell .grid > *, .shell .bar > * { min-width:0!important;max-width:100%; }
+    .shell h2 {font-size:1.18rem}
+    @media(max-width:720px){.shell .grid {grid-template-columns:minmax(0,1fr)}.shell .tabs{flex-wrap:wrap}.shell .pipeline-container{flex-wrap:wrap}}
+  </style><link rel="canonical" href="https://www.nicolastuor.ch/lab">
+<meta name="description" content="Expérimentez la recherche dans un PDF, la génération assistée par documents et la comparaison de textes.">
+<meta property="og:title" content="AI Lab — RAG Glassbox &amp; Diff Explorer">
+<meta property="og:description" content="Expérimentez la recherche dans un PDF, la génération assistée par documents et la comparaison de textes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/lab">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="/favicon.svg">
 </head>
 
 <body>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#main">Aller au contenu</a>
+<div class="nt-links"><a href="/" class="nt-home" aria-label="Nicolas Tuor · Accueil"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv" class="">CV</a><a href="/portfolio" class="nt-projects">Projets</a>
+<details><summary>Explorer</summary><div class="nt-drop">
+<a href="/" class="">Accueil</a><a href="/portfolio" class="nt-phone">Projets</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot" class="">Assistant écrit</a><a href="/voice-assistant" class="">Assistant vocal</a><a href="/tech-news" class="">Veille numérique</a><a href="/fun-facts" class="">Idées reçues</a><a href="/passions" class="">Passions</a><a href="/lab" class="" aria-current="page">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Contact</a></div>
+</nav>
 
   <!-- le header réel sera reconstruit par /assets/js/nav.js, on n’a pas besoin de le dupliquer ici -->
 
-  <div class="shell">
+  <main id="main" class="shell">
     <header class="page-head">
       <h1>AI Lab — RAG Glassbox & Diff Explorer</h1>
       <p>
@@ -365,8 +384,8 @@
       <div class="bar">
         <label>Modèle
           <select id="model">
-            <option value="gpt-5">gpt-5 (par défaut via votre API)</option>
-            <option value="gpt-4o-mini">gpt-4o-mini</option>
+            <option value="gpt-5">gpt-5</option>
+            <option selected value="gpt-4o-mini">gpt-4o-mini</option>
             <option value="gpt-4o">gpt-4o</option>
           </select>
         </label>
@@ -376,8 +395,7 @@
         <span class="small muted">Route API : <code class="mono" id="routeHint"></code></span>
       </div>
       <div class="small muted">
-        Par défaut, on passe par votre fonction Vercel <code>/api/llm</code> (clé côté serveur).
-        Si vous saisissez une clé perso, l’appel est fait avec <b>votre</b> clé (jamais stockée).
+        Le navigateur extrait le texte des 100 premières pages du PDF. Les passages sélectionnés et votre question, ou vos textes à comparer, transitent par Vercel et OpenAI. Utilisez des exemples sans données sensibles. Une clé personnelle éventuelle est transmise au serveur uniquement pour la requête.
       </div>
       <div class="small" style="margin-top:6px;">
         <div><b>1) RAG Glassbox</b> = montrer le pipeline “je pose une question sur un PDF → l’IA répond en se basant
@@ -389,23 +407,23 @@
 
     <!-- Onglets -->
     <div class="tabs">
-      <div class="tab active" data-tab="rag">1) RAG Glassbox — “Explique-moi ta réponse”</div>
-      <div class="tab" data-tab="diff">2) Code & Prompt Diff Explorer</div>
+      <button type="button" class="tab active" data-tab="rag">1) RAG Glassbox — “Explique-moi ta réponse”</button>
+      <button type="button" class="tab" data-tab="diff">2) Code & Prompt Diff Explorer</button>
     </div>
 
     <!-- Panel RAG -->
     <section class="panel active" id="panel-rag">
       <div class="card grid grid-2">
         <div>
-          <h3>Document & Question</h3>
+          <h2>Document & Question</h2>
           <p class="small muted">
             RAG = <b>Retrieval Augmented Generation</b> : avant de faire répondre l’IA, on va d’abord <b>récupérer les
               bons morceaux du document</b>.
             Ici, on vous montre ces morceaux.
           </p>
           <div class="bar">
-            <input type="file" id="pdfFile" accept="application/pdf">
-            <input id="question" style="flex:1" placeholder="Ex. « Quels sont les objectifs du projet ? »">
+            <input type="file" id="pdfFile" aria-label="Document PDF, 10 Mo maximum" accept="application/pdf">
+            <input id="question" aria-label="Question sur le document" style="flex:1" placeholder="Ex. « Quels sont les objectifs du projet ? »">
             <button class="primary" id="runRag">Run RAG</button>
           </div>
           <!-- Visual Pipeline -->
@@ -477,7 +495,7 @@
     <!-- Panel Diff -->
     <section class="panel" id="panel-diff">
       <div class="card">
-        <h3>Code & Prompt Diff Explorer (avec test réel)</h3>
+        <h2>Code & Prompt Diff Explorer (avec test réel)</h2>
         <p class="small muted">
           Objectif : montrer que <b>“écrire mieux la demande”</b> peut produire une meilleure sortie.
           Étapes : (1) vous collez votre prompt, (2) l’IA le réécrit, (3) on teste les 2 sur le même modèle et on
@@ -554,7 +572,7 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
 
   <script>
     const API_ROUTE = '/api/llm';
@@ -612,11 +630,14 @@
     /* ===== RAG ===== */
     async function pdfToText(file) {
       const start = performance.now();
+      if (file.size > 10 * 1024 * 1024) throw new Error("Document trop volumineux (10 Mo maximum).");
+      const pdfjsLib = await import("/vendor/pdf.min.mjs");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.min.mjs";
       const buf = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false, useSystemFonts: true, wasmUrl: "/vendor/wasm/", cMapUrl: "/vendor/cmaps/", cMapPacked: true }).promise;
       logStepRAG(`📄 PDF chargé — ${pdf.numPages} page(s)`, 'ok');
       let text = '';
-      for (let i = 1; i <= pdf.numPages; i++) {
+      for (let i = 1; i <= Math.min(pdf.numPages, 100); i++) {
         const page = await pdf.getPage(i);
         const c = await page.getTextContent();
         const t = c.items.map(it => it.str).join(' ');
@@ -796,11 +817,12 @@ ${src}`;
         document.getElementById('dst').value = dst;
         document.getElementById('improveStatus').textContent = '✅ Prompt amélioré généré. Vous pouvez lancer le test sur les 2.';
 
-        if (window.diff_match_patch) {
-          const dmp = new diff_match_patch();
-          const diffs = dmp.diff_main(src, dst);
-          dmp.diff_cleanupSemantic(diffs);
-          const html = diffs.map(([op, text]) => {
+        if (window.Diff) {
+          const diffs = Diff.diffWordsWithSpace(src, dst, {timeout: 1500});
+          if (!diffs) throw new Error("Texte trop long pour la comparaison.");
+          const html = diffs.map(({added, removed, value}) => {
+            const op = added ? 1 : removed ? -1 : 0;
+            let text = value;
             text = sanitize(text);
             if (op === 1) return `<span class="ins">${text}</span>`;
             if (op === -1) return `<span class="del">${text}</span>`;
@@ -808,7 +830,7 @@ ${src}`;
           }).join('');
           document.getElementById('diff').innerHTML = html;
         } else {
-          document.getElementById('diff').innerHTML = '<span class="muted">diff_match_patch non chargé.</span>';
+          document.getElementById('diff').innerHTML = '<span class="muted">Comparaison indisponible. Rechargez la page.</span>';
         }
 
       } catch (e) {

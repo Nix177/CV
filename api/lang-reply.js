@@ -1,6 +1,8 @@
+import { allowAI } from "../lib/guard.js";
 // Évalue la réponse utilisateur pour une scène donnée.
 // Avec clé OpenAI: feedback/explication IA ; sans clé: heuristique locale (keywords).
 export default async function handler(req, res){
+  if (!allowAI(req, res, { bytes: 6500 })) return;
   try{
     if (req.method !== "POST"){
       res.setHeader("Allow","POST");
@@ -60,7 +62,7 @@ ${explain ? '- Ajoutez dans "feedback" une explication claire des points clés.'
     return res.status(200).json(out);
 
   } catch(err){
-    console.error("lang-reply error:", err);
+    console.error("lang-reply unavailable");
     return res.status(200).json(heuristicEval("en", {}, "", {}));
   }
 }
@@ -69,6 +71,7 @@ function clampNumber(n, min, max, def){ n = +n; return isFinite(n) ? Math.max(mi
 
 async function callOpenAI(system, user){
   const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    signal: AbortSignal.timeout(20000),
     method: "POST",
     headers: {
       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
@@ -76,6 +79,7 @@ async function callOpenAI(system, user){
     },
     body: JSON.stringify({
       model: "gpt-4o-mini",
+      max_completion_tokens: 450,
       temperature: 0.4,
       messages: [
         { role: "system", content: system },

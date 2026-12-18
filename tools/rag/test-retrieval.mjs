@@ -209,7 +209,7 @@ const invalidOpenAiModel = toUserErrorMessage(new UpstreamError(
   JSON.stringify({ error: { code: "model_not_found", message: "unsupported model" } })
 ));
 assert.ok(/quota \(429\).*Gemini/i.test(openAiRateLimit));
-assert.ok(/gemini-2\.5-flash.*gemini-2\.5-flash-lite/i.test(geminiRateLimit));
+assert.ok(/Gemini.*\(429\).*OpenAI/i.test(geminiRateLimit));
 assert.ok(/Modèle OpenAI indisponible/i.test(invalidOpenAiModel));
 
 const indexerFixture = mkdtempSync(path.join(os.tmpdir(), "cv-rag-indexer-"));

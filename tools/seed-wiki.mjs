@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import fs from "fs";
-import cheerio from "cheerio";
+import { parse, elements, attr, text as plainText } from "./html.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).map(s=>{
   const [k,v] = s.replace(/^--/,'').split('=');
@@ -32,29 +32,26 @@ function normalize(items){
   }));
 }
 function extractFacts(html, lang){
-  const $ = cheerio.load(html);
   const out = [];
-  $("h2, h3").each((_,h)=>{
-    const $h = $(h);
-    const cat = $h.text().replace(/\[.*?\]/g,"").trim();
-    let $ul = $h.next();
-    let tries = 0;
-    while($ul.length && tries<3 && !$ul.is("ul")){$ul=$ul.next();tries++;}
-    if(!$ul.length || !$ul.is("ul")) return;
-    $ul.find("> li").each((i,li)=>{
-      const $li = $(li);
-      const text = $li.text().replace(/\s+/g," ").replace(/\[.*?\]/g,"").trim();
+  const tags = [...elements(parse(html))];
+  tags.forEach((h,index)=>{
+    if (!["h2","h3"].includes(h.tagName)) return;
+    const cat = plainText(h).replace(/\[.*?\]/g,"").trim();
+    const list = tags.slice(index+1,index+15).find(t=>["ul","h2","h3"].includes(t.tagName));
+    if (list?.tagName!=="ul") return;
+    list.childNodes.filter(t=>t.tagName==="li").forEach((li,i)=>{
+      const text = plainText(li).replace(/\s+/g," ").replace(/\[.*?\]/g,"").trim();
       if(text.length < 25) return;
       const m = text.match(/^([^\.!?]{10,}?[\.!?])\s+(.*)$/);
       const title = m ? m[1].trim() : text.slice(0,90)+"…";
       const body  = m ? m[2].trim() : text;
 
       const sources = [];
-      $li.find("a[href]").each((_,a)=>{
-        const href = $(a).attr("href");
+      [...elements(li)].filter(t=>t.tagName==="a").forEach(a=>{
+        const href = attr(a,"href");
         if(!href || href.startsWith("#")) return;
         const abs = href.startsWith("http") ? href : `https://${lang==="fr"?"fr":"en"}.wikipedia.org${href}`;
-        sources.push({href: abs, label: $(a).text().trim() || niceLabel(abs)});
+        sources.push({href: abs, label: plainText(a).trim() || niceLabel(abs)});
       });
 
       out.push({

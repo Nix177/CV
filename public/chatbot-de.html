@@ -259,7 +259,6 @@
       display: none
     }
 
-
     .chat-source-note {
       color: var(--muted);
       font-size: .92rem;
@@ -308,43 +307,36 @@
     }
   </style>
   <link rel="stylesheet" href="/style.css">
-  <script defer src="/assets/js/nav.js"></script>
-  <script defer src="/assets/js/feedback.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="canonical" href="https://www.nicolastuor.ch/chatbot-de">
+<meta name="description" content="Fragen Sie den KI-Assistenten nach Nicolas Tuors Lebenslauf und Projekten.">
+<meta property="og:title" content="KI-Chatbot — Nicolas Tuor">
+<meta property="og:description" content="Fragen Sie den KI-Assistenten nach Nicolas Tuors Lebenslauf und Projekten.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/chatbot-de">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="fr" href="https://www.nicolastuor.ch/chatbot">
+<link rel="alternate" hreflang="en" href="https://www.nicolastuor.ch/chatbot-en">
+<link rel="alternate" hreflang="de" href="https://www.nicolastuor.ch/chatbot-de">
+<link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/chatbot">
 </head>
 
 <body>
-  <header aria-label="En-tête">
-    <nav class="site-nav" aria-label="Navigation">
-      <ul class="menu">
-        <li><a class="btn" href="./index.html">Accueil</a></li>
-        <li><a class="btn" href="./cv.html">CV</a></li>
-        <li><a class="btn" href="./portfolio.html">Portfolio</a></li>
-        <li><a class="btn" href="./chatbot.html">Chatbot</a></li>
-        <li><a class="btn" href="/lab.html">KI Lab</a></li>
-        <li><a class="btn" href="./fun-facts.html">Weit verbreitete Irrtümer</a></li>
-        <li><a class="btn" href="./passions.html">Passions</a></li>
-      </ul>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#main">Zum Inhalt</a>
+<div class="nt-links"><a href="/index-de" class="nt-home" aria-label="Nicolas Tuor · Startseite"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-de" class="">CV</a><a href="/portfolio-de" class="nt-projects">Projekte</a>
+<details><summary>Entdecken</summary><div class="nt-drop">
+<a href="/index-de" class="">Startseite</a><a href="/portfolio-de" class="nt-phone">Projekte</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Kontakt</a><a href="/chatbot-de" class="" aria-current="page">Chatassistent</a><a href="/voice-assistant?lang=de" class="">Sprachassistent</a><a href="/tech-news-de" class="">Bildungsnews</a><a href="/fun-facts-de" class="">Irrtümer</a><a href="/passions-de" class="">Interessen</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Kontakt</a><details><summary aria-label="Sprachen · DE">DE</summary><div class="nt-drop"><a href="/chatbot" class="" lang="fr">Français</a><a href="/chatbot-en" class="" lang="en">English</a><a href="/chatbot-de" class="" aria-current="page" lang="de">Deutsch</a></div></details></div>
+</nav>
 
-      <!-- Switcher de langue (liens directs vers la même page si elle existe) -->
-      <ul class="lang">
-        <!-- Sur passions.html, ces 3 liens pointent vers passions(.html|-en|-de) -->
-        <li><a class="btn" href="./passions.html" aria-current="page">FR</a></li>
-        <li><a class="btn" href="./passions-en.html">EN</a></li>
-        <li><a class="btn" href="./passions-de.html">DE</a></li>
-      </ul>
-    </nav>
-    <div class="brand" style="display:flex;align-items:center;gap:.75rem;font-weight:800;letter-spacing:.3px">
-      <div class="logo"
-        style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#0a1220,#00060d);color:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)">
-        N·T</div>
-      <div>Nicolas Tuor — <span style="color:#9fb2c8">Informatikdidaktik & verantwortungsvolle KI im Unterricht</span>
-      </div>
-    </div>
-  </header>
-
-
-  <main class="container">
+  <main id="main" class="container">
+    <button class="btn" style="float:right" type="button" id="themeToggle">◐</button>
     <h1>KI-Chatbot</h1>
 
     <p class="card" style="margin-bottom:10px">
@@ -360,9 +352,9 @@
       <fieldset id="liberty">
         <legend>Freiheit</legend>
         <div class="seg">
-          <label><input type="radio" name="lib" id="lib0" value="0"> 0</label>
+          <label><input type="radio" name="lib" id="lib0" value="0" checked> 0</label>
           <label><input type="radio" name="lib" id="lib1" value="1"> 1</label>
-          <label><input type="radio" name="lib" id="lib2" value="2" checked> 2</label>
+          <label><input type="radio" name="lib" id="lib2" value="2"> 2</label>
         </div>
       </fieldset>
 
@@ -389,7 +381,7 @@
         </fieldset>
       </fieldset>
 
-      <div class="legacy"><input type="range" id="libertySlider" min="0" max="2" step="1" value="2"></div>
+      <div class="legacy"><input type="range" id="libertySlider" min="0" max="2" step="1" value="0"></div>
     </div>
 
     <section class="suggestions" aria-label="Vorgeschlagene Fragen">
@@ -413,7 +405,7 @@
       </div>
       <div id="chatLog" aria-live="polite"></div>
       <div class="inputBar">
-        <textarea id="chatInput" placeholder="Nachricht schreiben… (Enter zum Senden, Shift+Enter für neue Zeile)"
+        <textarea id="chatInput" maxlength="2400" placeholder="Nachricht schreiben… (Enter zum Senden, Shift+Enter für neue Zeile)"
           autocomplete="off"></textarea>
         <button id="chatSend" class="btn">Senden</button>
       </div>

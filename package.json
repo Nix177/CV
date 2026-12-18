@@ -6,23 +6,23 @@
     "node": "22.x"
   },
   "scripts": {
-    "build": "echo \"No build needed (static site + Vercel functions)\"",
+    "build": "node tools/build-static.mjs",
     "build:news": "node tools/build-news.mjs",
     "preview:voice": "node tools/voice-preview-server.mjs",
     "rag:build": "node tools/rag/build-compatibility-data.mjs",
     "rag:index-projects": "node tools/rag/index-projects.mjs",
     "rag:validate": "node tools/rag/validate.mjs",
-    "rag:test": "node tools/rag/test-retrieval.mjs"
+    "rag:test": "node tools/rag/test-retrieval.mjs",
+    "test": "npm run rag:validate && npm run rag:test && node --test tests/*.test.mjs",
+    "start": "node tools/serve.js"
   },
   "dependencies": {
-    "cheerio": "^1.0.0-rc.12",
-    "openai": "^4.57.0",
-    "@vercel/analytics": "^1.2.2",
-    "rss-parser": "^3.12.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.11.0",
-    "@vercel/node": "^3.0.0",
-    "typescript": "^5.3.3"
+    "cannon-es": "0.20.0",
+    "diff": "9.0.0",
+    "parse5": "8.1.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "rss-parser": "3.13.0"
   }
 }

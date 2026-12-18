@@ -29,6 +29,8 @@
   const hasUI = typeof window.UI?.setBusy === "function";
 
   function setBusy(el, v){
+    S.busy = v;
+    document.querySelectorAll("form button").forEach(b=> b.disabled = v);
     if (!hasUI) return;
     UI.setBusy(el, v);
   }
@@ -42,7 +44,7 @@
         <div class="avatar">${who==="me"?"🙂":"🧑‍🏫"}</div>
         <div>
           <div class="bubble">${escapeHTML(text)}</div>
-          <div class="meta">${who==="me" ? labelMe() : (S.seed?.npc?.name || "Tutor")}</div>
+          <div class="meta">${who==="me" ? labelMe() : escapeHTML(S.seed?.npc?.name || "Tutor")}</div>
         </div>
       </div>
     `;
@@ -69,8 +71,9 @@
         method:"POST", headers:{ "Content-Type":"application/json" },
         body: JSON.stringify(params)
       });
+      if (!r.ok) throw new Error("Offline");
       const j = await r.json();
-      return j && j.title ? j : fallbackSeed(params);
+      return j?.title && Array.isArray(j.scenes) && j.scenes.length ? j : fallbackSeed(params);
     }catch{
       return fallbackSeed(params);
     } finally {
@@ -160,6 +163,7 @@
   // --- Start mission
   async function startMission(seed){
     S.seed = seed;
+    document.getElementById("mission").hidden = inputForm.hidden = false;
     S.sceneIdx = 0;
     S.score = 0;
     S.lang = guessLang(); // from select
@@ -206,6 +210,7 @@
 
   // --- Reply pipeline
   async function sendUserMessage(text, {explain=false, hint=false} = {}){
+    if (!S.seed || S.busy || inputForm.hidden) return;
     const scene = S.seed.scenes[S.sceneIdx];
     addMsg({ who:"me", text });
     setBusy(inputForm.querySelector("[data-busy]"), true);
@@ -221,7 +226,9 @@
           hint
         })
       });
+      if (!r.ok) throw new Error("Offline");
       const j = await r.json();
+      if (typeof j?.done !== "boolean") throw Error("Invalid response");
       handleEval(j, scene);
     } catch {
       // fallback heuristique
@@ -246,11 +253,12 @@
       if (S.sceneIdx < (S.seed.scenes.length - 1)){
         S.sceneIdx++;
         const next = S.seed.scenes[S.sceneIdx];
-        addMsg({ who:"npc", text: (S.lang==="fr")?"✅ Scène réussie. Scène suivante :":"✅ Szene geschafft. Nächste Szene:" });
+        addMsg({ who:"npc", text: (S.lang==="fr")?"✅ Scène réussie. Scène suivante :":(S.lang==="de"?"✅ Szene geschafft. Nächste Szene":"✅ Well done! Next scene") });
         addMsg({ who:"npc", text: `🎯 ${next.scene_title}\n${next.situation}` });
         showGoals(next);
         updateHUD();
       } else {
+        inputForm.hidden = true;
         addMsg({ who:"npc", text: (S.lang==="fr")?`🏁 Mission terminée ! Score final : ${S.score}`
                                 :(S.lang==="de")?`🏁 Mission abgeschlossen! Endpunktzahl: ${S.score}`
                                 :`🏁 Mission complete! Final score: ${S.score}` });
@@ -283,6 +291,12 @@
       done: ok
     };
 
+    if (lang==="en") {
+      out.npc_line = ok ? "Thank you." : "Try rephrasing your request.";
+      out.feedback = ok ? "You covered the main points." : "Some key words are missing.";
+      out.correction = ok ? null : "Excuse me, where can I buy a ticket to the city centre?";
+    }
+    if (hint || explain) { out.score_inc = 0; out.done = false; }
     if (hint){
       out.hint = (scene.hints?.[0]) || ((lang==="fr")?"Utilisez un ton poli et le mot-clé du thème.":"Nutzen Sie Höflichkeitsform und das Schlüsselwort.");
     }
@@ -330,5 +344,5 @@
     await sendUserMessage("(explain)", { explain:true });
   });
 
-  function escapeHTML(s){return (s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+  function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 })();

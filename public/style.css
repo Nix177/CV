@@ -591,3 +591,8 @@ a:focus-visible {
     justify-self: start;
   }
 }
+
+.p-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.p-card>*{min-width:0;overflow-wrap:anywhere}
+.game-cover[hidden]{display:none!important}
+@media(max-width:560px){.p-card{grid-template-columns:1fr}.p-thumb{width:100%;height:130px}.p-thumb img{object-fit:contain}}

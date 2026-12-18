@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-07-29",
+  "lastVerified": "2026-12-18",
   "statusTaxonomy": {
     "concept": "Idée décrite, sans réalisation fonctionnelle vérifiée.",
     "mockup": "Maquette visuelle ou interaction simulée.",
@@ -13,7 +13,7 @@
   "profile": {
     "name": "Nicolas Tuor",
     "location": "Fribourg, Suisse",
-    "summary": "Enseignant et concepteur pédagogique formé en didactique de l'informatique et en enseignement primaire. Il relie pédagogie, recherche, culture scientifique, technologies éducatives et prototypage assisté par IA.",
+    "summary": "Fachspezialist KI chez HIS depuis octobre 2026, Nicolas est enseignant diplômé et titulaire d’un Master en didactique de l’informatique. Il relie pédagogie, recherche, culture scientifique, technologies éducatives et prototypage assisté par IA.",
     "publicContact": {
       "email": "nicolas.tuor@bluewin.ch",
       "cvPages": {
@@ -34,6 +34,9 @@
       "Italien: A2."
     ],
     "verifiedFacts": [
+      "Depuis octobre 2026, Nicolas Tuor travaille chez HIS comme Fachspezialist KI (spécialiste en intelligence artificielle). Les missions et projets internes ne sont pas documentés sur ce site.",
+      "En 2026, il a enseigné à différents degrés à l’École du Bourg à Fribourg.",
+      "Du 3 novembre 2025 au 30 avril 2026, il a effectué un stage BNF à 50 % comme assistant scientifique au Centre de formation à l’enseignement pour le degré primaire de l’Université de Fribourg (UNIFR). Il a conçu une maquette du jeu Belles-Terres, travaillé sur des personnages interactifs soutenus par l’IA et développé la plateforme Philo News pour l’éthique et la philosophie.",
       "Nicolas n'a jamais travaillé pour educa.ch. Il a réalisé une veille et une préparation personnelles autour des services et enjeux liés à educa.ch, Navigator, Edulog, la LPD/RGPD, la souveraineté numérique et l'évaluation d'outils EdTech.",
       "Nicolas a auparavant développé et soumis une proposition de projet doctoral autour de la confiance dans les outils numériques éducatifs. La proposition n'a pas été retenue ou financée et aucun projet doctoral n'est actuellement en cours.",
       "En 2024, Nicolas a donné une intervention d'une journée dans le CAS Éducation numérique de la HEP Fribourg autour de l'informatique et de la société. Il n'a pas obtenu ce CAS.",
@@ -119,7 +122,7 @@
     },
     {
       "id": "ia-news-ethique",
-      "title": "IA News Éthique",
+      "title": "Philo News",
       "status": "demo",
       "category": "outil pédagogique",
       "summary": "Démonstrateur React qui transforme des sujets d'actualité en supports de discussion philosophique adaptés à l'âge.",
@@ -135,7 +138,7 @@
       "contribution": ["Cadrage pédagogique", "Conception des parcours", "Direction des itérations et tests avec assistance IA"],
       "aiAssistance": "Prototypage assisté par IA/Codex.",
       "thirdPartyComponents": ["n8n", "Sources journalistiques référencées par le service externe"],
-      "liveDemoUrl": "https://nix177.github.io/ia-news-ethique-ecole/",
+      "liveDemoUrl": "https://philo-news.ch/",
       "repositoryUrls": ["https://github.com/Nix177/ia-news-ethique-ecole"],
       "repositories": [{"owner": "Nix177", "name": "ia-news-ethique-ecole", "branch": "main", "auditFolder": "ia-news-ethique"}],
       "sourceCodeLocations": ["src/App.jsx", "src/services/aiGenerator.js", "src/services/newsService.js"],
@@ -148,8 +151,8 @@
         "image": "/assets/portfolio/thumbs/ia-news-ethique.png",
         "tags": ["React", "n8n", "IA", "Éducation"],
         "i18n": {
-          "fr": {"title": "IA News Éthique", "description": "Démonstrateur pédagogique React/n8n pour préparer des discussions philosophiques à partir de sujets d'actualité, avec un mode de secours simulé."},
-          "en": {"title": "AI Ethics News", "description": "React/n8n educational demo for preparing philosophical discussions from news topics, with a simulated fallback mode."},
+          "fr": {"title": "Philo News", "description": "Démonstrateur pédagogique React/n8n pour préparer des discussions philosophiques à partir de sujets d'actualité, avec un mode de secours simulé."},
+          "en": {"title": "Philo News", "description": "React/n8n educational demo for preparing philosophical discussions from news topics, with a simulated fallback mode."},
           "de": {"title": "KI-Ethik-News", "description": "Pädagogische React/n8n-Demo zur Vorbereitung philosophischer Diskussionen über aktuelle Themen, mit simuliertem Rückfallmodus."}
         }
       }

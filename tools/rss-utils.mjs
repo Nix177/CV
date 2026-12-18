@@ -1,5 +1,5 @@
 import Parser from "rss-parser";
-import * as cheerio from "cheerio";
+import { parse, elements, attr } from "./html.mjs";
 
 const parser = new Parser({ timeout: 15000 });
 
@@ -21,12 +21,11 @@ export async function discoverFeed(pageUrl, ms = 10000) {
     const ct = res.headers.get("content-type") || "";
     if (!ct.includes("text/html")) return null;
     const html = await res.text();
-    const $ = cheerio.load(html);
-
-    // <link rel="alternate" type="application/rss+xml|atom+xml" href="...">
-    const alt = $('link[rel="alternate"][type*="rss"],link[rel="alternate"][type*="atom"]').first();
-    if (alt && alt.attr("href")) {
-      return new URL(alt.attr("href"), pageUrl).toString();
+    for (const tag of elements(parse(html))) {
+      if (tag.tagName!=="link" || attr(tag,"rel")!=="alternate" || !/rss|atom/i.test(attr(tag,"type"))) continue;
+      if (!attr(tag,"href")) continue;
+      const url = new URL(attr(tag,"href"),pageUrl);
+      if (url.protocol === "https:") return url.href;
     }
 
     // WP heuristic: /feed/
@@ -60,7 +59,7 @@ export async function readFeedMaybe(source) {
 
     const feed = await parser.parseString(xml);
     const items = (feed.items || [])
-      .filter(it => it.title && it.link)
+      .filter(it => it.title && /^https?:\/\//i.test(it.link))
       .slice(0, 7)
       .map(it => ({
         source: source.name,
@@ -72,16 +71,7 @@ export async function readFeedMaybe(source) {
     return { ok: true, items };
   } catch (e) {
     clearTimeout(tid);
-    return {
-      ok: false,
-      items: [{
-        source: source.name,
-        title: "Voir les dernières actualités",
-        url: source.url,
-        published: null,
-        snippet: "Flux non détecté automatiquement — ouverture de la page d’actualités."
-      }]
-    };
+    return {ok:false,items:[]};
   }
 }
 

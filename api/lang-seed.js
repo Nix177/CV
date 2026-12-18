@@ -1,6 +1,8 @@
+import { allowAI } from "../lib/guard.js";
 // Génère la mission de l’Aventure linguistique : titre, intro, scènes, objectifs, vocabulaire.
 // Un seul appel IA au lancement (coût maîtrisé). Fallback si pas de clé.
 export default async function handler(req, res){
+  if (!allowAI(req, res, { bytes: 2048 })) return;
   try{
     if (req.method !== "POST"){
       res.setHeader("Allow","POST");
@@ -61,13 +63,14 @@ Contraintes:
     return res.status(200).json(out);
 
   } catch(err){
-    console.error("lang-seed error:", err);
+    console.error("lang-seed unavailable");
     return res.status(200).json(fallbackSeed({ lang:"en", level:"A2", topic:"travel" }));
   }
 }
 
 async function callOpenAI(system, user){
   const r = await fetch("https://api.openai.com/v1/chat/completions", {
+    signal: AbortSignal.timeout(20000),
     method: "POST",
     headers: {
       "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`,
@@ -75,6 +78,7 @@ async function callOpenAI(system, user){
     },
     body: JSON.stringify({
       model: "gpt-4o-mini",
+      max_completion_tokens: 1300,
       temperature: 0.6,
       messages: [
         { role: "system", content: system },
@@ -89,13 +93,6 @@ async function callOpenAI(system, user){
 function safeParseJSON(s){ try{ return JSON.parse(s); }catch{ return null; } }
 
 function fallbackSeed({lang="en", level="A2", topic="travel"}){
-  // Aligne avec les valeurs par défaut du client
-  // (voir fallback du front)
-  const gl = (s)=>s;
-  // On réutilise grossièrement les mêmes contenus que le fallback client pour cohérence
-  const f = (new Function("params", "return (" + `
-    (function fallback(params){
-      const lang=params.lang||"en", level=params.level||"A2", topic=params.topic||"travel";
       const t = topic || (lang==="fr"?"voyage":lang==="de"?"Reise":"travel");
       const npcName = (lang==="fr")?"Agent de gare":(lang==="de")?"Bahnhof-Agent":"Station Agent";
       const title = (lang==="fr")?("Mission: "+t):(lang==="de")?("Mission: "+t):("Mission: "+t);
@@ -104,11 +101,8 @@ function fallbackSeed({lang="en", level="A2", topic="travel"}){
         : (lang==="de")
         ? "Sie kommen in einem internationalen Bahnhof an. Sprechen Sie in der Zielsprache, um Ticket und Informationen zu erhalten."
         : "You arrive at an international station. Use the target language to get your ticket and information.";
-      const scenes = ${JSON.stringify(fallbackScenesTemplate())};
+      const scenes = fallbackScenesTemplate();
       return { title, intro, npc:{name:npcName, persona:(lang==="fr")?"Agent serviable, ton formel (vous).":(lang==="de")?"Hilfsbereiter Agent, Sie-Form.":"Helpful agent, polite tone."}, badges:[{label:t},{label:"Niveau "+level}], scenes };
-    })
-  ` + ")"))({lang, level, topic});
-  return f;
 }
 
 function fallbackScenesTemplate(){

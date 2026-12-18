@@ -53,11 +53,12 @@ export class VoiceAssistantApp {
 
   async init() {
     this.collectElements();
-    await this.initRobot();
+
     this.initAudioAndLiveClient();
     this.bindInterface();
     this.applyLanguage(this.lang);
     this.setState("idle");
+    void this.initRobot();
 
     try {
       await this.retriever.load();
@@ -113,6 +114,8 @@ export class VoiceAssistantApp {
         fallback: this.elements.fallback
       });
       this.robotRenderer.init();
+      this.robotController.setReducedMotion(this.elements.reducedMotion.checked);
+      this.robotController.setState(this.state || "idle");
       if (this.debugMode) {
         this.elements.debugPanel.hidden = false;
         this.debugPanel = new RobotDebugPanel({
@@ -339,15 +342,15 @@ export class VoiceAssistantApp {
   updateNavigation(lang) {
     const suffix = lang === "fr" ? "" : `-${lang}`;
     const routes = {
-      home: `/index${suffix}.html`,
-      cv: `/cv${suffix}.html`,
-      portfolio: `/portfolio${suffix}.html`,
-      chatbot: `/chatbot${suffix}.html`,
-      lab: "/lab.html",
-      passions: `/passions${suffix}.html`,
+      home: suffix ? `/index${suffix}` : "/",
+      cv: `/cv${suffix}`,
+      portfolio: `/portfolio${suffix}`,
+      chatbot: `/chatbot${suffix}`,
+      lab: "/lab",
+      passions: `/passions${suffix}`,
       voiceAssistant: lang === "fr" ? "/voice-assistant" : `/voice-assistant?lang=${lang}`,
-      funFacts: `/fun-facts${suffix}.html`,
-      techNews: lang === "de" ? "/tech-news.html" : `/tech-news${suffix}.html`
+      funFacts: `/fun-facts${suffix}`,
+      techNews: `/tech-news${suffix}`
     };
     document.querySelectorAll("[data-nav-route]").forEach((link) => {
       const href = routes[link.dataset.navRoute];

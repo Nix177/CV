@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digitalisierung und Bildung — Nicolas Tuor</title>
+<link rel="stylesheet" href="/profile.css"><script src="/news.js" defer></script>
+<style>
+main.document{max-width:1150px;line-height:1.6;padding-bottom:45px}h1{margin-top:1em;line-height:1.1}h1+p{max-width:77ch;margin:.75em 0 1.5em;color:#b5c6dc}
+article,#filters{background:#112438;padding:20px;border:1px solid #354e69;border-radius:12px;overflow-wrap:anywhere}
+#filters,nav.pages,#weights{display:flex;flex-wrap:wrap;gap:14px;align-items:center}#filters label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+input,select,button{border-radius:6px;padding:8px 11px;font:inherit;color:inherit;background:#102030;border:1px solid #546b84;max-width:100%;accent-color:#ffd18a}
+button,summary,select{cursor:pointer}button:disabled{opacity:.55}details{flex-basis:100%}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:15px}h2{font-size:1.23rem;line-height:1.35;margin:10px 0}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}small{display:block;color:#ffd18a}article p{margin:.6em 0;color:#c3d6e6}nav.pages{padding:16px 0}#status{margin-right:auto}
+</style>
+<link rel="canonical" href="https://www.nicolastuor.ch/tech-news-de">
+<meta name="description" content="Neuigkeiten zu Forschung, Bildungspolitik und digitalen Werkzeugen für den Unterricht.">
+<meta property="og:title" content="Digitalisierung und Bildung — Nicolas Tuor">
+<meta property="og:description" content="Neuigkeiten zu Forschung, Bildungspolitik und digitalen Werkzeugen für den Unterricht.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/tech-news-de">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="icon" href="/favicon.svg">
+<link rel="alternate" hreflang="fr" href="https://www.nicolastuor.ch/tech-news">
+<link rel="alternate" hreflang="en" href="https://www.nicolastuor.ch/tech-news-en">
+<link rel="alternate" hreflang="de" href="https://www.nicolastuor.ch/tech-news-de">
+<link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/tech-news">
+</head><body>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#main">Zum Inhalt</a>
+<div class="nt-links"><a href="/index-de" class="nt-home" aria-label="Nicolas Tuor · Startseite"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-de" class="">CV</a><a href="/portfolio-de" class="nt-projects">Projekte</a>
+<details><summary>Entdecken</summary><div class="nt-drop">
+<a href="/index-de" class="">Startseite</a><a href="/portfolio-de" class="nt-phone">Projekte</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Kontakt</a><a href="/chatbot-de" class="">Chatassistent</a><a href="/voice-assistant?lang=de" class="">Sprachassistent</a><a href="/tech-news-de" class="" aria-current="page">Bildungsnews</a><a href="/fun-facts-de" class="">Irrtümer</a><a href="/passions-de" class="">Interessen</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Kontakt</a><details><summary aria-label="Sprachen · DE">DE</summary><div class="nt-drop"><a href="/tech-news" class="" lang="fr">Français</a><a href="/tech-news-en" class="" lang="en">English</a><a href="/tech-news-de" class="" aria-current="page" lang="de">Deutsch</a></div></details></div>
+</nav><main id="main" class="document">
+<h1>Digitalisierung und Bildung</h1><p>Forschung, Bildungspolitik und Werkzeuge für den Unterricht. Alle Profile bewerten dieselben Artikel. Auszüge erscheinen in der Originalsprache, KI-Zusammenfassungen auf Englisch.</p>
+<div id="filters">
+<label>Suche <input id="q" type="search"></label>
+<label>Kategorie <select id="catFilter"><option value="">Alle</option><option value="scientific">Forschung</option><option value="news">Nachrichten</option><option value="event">Veranstaltungen</option><option value="tech_update">Technologie</option></select></label>
+<label>Profil <select id="profile"><option value="balanced">Ausgewogen</option><option value="research">Forschung</option><option value="policy">Politik</option></select></label>
+<label>Schwelle <input type="range" id="th" min="0" max="100"><output id="thVal"></output></label>
+<label>Ansicht <select id="view"><option value="pages">Seiten</option><option value="days">Tage</option></select></label>
+<label>Seitengrösse <select id="pageSize"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label>
+<label><input id="showMeta" type="checkbox"> Metadaten</label><button id="refresh">Aktualisieren</button>
+<details><summary>Gewichtung</summary><div id="weights"><label>Forschung <input type="range" min="0" max="100"><output></output></label><label>Politik <input type="range" min="0" max="100"><output></output></label><label>Institutionen <input type="range" min="0" max="100"><output></output></label><label>Wirkung <input type="range" min="0" max="100"><output></output></label><button id="reset">Zurücksetzen</button></div></details>
+</div>
+<nav class="pages"><span id="status" role="status"></span><button id="prev">Zurück</button><span id="position"></span><button id="next">Weiter</button></nav>
+<section id="grid"></section></main></body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -9,13 +9,8 @@
   <link rel="stylesheet" href="/style.css"/>
 
   <!-- hreflang -->
-  <link rel="alternate" hreflang="fr" href="/fun-facts.html">
-  <link rel="alternate" hreflang="en" href="/fun-facts-en.html">
-  <link rel="alternate" hreflang="de" href="/fun-facts-de.html">
-  <link rel="alternate" hreflang="x-default" href="/fun-facts.html">
 
   <!-- Nav globale -->
-  <script defer src="/assets/js/nav.js"></script>
 
   <!-- Styles très légers dédiés à la page -->
   <style>
@@ -54,9 +49,32 @@
     }
     @keyframes ff-shine{0%{background-position:100% 0}100%{background-position:0 0}}
   </style>
-  <script defer src="/_vercel/insights/script.js"></script>
+  
+<link rel="canonical" href="https://www.nicolastuor.ch/fun-facts">
+<meta name="description" content="Explorez les idées reçues et remontez aux sources.">
+<meta property="og:title" content="Fun Facts — Idées reçues &amp; faits vérifiés">
+<meta property="og:description" content="Explorez les idées reçues et remontez aux sources.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/fun-facts">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="fr" href="https://www.nicolastuor.ch/fun-facts">
+<link rel="alternate" hreflang="en" href="https://www.nicolastuor.ch/fun-facts-en">
+<link rel="alternate" hreflang="de" href="https://www.nicolastuor.ch/fun-facts-de">
+<link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/fun-facts">
 </head>
 <body>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#ff_root">Aller au contenu</a>
+<div class="nt-links"><a href="/" class="nt-home" aria-label="Nicolas Tuor · Accueil"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv" class="">CV</a><a href="/portfolio" class="nt-projects">Projets</a>
+<details><summary>Explorer</summary><div class="nt-drop">
+<a href="/" class="">Accueil</a><a href="/portfolio" class="nt-phone">Projets</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot" class="">Assistant écrit</a><a href="/voice-assistant" class="">Assistant vocal</a><a href="/tech-news" class="">Veille numérique</a><a href="/fun-facts" class="" aria-current="page">Idées reçues</a><a href="/passions" class="">Passions</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Contact</a><details><summary aria-label="Langues · FR">FR</summary><div class="nt-drop"><a href="/fun-facts" class="" aria-current="page" lang="fr">Français</a><a href="/fun-facts-en" class="" lang="en">English</a><a href="/fun-facts-de" class="" lang="de">Deutsch</a></div></details></div>
+</nav>
 <main class="container section ff-wrap ff-pending" id="ff_root">
   <h1 class="title">Fun Facts — <span class="muted">Idées reçues & faits vérifiés</span></h1>
   <p class="lead">Une sélection ludique — on apprend tous les jours.</p>
@@ -76,14 +94,11 @@
     <div id="facts-grid"></div>
   </section>
 
-
-
-
 </main>
 
 <!-- JS page -->
 <script defer src="/fun-facts.js"></script>
 <!-- Languette feedback (enregistre la page d’origine automatiquement) -->
-<script defer src="/assets/js/feedback.js"></script>
+
 </body>
 </html>

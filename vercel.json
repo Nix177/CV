@@ -1,19 +1,71 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "outputDirectory": "public",
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/ai",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/ai-lab",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/ai-lab-en",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/ai-lab-de",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/lab-en",
+      "destination": "/lab",
+      "permanent": true
+    },
+    {
+      "source": "/lab-de",
+      "destination": "/lab",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/api/check-news", "destination": "/api/news?action=check" },
-    { "source": "/api/news-env", "destination": "/api/news?action=env" },
-    { "source": "/voice-assistant", "destination": "/prototypes/voice-assistant-preview" },
-    { "source": "/ai-lab", "destination": "/lab.html" },
-    { "source": "/ai-lab.html", "destination": "/lab.html" },
-    { "source": "/ai-lab-en.html", "destination": "/lab.html" },
-    { "source": "/ai-lab-de.html", "destination": "/lab.html" },
-    { "source": "/lab", "destination": "/lab.html" },
-    { "source": "/portfolio", "destination": "/portfolio.html" },
-    { "source": "/cv", "destination": "/cv.html" },
-    { "source": "/chatbot", "destination": "/chatbot.html" },
-    { "source": "/fun-facts", "destination": "/fun-facts.html" },
-    { "source": "/passions", "destination": "/passions.html" }
+    {
+      "source": "/voice-assistant",
+      "destination": "/prototypes/voice-assistant-preview"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), geolocation=(), microphone=(self)"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'"
+        }
+      ]
+    }
   ]
 }

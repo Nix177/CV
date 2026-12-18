@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,41 +33,33 @@
     .gh-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius: 999px; border:1px solid var(--border); background:var(--surface);}
     @media (max-width: 840px){ .gh-toolbar{ grid-template-columns:1fr; } }
   </style>
-  <script defer src="/site.js"></script>
+  
   <script defer src="/game-history.js"></script>
   <link rel="stylesheet" href="/style.css">
-  <script defer src="/assets/js/nav.js"></script>
-  <script defer src="/assets/js/feedback.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="canonical" href="https://www.nicolastuor.ch/game-history">
+<meta name="description" content="Une aventure historique interactive à explorer dans le navigateur.">
+<meta property="og:title" content="Histoire Aventure — Platformer IA">
+<meta property="og:description" content="Une aventure historique interactive à explorer dans le navigateur.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/game-history">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#main">Aller au contenu</a>
+<div class="nt-links"><a href="/" class="nt-home" aria-label="Nicolas Tuor · Accueil"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv" class="">CV</a><a href="/portfolio" class="nt-projects">Projets</a>
+<details><summary>Explorer</summary><div class="nt-drop">
+<a href="/" class="">Accueil</a><a href="/portfolio" class="nt-phone">Projets</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot" class="">Assistant écrit</a><a href="/voice-assistant" class="">Assistant vocal</a><a href="/tech-news" class="">Veille numérique</a><a href="/fun-facts" class="">Idées reçues</a><a href="/passions" class="">Passions</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="" aria-current="page">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Contact</a></div>
+</nav>
 
-<header class="nav">
-  <div class="container">
-    <a class="brand" href="/">
-      <span class="brand-badge">NT</span><span class="brand-text">Nicolas Tuor</span>
-    </a>
-    <nav class="site-nav" aria-label="Navigation">
-      <ul class="menu">
-        <li><a href="/">Accueil</a></li>
-        <li><a href="/portfolio">Portfolio</a></li>
-        <li><a href="/cv">CV</a></li>
-        <li><a href="/chatbot">Chatbot</a></li>
-        <li><a href="/ai">Idées IA</a></li>
-        <li><a href="/fun-facts">Fun Facts</a></li>
-        <li><button id="dlCvBtn" class="btn chip" type="button">Télécharger le CV</button></li>
-        <li><button class="btn chip" type="button" data-toggle-theme aria-label="Basculer le thème">🌓</button></li>
-      </ul>
-      <ul class="lang">
-        <li><a class="btn chip" href="/game-history.html" aria-current="page">FR</a></li>
-        <li><a class="btn chip" href="/game-history.html">EN</a></li>
-        <li><a class="btn chip" href="/game-history.html">DE</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main class="container section gh-wrap">
+<main id="main" class="container section gh-wrap">
   <h1 class="title">Histoire Aventure — <span class="muted">Plateformer IA</span></h1>
   <p class="lead">Configurez la partie (âge et thématique). L’IA génère le contexte et les questions. Votre personnage doit franchir les portes en répondant correctement.</p>
 

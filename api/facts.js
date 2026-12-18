@@ -1,54 +1,3 @@
-// /api/facts.js
-export const config = { runtime: 'edge' };
-
-const ORIGINS = (process.env.ALLOWED_ORIGINS || '')
-  .split(',')
-  .map(s => s.trim())
-  .filter(Boolean);
-
-const CORS_HEADERS = {
-  'content-type': 'application/json; charset=utf-8',
-  'cache-control': 'no-store',
-  'access-control-allow-methods': 'GET, OPTIONS',
-  'access-control-allow-headers': 'content-type',
-};
-
-function withCorsHeaders(origin) {
-  const h = { ...CORS_HEADERS };
-  if (!ORIGINS.length) {
-    h['access-control-allow-origin'] = '*';
-  } else {
-    h['access-control-allow-origin'] = ORIGINS.includes(origin || '') ? origin : 'null';
-  }
-  return h;
-}
-
-export default async function handler(req) {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: withCorsHeaders(req.headers.get('origin')) });
-  }
-
-  const url = new URL(req.url);
-  const lang = (url.searchParams.get('lang') || 'fr').slice(0, 2).toLowerCase();
-  const n = Math.min(Math.max(parseInt(url.searchParams.get('n') || url.searchParams.get('count') || '9', 10) || 9, 1), 12);
-  const origin = req.headers.get('origin') || '';
-
-  try {
-    const items = await buildItems(lang, n);
-    return new Response(JSON.stringify({ ok: true, items }, null, 2), {
-      status: 200,
-      headers: withCorsHeaders(origin),
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ ok: false, error: String(err) }), {
-      status: 500,
-      headers: withCorsHeaders(origin),
-    });
-  }
-}
-
-/* ===================== Data & helpers ===================== */
-
 const SEEDS = {
   fr: [
     { key: 'brain10',   title: 'Mythe des 10 % du cerveau', url: 'https://fr.wikipedia.org/wiki/Mythe_des_10_%25_du_cerveau', claimHint: 'On n’utilise que 10 % de notre cerveau.' },
@@ -103,37 +52,6 @@ const SEEDS = {
   ],
 };
 
-function pickN(arr, n) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a.slice(0, n);
-}
-
-async function fetchWikiSummary(lang, seed) {
-  // REST summary is stable & short
-  const base = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/`;
-  const titleForUrl = encodeURIComponent(seed.title);
-  const res = await fetch(base + titleForUrl, { headers: { 'accept': 'application/json' } });
-  if (!res.ok) throw new Error(`Wikipedia ${lang} summary failed for ${seed.title}`);
-  const data = await res.json();
-  const extract = [data.title, data.description, data.extract].filter(Boolean).join('. ');
-  const pageUrl = (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) || seed.url;
-  return { extract, source: pageUrl };
-}
-
-function sanitize(s) {
-  return (s || '').replace(/\s+/g, ' ').trim();
-}
-
-function langLabel(lang, fr, en, de) {
-  if (lang === 'fr') return fr;
-  if (lang === 'de') return de;
-  return en;
-}
-
 const FALLBACKS = {
   brain10: {
     fr: { claim: 'On n’utilise que 10 % de notre cerveau.', explain: 'Les imageries montrent une activité répartie ; le cerveau est largement sollicité selon les tâches.', },
@@ -153,79 +71,13 @@ const FALLBACKS = {
   // (on garde assez de fallbacks implicites via claimHint + explications courtes)
 };
 
-async function llmClaimExplain(lang, text, source, seed) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new Error('OPENAI_API_KEY missing');
 
-  const sys = langLabel(
-    lang,
-    'Tu es un assistant qui extrait des idées reçues (mythes) et fournit une réfutation très courte (≤30 mots).',
-    'You are an assistant that extracts common misconceptions and provides a very short refutation (≤30 words).',
-    'Du bist ein Assistent, der Irrtümer erkennt und eine sehr kurze Widerlegung (≤30 Wörter) liefert.',
-  );
-
-  const user = [
-    langLabel(lang, 'Texte source Wikipédia :', 'Wikipedia source text:', 'Wikipedia-Quellentext:'),
-    text,
-    '',
-    langLabel(lang,
-      `Produis un JSON strict {"claim": "...","explain":"..."} dans la langue ${lang.toUpperCase()}. 
-- "claim": formuler la croyance (mythe) en une phrase simple (grand public).
-- "explain": réfute en ≤30 mots. Pas d’emoji, pas de markdown.
-Indice possible: ${seed.claimHint}`,
-      `Return strict JSON {"claim":"...","explain":"..."} in ${lang.toUpperCase()}.
-- "claim": the misconception as a short, simple statement.
-- "explain": refute in ≤30 words. No emoji/markdown.
-Hint: ${seed.claimHint}`,
-      `Gib striktes JSON {"claim":"...","explain":"..."} auf ${lang.toUpperCase()} aus.
-- "claim": Irrtum als kurzer, einfacher Satz.
-- "explain": Widerlege in ≤30 Wörtern. Keine Emojis/Markdown.
-Hinweis: ${seed.claimHint}`
-    )
-  ].join('\n');
-
-  const body = {
-    model: 'gpt-4o-mini',
-    messages: [
-      { role: 'system', content: sys },
-      { role: 'user', content: user }
-    ],
-    temperature: 0.2,
-    response_format: { type: 'json_object' }
-  };
-
-  const r = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'authorization': `Bearer ${apiKey}`, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!r.ok) throw new Error(`OpenAI error ${r.status}`);
-  const data = await r.json();
-  const raw = data.choices?.[0]?.message?.content || '{}';
-  const parsed = JSON.parse(raw);
-
-  return {
-    claim: sanitize(parsed.claim || seed.claimHint),
-    explain: sanitize(parsed.explain || ''),
-    source,
-  };
-}
-
-async function buildItems(lang, n) {
-  const seeds = SEEDS[lang] || SEEDS.fr;
-  const picks = pickN(seeds, n);
-  const out = [];
-
-  for (const s of picks) {
-    try {
-      const { extract, source } = await fetchWikiSummary(lang, s);
-      const { claim, explain } = await llmClaimExplain(lang, extract, source, s);
-      out.push({ lang, claim: sanitize(claim), explain: sanitize(explain), source });
-    } catch (err) {
-      // Fallback propre
-      const fb = FALLBACKS[s.key]?.[lang] || FALLBACKS[s.key]?.fr || { claim: s.claimHint, explain: '' };
-      out.push({ lang, claim: sanitize(fb.claim), explain: sanitize(fb.explain), source: s.url });
-    }
-  }
-  return out;
+export default function handler(req,res) {
+  const q = new URL(req.url,"https://www.nicolastuor.ch").searchParams;
+  const lang = ["en","de"].includes(q.get("lang")) ? q.get("lang") : "fr";
+  const n = Math.max(1, Math.min(12, Number(q.get("n")) || 9));
+  const items = SEEDS[lang].slice(0,n).map(s => ({
+    lang, ...(FALLBACKS[s.key]?.[lang] || FALLBACKS[s.key]?.fr || {claim:s.claimHint, explain:""}), source:s.url
+  }));
+  return res.status(200).json({ok:true,items});
 }

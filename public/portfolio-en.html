@@ -4,12 +4,8 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>Portfolio — Nicolas Tuor</title>
-  <meta name="description" content="Projects and demos (education, AI, learning games)."/>
+  
   <link rel="icon" href="/favicon.ico"/>
-  <link rel="alternate" hreflang="fr" href="/portfolio.html">
-  <link rel="alternate" hreflang="en" href="/portfolio-en.html">
-  <link rel="alternate" hreflang="de" href="/portfolio-de.html">
-  <link rel="alternate" hreflang="x-default" href="/portfolio.html">
 
   <style>
     body { margin:0 }
@@ -27,9 +23,9 @@
     .card .actions { display:flex; gap:8px; padding:10px 12px; border-top:1px solid #ffffff22 }
     .hero { display:flex; align-items:center; gap:10px; }
     .hero .emoji { font-size:22px }
-    header.wrap { padding: 16px; margin: 0 auto; max-width: 1100px; }
-    header.wrap h1 { margin:0; color:#e6f1ff; font: 600 28px/1.2 system-ui,Segoe UI,Roboto,Arial }
-    header.wrap p { margin:6px 0 0; color:#cfe2ff }
+    div.wrap { padding: 16px; margin: 0 auto; max-width: 1100px; }
+    div.wrap h1 { margin:0; color:#e6f1ff; font: 600 28px/1.2 system-ui,Segoe UI,Roboto,Arial }
+    div.wrap p { margin:6px 0 0; color:#cfe2ff }
     body { background: radial-gradient(1200px 600px at 50% -10%, #0b3b66 0, transparent 60%), #051726; color:#e6f1ff; font: 16px/1.45 system-ui,Segoe UI,Roboto,Arial }
     a { color:#90e0ff }
     .p-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
@@ -51,37 +47,40 @@
 
   <link rel="preload" href="/style.css" as="style"/>
   <link rel="stylesheet" href="/style.css"/>
-  <script defer src="/assets/js/nav.js"></script>
-  <script defer src="/assets/js/feedback.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+
+<link rel="canonical" href="https://www.nicolastuor.ch/portfolio-en">
+<meta name="description" content="Nicolas Tuor’s projects in education, AI, music and games.">
+<meta property="og:title" content="Portfolio — Nicolas Tuor">
+<meta property="og:description" content="Nicolas Tuor’s projects in education, AI, music and games.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:url" content="https://www.nicolastuor.ch/portfolio-en">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/navigation.css">
+<script defer src="/assets/js/nav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="fr" href="https://www.nicolastuor.ch/portfolio">
+<link rel="alternate" hreflang="en" href="https://www.nicolastuor.ch/portfolio-en">
+<link rel="alternate" hreflang="de" href="https://www.nicolastuor.ch/portfolio-de">
+<link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 </head>
 
 <body>
-  <noscript>
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul class="menu">
-          <li><a href="/index-en.html" class="btn ghost">Home</a></li>
-          <li><a href="/cv-en.html" class="btn ghost">CV</a></li>
-          <li><a href="/portfolio-en.html" class="btn" aria-current="page">Portfolio</a></li>
-          <li><a href="/passions-en.html" class="btn ghost">Passions</a></li>
-          <li><a href="/fun-facts-en.html" class="btn ghost">Common Misconceptions</a></li>
-        </ul>
-        <ul class="lang">
-          <li><a href="/portfolio.html" class="btn ghost">FR</a></li>
-          <li><a href="/portfolio-en.html" class="btn" aria-current="page">EN</a></li>
-          <li><a href="/portfolio-de.html" class="btn ghost">DE</a></li>
-        </ul>
-      </nav>
-    </header>
-  </noscript>
+<nav id="nt-global-nav" aria-label="Navigation">
+<a class="nt-skip" href="#main">Skip to content</a>
+<div class="nt-links"><a href="/index-en" class="nt-home" aria-label="Nicolas Tuor · Home"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-en" class="">CV</a><a href="/portfolio-en" class="nt-projects" aria-current="page">Projects</a>
+<details><summary>Explore</summary><div class="nt-drop">
+<a href="/index-en" class="">Home</a><a href="/portfolio-en" class="nt-phone" aria-current="page">Projects</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot-en" class="">Text assistant</a><a href="/voice-assistant?lang=en" class="">Voice assistant</a><a href="/tech-news-en" class="">Education news</a><a href="/fun-facts-en" class="">Common myths</a><a href="/passions-en" class="">Interests</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
+</div></details>
+<a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Contact</a><details><summary aria-label="Languages · EN">EN</summary><div class="nt-drop"><a href="/portfolio" class="" lang="fr">Français</a><a href="/portfolio-en" class="" aria-current="page" lang="en">English</a><a href="/portfolio-de" class="" lang="de">Deutsch</a></div></details></div>
+</nav>
 
-  <header class="wrap">
+  <div class="wrap">
     <h1>Portfolio — Nicolas Tuor</h1>
     <p class="muted">Selection of web projects (education, AI, learning games).</p>
-  </header>
+  </div>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section id="sites">
       <div id="portfolioGrid" class="p-grid"></div>
     </section>
@@ -93,7 +92,7 @@
           <button id="pfClose" class="btn">Close</button>
         </header>
         <div class="pf-frame">
-          <iframe id="pfFrame" title="Preview" sandbox="allow-scripts allow-popups allow-same-origin"></iframe>
+          <iframe id="pfFrame" title="Preview" sandbox="allow-scripts allow-popups"></iframe>
         </div>
         <div id="pfMsg" class="muted" style="display:none;padding:8px 12px">
           This site blocks embedded previews. ➜ Use “Visit”.
@@ -108,10 +107,10 @@
         <button id="btn-start-runner" class="btn">Start</button>
       </div>
       <div class="game-wrap" id="wrap-runner">
-        <img class="game-cover" id="cover-runner"
+        <img loading="lazy" class="game-cover" id="cover-runner"
              src="/assets/games/osselets/audio/img/start-screenshot.webp"
              alt="Preview — Runner 2D" onerror="this.remove()"/>
-        <div class="game-root" id="root-runner" tabindex="0" aria-label="Runner 2D game"></div>
+        <div role="group" class="game-root" id="root-runner" tabindex="0" aria-label="Runner 2D game"></div>
       </div>
     </section>
 
@@ -129,10 +128,10 @@
         <button id="btn-start-l2" class="btn">Start</button>
       </div>
       <div class="game-wrap" id="wrap-l2">
-        <img class="game-cover" id="cover-l2"
+        <img loading="lazy" class="game-cover" id="cover-l2"
              src="/assets/games/osselets/audio/img/start_screenshot_2.webp"
              alt="Preview — Write with the bones" onerror="this.remove()"/>
-        <div class="game-root" id="root-l2" tabindex="0" aria-label="Write with the bones game"></div>
+        <div role="group" class="game-root" id="root-l2" tabindex="0" aria-label="Write with the bones game"></div>
       </div>
     </section>
 
@@ -143,10 +142,10 @@
         <button id="btn-start-l3" class="btn">Start</button>
       </div>
       <div class="game-wrap" id="wrap-l3">
-        <img class="game-cover" id="cover-l3"
+        <img loading="lazy" class="game-cover" id="cover-l3"
              src="/assets/games/osselets/audio/img/start_screenshot_3.webp"
              alt="Preview — Roll the bones" onerror="this.remove()"/>
-        <div class="game-root" id="root-l3" tabindex="0" aria-label="Roll the bones game"></div>
+        <div role="group" class="game-root" id="root-l3" tabindex="0" aria-label="Roll the bones game"></div>
       </div>
     </section>
 
@@ -158,136 +157,6 @@
 
   <script src="/portfolio-data.js?v=20260714_1"></script>
   <script src="/portfolio.js?v=20260714_1" defer></script>
-
-  <script src="/ai-lab.js" defer></script>
-
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-
-
-  <script src="https://unpkg.com/three@0.149.0/build/three.min.js"></script>
-  <script src="https://unpkg.com/three@0.149.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://unpkg.com/three@0.149.0/examples/js/loaders/GLTFLoader.js"></script>
-
-  <script src="/osselets-runner.js" defer></script>
-
-  <script>window.__L2_DEBUG = true; console.info("[HTML] __L2_DEBUG=on");</script>
-  <script src="/osselets-level2.js?v=debug-v3" defer></script>
-
-  <script src="/osselets-level3.js" defer></script>
-
-  <script>
-  (function () {
-    const reactRoots   = new Map();   // id -> ReactRoot
-    const externalApps = new Map();   // id -> { destroy() }
-
-    function stopAllAudio() {
-      document.querySelectorAll('audio').forEach(a => { try { a.pause(); a.currentTime = 0; } catch {} });
-    }
-
-    function unmountAllExcept(keepId) {
-      for (const [id, r] of reactRoots.entries()) {
-        if (id === keepId) continue;
-        try { r.unmount?.(); } catch {}
-        reactRoots.delete(id);
-      }
-      for (const [id, api] of externalApps.entries()) {
-        if (id === keepId) continue;
-        try { api.destroy?.(); } catch {}
-        externalApps.delete(id);
-      }
-      stopAllAudio();
-    }
-
-    function waitForGlobal(name, cb, tries = 60) { // ~7.5s
-      const g = window && window[name];
-      if (g) return cb(g);
-      if (tries <= 0) { console.error("[HTML] Global not found:", name); return; }
-      setTimeout(() => waitForGlobal(name, cb, tries - 1), 125);
-    }
-
-    function mountReact(root, cover, CompName, btn) {
-      if (!root) return;
-      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      console.group("[HTML] mountReact", CompName, "→", root.id);
-      unmountAllExcept(root.id);
-      waitForGlobal(CompName, (Comp) => {
-        try {
-          if (cover) { cover.style.display = 'none'; cover.remove(); }
-          const prev = reactRoots.get(root.id);
-          if (prev) { try { prev.unmount?.(); } catch {} }
-          const r = ReactDOM.createRoot(root);
-          reactRoots.set(root.id, r);
-          r.render(React.createElement(Comp));
-          console.info("[HTML] React rendered:", CompName);
-          setTimeout(() => { try { root.focus({preventScroll:true}); } catch(e){ root.focus(); } }, 50);
-        } catch (e) {
-          console.error("[HTML] mountReact error", e);
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = "Start"; }
-          console.groupEnd();
-        }
-      });
-    }
-
-    function mountExternal(root, cover, GlobalApiName, btn) {
-      if (!root) return;
-      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      console.group("[HTML] mountExternal", GlobalApiName, "→", root.id);
-      unmountAllExcept(root.id);
-      waitForGlobal(GlobalApiName, async (API) => {
-        try {
-          if (cover) { cover.style.display = 'none'; cover.remove(); }
-          const prev = externalApps.get(root.id);
-          if (prev) { try { prev.destroy?.(); } catch {} }
-          console.info("[HTML] Calling", GlobalApiName + ".mount(root)");
-          const handle = await API.mount(root);
-          externalApps.set(root.id, handle || {});
-          console.info("[HTML] mountExternal OK:", !!handle);
-          setTimeout(() => { try { root.focus({preventScroll:true}); } catch(e){ root.focus(); } }, 50);
-        } catch (e) {
-          console.error("[HTML] mountExternal error", e);
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = "Start"; }
-          console.groupEnd();
-        }
-      });
-    }
-
-    // Buttons
-    const btnRun = document.getElementById('btn-start-runner');
-    const btnL2  = document.getElementById('btn-start-l2');
-    const btnL3  = document.getElementById('btn-start-l3');
-
-    btnRun?.addEventListener('click', () =>
-      mountReact(
-        document.getElementById('root-runner'),
-        document.getElementById('cover-runner'),
-        'AstragalusRunner',
-        btnRun
-      )
-    );
-
-    // L2 = external game (pure JS now)
-    btnL2?.addEventListener('click', () =>
-      mountExternal(
-        document.getElementById('root-l2'),
-        document.getElementById('cover-l2'),
-        'OsseletsLevel2',
-        btnL2
-      )
-    );
-
-    // L3 = React/TSX
-    btnL3?.addEventListener('click', () =>
-      mountReact(
-        document.getElementById('root-l3'),
-        document.getElementById('cover-l3'),
-        'AstragalusLevel3',
-        btnL3
-      )
-    );
-  })();
-  </script>
+  <script defer src="/portfolio-games.js"></script>
 </body>
 </html>

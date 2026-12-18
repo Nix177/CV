@@ -18,18 +18,7 @@ const WALL_HEIGHT = 10.0;
   async function loadLibs() {
     const T = window.THREE;
     const GLTFLoader = T.GLTFLoader || window.GLTFLoader;
-    let CANNON = window.CANNON;
-    if (!CANNON) {
-        const urls = ["https://esm.sh/cannon-es@0.20.0", "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"];
-        for (const url of urls) {
-            try {
-                if (url.endsWith(".js")) {
-                    await new Promise((res, rej) => { const s=document.createElement('script'); s.src=url; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
-                    if (window.CANNON) { CANNON = window.CANNON; break; }
-                } else { CANNON = await import(url); break; }
-            } catch (e) {}
-        }
-    }
+    const CANNON = await import("/vendor/cannon-es.js");
     return { THREE: T, GLTFLoader, CANNON };
   }
 

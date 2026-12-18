@@ -5,7 +5,6 @@
     "/assets/games/osselets/img/"
   ];
   const AUDIO_BASE = "/assets/games/osselets/audio/";
-  const OSSELET_IMG_DIR = "osselets/";
   const AUDIO = {
     music: "game-music-1.mp3",
     jump: "jump-sound.mp3",
@@ -245,19 +244,6 @@
         amuletsRef.current.speed = await loadImageSmart(AMULET_FILES.speed);
         amuletsRef.current.purify = await loadImageSmart(AMULET_FILES.purify);
         amuletsRef.current.ward = await loadImageSmart(AMULET_FILES.ward);
-      })();
-    }, []);
-    const osseletsRef = useRef({ imgs: [] });
-    useEffect(() => {
-      (async () => {
-        const arr = [];
-        for (let i = 1; i <= 5; i++) {
-          const im = await loadImageSmart(OSSELET_IMG_DIR + `osselet (${i}).png`);
-          if (im)
-            arr.push(im);
-        }
-        const shadow = await loadImageSmart(OSSELET_IMG_DIR + "osselet-shadow.png");
-        osseletsRef.current = { imgs: arr, shadow };
       })();
     }, []);
     const player = useRef({
@@ -1224,7 +1210,7 @@
       src: AUDIO_BASE + AUDIO.ouch
     })), /* @__PURE__ */ React.createElement("div", {
       style: { fontSize: 12, color: "#6b7280", marginTop: 8 }
-    }, "H\xE9ros via ", /* @__PURE__ */ React.createElement("code", null, "hero.anim.json"), ". Ours via ", /* @__PURE__ */ React.createElement("code", null, "bear.anim.json"), " ou fichiers ", /* @__PURE__ */ React.createElement("code", null, "bear(1..6).png"), "/", /* @__PURE__ */ React.createElement("code", null, "bear (1..6).png"), ". Osselets 2D (mini-jeu) : ", /* @__PURE__ */ React.createElement("code", null, "/assets/games/osselets/audio/img/osselets/osselet (1..5).png"), " (+ ", /* @__PURE__ */ React.createElement("code", null, "osselet-shadow.png"), " optionnel)."))));
+    }, "← →  ·  ↑ / Space"))));
     function TouchBtn(props) {
       const events = {
         onMouseDown: props.onDown,

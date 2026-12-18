@@ -1,3 +1,4 @@
+import { allowAI } from "../lib/guard.js";
 // /api/ff-chat.js — mini-chat pour la page Fun Facts
 // Requiert process.env.OPENAI_API_KEY (modèle: gpt-4o-mini)
 
@@ -9,14 +10,15 @@ function jsonBody(req) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  if (!allowAI(req, res, { bytes: 18000 })) return;
+
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const { q, lang = 'fr', cards = [] } = jsonBody(req);
-  if (!q || typeof q !== 'string') {
+  if (!q || typeof q !== 'string' || q.length > 1200 || !['fr','en','de'].includes(lang) || !Array.isArray(cards)) {
     return res.status(400).json({ answer: '(question manquante)' });
   }
 
@@ -47,6 +49,7 @@ ${cards
 
   try {
     const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    signal: AbortSignal.timeout(20000),
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -54,6 +57,7 @@ ${cards
       },
       body: JSON.stringify({
         model: 'gpt-4o-mini',
+      max_completion_tokens: 320,
         temperature: 0.2,
         messages: [
           { role: 'system', content: sys },
@@ -63,8 +67,7 @@ ${cards
     });
 
     if (!r.ok) {
-      const t = await r.text();
-      return res.status(200).json({ answer: `(API indisponible) ${t.slice(0, 160)}` });
+      return res.status(200).json({ answer: `(API indisponible)` });
     }
 
     const j = await r.json();
