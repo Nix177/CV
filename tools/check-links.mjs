@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 import { promises as fs } from 'fs';
 import path from 'path';
+import { parse, elements, attr } from './html.mjs';
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
+
+const { redirects, rewrites } = JSON.parse(await fs.readFile('vercel.json','utf8'))
+const routes = new Map([...redirects,...rewrites].map(({source,destination})=>[source,destination]))
 
 async function listHtmlFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -12,22 +16,20 @@ async function listHtmlFiles(dir) {
 }
 
 function extractLinks(content) {
-  const regex = /(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi;
-  const matches = [];
-  let match;
-  while ((match = regex.exec(content)) !== null) {
-    const attr = match[1];
-    const value = match[3] ?? match[4] ?? match[5] ?? '';
-    if (!value) continue;
-    matches.push({ attr, value });
+  const links = []
+  for (const node of elements(parse(content))) {
+    for (const key of ['href','src']) {
+      const value = attr(node,key)
+      if (value) links.push({attr:key,value})
+    }
   }
-  return matches;
+  return links
 }
 
 function shouldCheck(value) {
   const lower = value.toLowerCase();
   return !(
-    lower.startsWith('http://') ||
+    lower.startsWith('/_vercel/') || lower.startsWith('data:') || lower.startsWith('http://') ||
     lower.startsWith('https://') ||
     lower.startsWith('mailto:') ||
     lower.startsWith('#') ||
@@ -42,7 +44,7 @@ function resolveTarget(htmlPath, value) {
     return null;
   }
   if (cleanValue.startsWith('/')) {
-    return path.join(PUBLIC_DIR, cleanValue);
+    return path.join(PUBLIC_DIR, routes.get(cleanValue) || cleanValue);
   }
   const baseDir = path.dirname(htmlPath);
   return path.resolve(baseDir, cleanValue);
@@ -66,7 +68,7 @@ async function checkHtmlFile(htmlPath) {
     if (!shouldCheck(value)) continue;
     const targetPath = resolveTarget(htmlPath, value);
     if (!targetPath) continue;
-    const exists = await fileExists(targetPath);
+    const exists = await fileExists(targetPath) || (!path.extname(targetPath) && await fileExists(targetPath + ".html"));
     if (!exists) {
       missing.push({ attr, value });
     }

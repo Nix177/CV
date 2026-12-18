@@ -74,7 +74,7 @@
 
       /* Mini-chat */
       .ff-qa{margin-top:20px;border-radius:16px;border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.04);padding:14px 14px 12px;backdrop-filter:blur(3px)}
-      .ff-qa h3{margin:0 0 8px 0;font-size:1.05rem;opacity:.92}
+      .ff-qa h2{margin:0 0 8px 0;font-size:1.05rem;opacity:.92}
       .ff-qa-messages{max-height:280px;overflow:auto;padding:6px 2px 8px;display:flex;flex-direction:column;gap:8px}
       .ff-qa-msg{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);line-height:1.35}
       .ff-qa-msg.me{align-self:flex-end;background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.35)}
@@ -309,10 +309,11 @@
 
     host.innerHTML = `
       <div class="ff-qa" id="ff-qa">
-        <h3>${L.ask}</h3>
+        <h2>${L.ask}</h2>
+        <p class="muted">${{fr:"Votre question et les fiches affichées peuvent être transmises à OpenAI. Évitez les données personnelles.",de:"Ihre Frage und die angezeigten Karten können an OpenAI gesendet werden. Vermeiden Sie persönliche Angaben.",en:"Your question and the displayed cards may be sent to OpenAI. Avoid personal information."}[document.documentElement.lang]}</p>
         <div class="ff-qa-messages" id="ff-qa-msgs" aria-live="polite"></div>
         <form class="ff-qa-form" id="ff-qa-form">
-          <input class="ff-qa-input" id="ff-qa-input" type="text" placeholder="${L.placeholder}" autocomplete="off" />
+          <input class="ff-qa-input" id="ff-qa-input" aria-label="${L.ask}" maxlength="1200" type="text" placeholder="${L.placeholder}" autocomplete="off" />
           <button class="ff-qa-btn" id="ff-qa-btn" type="submit">${L.send}</button>
         </form>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>Portfolio — Nicolas Tuor</title>
-  
+
   <link rel="icon" href="/favicon.ico"/>
 
   <style>
@@ -23,9 +23,9 @@
     .card .actions { display:flex; gap:8px; padding:10px 12px; border-top:1px solid #ffffff22 }
     .hero { display:flex; align-items:center; gap:10px; }
     .hero .emoji { font-size:22px }
-    div.wrap { padding: 16px; margin: 0 auto; max-width: 1100px; }
-    div.wrap h1 { margin:0; color:#e6f1ff; font: 600 28px/1.2 system-ui,Segoe UI,Roboto,Arial }
-    div.wrap p { margin:6px 0 0; color:#cfe2ff }
+    .pf-intro { margin-bottom: 24px; }
+    .pf-intro h1 { margin:0; color:#e6f1ff; font: 600 28px/1.2 system-ui,Segoe UI,Roboto,Arial }
+    .pf-intro p { margin:6px 0 0; color:#cfe2ff }
     body { background: radial-gradient(1200px 600px at 50% -10%, #0b3b66 0, transparent 60%), #051726; color:#e6f1ff; font: 16px/1.45 system-ui,Segoe UI,Roboto,Arial }
     a { color:#90e0ff }
     .p-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
@@ -68,19 +68,16 @@
 <body>
 <nav id="nt-global-nav" aria-label="Navigation">
 <a class="nt-skip" href="#main">Zum Inhalt</a>
-<div class="nt-links"><a href="/index-de" class="nt-home" aria-label="Nicolas Tuor · Startseite"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-de" class="">CV</a><a href="/portfolio-de" class="nt-projects" aria-current="page">Projekte</a>
+<div class="nt-links"><a href="/index-de" class="nt-home" aria-label="NT Nicolas Tuor · Startseite"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv-de" class="">CV</a><a href="/portfolio-de" class="nt-projects" aria-current="page">Projekte</a>
 <details><summary>Entdecken</summary><div class="nt-drop">
 <a href="/index-de" class="">Startseite</a><a href="/portfolio-de" class="nt-phone" aria-current="page">Projekte</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Kontakt</a><a href="/chatbot-de" class="">Chatassistent</a><a href="/voice-assistant?lang=de" class="">Sprachassistent</a><a href="/tech-news-de" class="">Bildungsnews</a><a href="/fun-facts-de" class="">Irrtümer</a><a href="/passions-de" class="">Interessen</a><a href="/lab" class="">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
 </div></details>
 <a href="mailto:nicolas.tuor@bluewin.ch" class="nt-mail">Kontakt</a><details><summary aria-label="Sprachen · DE">DE</summary><div class="nt-drop"><a href="/portfolio" class="" lang="fr">Français</a><a href="/portfolio-en" class="" lang="en">English</a><a href="/portfolio-de" class="" aria-current="page" lang="de">Deutsch</a></div></details></div>
 </nav>
 
-  <div class="wrap">
-    <h1>Portfolio — Nicolas Tuor</h1>
-    <p class="muted">Auswahl an Web-Projekten (Bildung, KI, Lernspiele).</p>
-  </div>
-
   <main id="main" class="wrap">
+    <div class="pf-intro"><h1>Portfolio — Nicolas Tuor</h1>
+    <p class="muted">Auswahl an Web-Projekten (Bildung, KI, Lernspiele).</p></div>
     <section id="sites">
       <div id="portfolioGrid" class="p-grid"></div>
     </section>

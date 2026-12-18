@@ -26,7 +26,7 @@ export default async function handler(req, res){
 
     const prompt = `
 Génère un JSON pour un mini-jeu de plateforme pédagogique historique, en ${lang}.
-Paramètres: âge ${age}, thématique "${topic}". 
+Paramètres: âge ${age}, thématique "${topic}".
 Structure STRICTE:
 
 {

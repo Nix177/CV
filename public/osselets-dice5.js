@@ -5,7 +5,7 @@ const MODEL_PATH = "/assets/games/osselets/level3/3d/astragalus_faces.glb";
 const CFG_PATH   = "/assets/games/osselets/level3/3d/values.json";
 
 // URL image (laisser null pour le marbre procédural)
-const BOARD_TEXTURE_URL = null; 
+const BOARD_TEXTURE_URL = null;
 
 const ZOOM_LEVEL = 5.5;
 const WALL_HEIGHT = 10.0;
@@ -23,20 +23,20 @@ const WALL_HEIGHT = 10.0;
   }
 
   // -------- CONFIGURATION ROMAINE (4 Osselets) --------
-  const COUNT = 4; 
-  
-  const ARENA_X  = 10.5; 
-  const ARENA_Z  = 6.5;  
+  const COUNT = 4;
+
+  const ARENA_X  = 10.5;
+  const ARENA_Z  = 6.5;
   const RIM_T    = 1.0;
 
-  const GRAVITY_Y   = -18.0; 
-  const RESTITUTION = 0.30;  
-  const FRICTION    = 0.4;   
-  const TARGET_SIZE = 1.5; 
+  const GRAVITY_Y   = -18.0;
+  const RESTITUTION = 0.30;
+  const FRICTION    = 0.4;
+  const TARGET_SIZE = 1.5;
 
   const THROW_POS = { x0:-4.0, z0:-1.5, y: 5.0 };
-  const IMPULSE_V = { x: 8.0, y: 1.0, z: 3.0 }; 
-  const SPIN_W    = 20.0; 
+  const IMPULSE_V = { x: 8.0, y: 1.0, z: 3.0 };
+  const SPIN_W    = 20.0;
 
   const SPEED_EPS     = 0.1;
   const FORCE_SNAP_MS = 5000;
@@ -97,40 +97,40 @@ const WALL_HEIGHT = 10.0;
 
     // 1. Styles & UI
     rootEl.innerHTML=""; rootEl.style.position="relative";
-    
+
     // Injection styles CSS pour modales et boutons
     // MODIF : Ajout de max-height et overflow-y pour la modale
     const styleCSS = `
         .game-btn { background: #0b2237; color: #fbbf24; border: 1px solid #fbbf24; padding: 8px 16px; font-family: 'Cinzel', serif; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; transition: all 0.2s; }
         .game-btn:hover { background: #fbbf24; color: #0b2237; }
         .game-btn:disabled { opacity: 0.5; cursor: default; }
-        
+
         .modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 50; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
-        
-        .modal-content { 
-            background: #0f172a; 
-            border: 2px solid #fbbf24; 
-            color: #e2e8f0; 
-            padding: 24px; 
+
+        .modal-content {
+            background: #0f172a;
+            border: 2px solid #fbbf24;
+            color: #e2e8f0;
+            padding: 24px;
             max-width: 400px;
             width: 90%;
             max-height: 85vh; /* Empêche de dépasser la hauteur */
             overflow-y: auto; /* Scroll si trop long */
-            text-align: center; 
-            border-radius: 8px; 
-            font-family: 'Cinzel', serif; 
-            position: relative; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8); 
+            text-align: center;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
         }
-        
+
         .modal-title { color: #fbbf24; font-size: 22px; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; position: sticky; top: 0; background: #0f172a; z-index: 1; }
         .modal-text { font-family: sans-serif; font-size: 14px; line-height: 1.6; text-align: left; color: #94a3b8; margin-bottom: 20px; }
         .modal-close { position: absolute; top: 10px; right: 10px; background: none; border: none; color: #64748b; font-size: 20px; cursor: pointer; z-index: 2; }
         .modal-close:hover { color: #fff; }
-        
+
         .rule-row { display: flex; justify-content: space-between; border-bottom: 1px solid #1e293b; padding: 4px 0; }
         .rule-val { color: #fbbf24; font-weight: bold; }
-        
+
         /* Scrollbar custom */
         .modal-content::-webkit-scrollbar { width: 8px; }
         .modal-content::-webkit-scrollbar-track { background: #1e293b; }
@@ -141,7 +141,7 @@ const WALL_HEIGHT = 10.0;
     document.head.appendChild(styleEl);
 
     const canvas=document.createElement("canvas"); canvas.style.cssText="display:block;border-radius:12px;width:100%;height:100%;"; rootEl.appendChild(canvas);
-    
+
     // Contrôles
     const ctrl=document.createElement("div"); ctrl.style.cssText="position:absolute;left:16px;top:16px;display:flex;gap:10px;z-index:10";
     const btnThrow=document.createElement("button"); btnThrow.className="game-btn"; btnThrow.textContent="Lancer (Jacta)";
@@ -213,7 +213,7 @@ const WALL_HEIGHT = 10.0;
       cam.left = -zoom * asp; cam.right = zoom * asp; cam.top = zoom; cam.bottom = -zoom; cam.updateProjectionMatrix();
     }
     const ro=new ResizeObserver(resize); ro.observe(rootEl);
-    
+
     scene.add(new T.AmbientLight(0xffffff, 0.5));
     const spot=new T.SpotLight(0xffffff, 0.6); spot.position.set(5, 15, 5); spot.castShadow=true; spot.shadow.mapSize.set(2048,2048); scene.add(spot);
 
@@ -226,7 +226,7 @@ const WALL_HEIGHT = 10.0;
     const geoBoard = new T.BoxGeometry(ARENA_X*2, 0.5, ARENA_Z*2); const matBoard = new T.MeshStandardMaterial({ map: boardMap, roughness:0.8 }); const meshBoard = new T.Mesh(geoBoard, matBoard); meshBoard.position.y = -0.25; meshBoard.receiveShadow = true; scene.add(meshBoard);
 
     function addWall(x, z, w, d){ const b = new C.Body({mass:0, material: matFloor}); b.addShape(new C.Box(new C.Vec3(w/2, WALL_HEIGHT/2, d/2))); b.position.set(x, WALL_HEIGHT/2, z); world.addBody(b); }
-    addWall(0, -ARENA_Z - RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(0,  ARENA_Z + RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(-ARENA_X - RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2); addWall( ARENA_X + RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2); 
+    addWall(0, -ARENA_Z - RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(0,  ARENA_Z + RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(-ARENA_X - RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2); addWall( ARENA_X + RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2);
 
     // 3. Chargement Assets
     const romanValues = { ventre: 1, bassin: 3, membres: 4, dos: 6 };
@@ -280,7 +280,7 @@ const WALL_HEIGHT = 10.0;
         hud.style.display = 'none';
         dices.forEach((d, i) => {
             d.settled = false;
-            d.body.position.set(-3 + i * 2, 1.0, 0); 
+            d.body.position.set(-3 + i * 2, 1.0, 0);
             d.body.quaternion.set(0,0,0,1);
             d.body.velocity.set(0,0,0); d.body.angularVelocity.set(0,0,0); d.body.sleep();
         });
@@ -299,7 +299,7 @@ const WALL_HEIGHT = 10.0;
     }
 
     btnThrow.onclick = throwDice; btnReset.onclick = resetPositions;
-    resetPositions(); 
+    resetPositions();
 
     // --- AFFICHAGE SCORE DETAILLÉ ---
     function showRomanScore(){
@@ -313,17 +313,17 @@ const WALL_HEIGHT = 10.0;
         let isSpecial = false;
 
         if (valStr === "1346") {
-            title = "VENUS !"; 
+            title = "VENUS !";
             desc = "Coup Divin : Une face de chaque valeur.";
             color = "#fcd34d";
             isSpecial = true;
         } else if (valStr === "1111") {
-            title = "CANIS"; 
+            title = "CANIS";
             desc = "Coup du Chien : Que des As... Mauvais présage.";
             color = "#ef4444";
             isSpecial = true;
         } else if (valStr === "6666") {
-            title = "SENIO"; 
+            title = "SENIO";
             desc = "Quadruple Six ! Excellent.";
             color = "#4ade80";
             isSpecial = true;

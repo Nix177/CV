@@ -151,7 +151,7 @@
       overflow: auto
     }
 
-    .box h4 {
+    .box h3 {
       margin: 0 0 8px
     }
 
@@ -287,7 +287,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      opacity: 0.4;
+      opacity: 0.85;
       transition: all 0.3s;
     }
 
@@ -324,7 +324,7 @@
       color: var(--border);
       font-size: 20px;
       font-weight: bold;
-      opacity: 0.4;
+      opacity: 0.85;
     }
 
     .pipeline-container .step.active~.connector {
@@ -359,7 +359,7 @@
 <body>
 <nav id="nt-global-nav" aria-label="Navigation">
 <a class="nt-skip" href="#main">Aller au contenu</a>
-<div class="nt-links"><a href="/" class="nt-home" aria-label="Nicolas Tuor · Accueil"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv" class="">CV</a><a href="/portfolio" class="nt-projects">Projets</a>
+<div class="nt-links"><a href="/" class="nt-home" aria-label="NT Nicolas Tuor · Accueil"><span class="nt-mark" aria-hidden="true">NT</span><span class="nt-name">Nicolas Tuor</span></a><a href="/cv" class="">CV</a><a href="/portfolio" class="nt-projects">Projets</a>
 <details><summary>Explorer</summary><div class="nt-drop">
 <a href="/" class="">Accueil</a><a href="/portfolio" class="nt-phone">Projets</a><a href="mailto:nicolas.tuor@bluewin.ch" class="nt-phone">Contact</a><a href="/chatbot" class="">Assistant écrit</a><a href="/voice-assistant" class="">Assistant vocal</a><a href="/tech-news" class="">Veille numérique</a><a href="/fun-facts" class="">Idées reçues</a><a href="/passions" class="">Passions</a><a href="/lab" class="" aria-current="page">AI Lab</a><a href="/game-history" class="">Histoire · FR</a><a href="/game-language" class="">Langues · FR</a>
 </div></details>
@@ -453,7 +453,7 @@
           </div>
 
           <div class="card">
-            <h4>Timeline détaillée (RAG)</h4>
+            <h3>Timeline détaillée (RAG)</h3>
             <p class="small muted">C’est le “film” de ce que fait l’outil : si c’est lent, vous saurez où.</p>
             <div id="timeline" class="timeline"></div>
           </div>
@@ -461,14 +461,14 @@
 
         <div class="split">
           <div class="box" id="leftPane">
-            <h4>Passages sélectionnés</h4>
+            <h3>Passages sélectionnés</h3>
             <p class="small muted">
               Ce sont les morceaux du PDF que l’outil juge les plus pertinents pour votre question.
               Chaque bloc a un <b>score</b> : plus il est haut, plus c’est supposé être utile.
             </p>
             <div id="passages" class="small"></div>
             <hr>
-            <h4>Infos (comment lire)</h4>
+            <h3>Infos (comment lire)</h3>
             <div id="ragInfo" class="small muted"></div>
             <div class="legend small">
               <b>Chunks retenus</b> : liste des blocs envoyés au modèle.<br>
@@ -478,7 +478,7 @@
             </div>
           </div>
           <div class="box" id="rightPane">
-            <h4>Réponse du modèle</h4>
+            <h3>Réponse du modèle</h3>
             <p class="small muted">
               Le modèle doit répondre <b>uniquement</b> avec les sources envoyées.
               Les références <b>[1]</b>, <b>[2]</b> renvoient aux passages du panneau gauche.
@@ -505,14 +505,14 @@
         <!-- 1. Entrée -->
         <div class="grid grid-2">
           <div class="box">
-            <h4>1. Prompt / texte d’origine</h4>
+            <h3>1. Prompt / texte d’origine</h3>
             <textarea id="src" rows="6" placeholder="Ex. « Fais un dessin de chien en ASCII »"></textarea>
             <div class="small muted">
               Mettez ici la version “comme l’utilisateur l’aurait écrite”.
             </div>
           </div>
           <div class="box">
-            <h4>2. Ce que vous voulez en mieux</h4>
+            <h3>2. Ce que vous voulez en mieux</h3>
             <input id="goal" placeholder="Ex. Plus de détails, format structuré, ton pédagogique, exemples…">
             <button class="primary" id="improve">Améliorer avec l’IA</button>
             <div class="small muted" id="improveStatus"></div>
@@ -522,12 +522,12 @@
         <!-- 2. Résultat IA + diff -->
         <div class="grid grid-2" style="margin-top:14px;">
           <div class="box">
-            <h4>Prompt amélioré (IA)</h4>
+            <h3>Prompt amélioré (IA)</h3>
             <textarea id="dst" rows="6" placeholder="La version réécrite apparaîtra ici…"></textarea>
             <p class="small muted">Vous pouvez retoucher cette version avant de la tester.</p>
           </div>
           <div class="box">
-            <h4>Diff texte (ce qui a changé)</h4>
+            <h3>Diff texte (ce qui a changé)</h3>
             <div id="diff" class="diff small"></div>
             <div class="legend small">
               <span class="ins">vert = ajouté</span>,
@@ -539,7 +539,7 @@
 
         <!-- 3. Test réel -->
         <div class="card" style="margin-top:14px;">
-          <h4>3. Tester les deux sur le même modèle</h4>
+          <h3>3. Tester les deux sur le même modèle</h3>
           <p class="small muted">
             On envoie <b>deux requêtes</b> à votre API : l’une avec le prompt original, l’autre avec le prompt amélioré.
             Avec <code>gpt-5</code> ça peut prendre 20–40 s ×2 → regardez la timeline ci-dessous pour savoir où ça en
@@ -552,11 +552,11 @@
           </div>
           <div class="grid grid-2">
             <div class="box">
-              <h4>Sortie avec prompt original</h4>
+              <h3>Sortie avec prompt original</h3>
               <div id="outOrig" class="small"></div>
             </div>
             <div class="box">
-              <h4>Sortie avec prompt amélioré</h4>
+              <h3>Sortie avec prompt amélioré</h3>
               <div id="outImproved" class="small"></div>
             </div>
           </div>

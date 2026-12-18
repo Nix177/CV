@@ -20,7 +20,7 @@
   }
   function classify(item) {
     const text = [item.title, item.source,...(item.tags||[])].join(" ");
-    if (/conference|workshop|webinar|congrès|colloque|webinaire|summit|conference|symposium/i.test(text)) return "event";
+    if (/conference|workshop|webinar|congrès|colloque|webinaire|summit|symposium/i.test(text)) return "event";
     if (/arxiv|study|research|journal|étude|wissenschaft|scientific/i.test(text)) return "scientific";
     if (/tool|release|software|version|app |update|model|platform|outil/i.test(text)) return "tech_update";
     return "news";
@@ -29,6 +29,10 @@
     $("thVal").textContent=$("th").value;
     ranges.forEach(n => n.nextElementSibling.textContent=n.value);
     if (!data) return;
+    const url = new URL(location.href);
+    url.searchParams.set("t",$("th").value);
+    url.searchParams.set("profile",profile.value);
+    history.replaceState(null,"",url);
     const weights = ranges.map(n=>Number(n.value));
     const total = weights.reduce((a,b)=>a+b,0);
     const q = $("q").value.toLowerCase().trim();
@@ -64,7 +68,7 @@
       const caption = el("small",item.source+" · "+date(item.published)+" · "+item.score+"/100");
       const copy = isAI ? (lang==="fr" ? item.summary_fr : item.summary_en) : item.snippet;
       article.append(caption,h,el("p",copy || original),el("small",(isAI ? ai+(lang==="de"?" (EN)":"") : local)));
-      if ($("showMeta").checked) article.append(el("p",[...(item.tags||[]),item.reason].filter(Boolean).join(" · ")));
+      if ($("showMeta").checked) article.append(el("p",[...(item.tags||[]),lang==="fr" ? item.reason : ""].filter(Boolean).join(" · ")));
       $("grid").append(article);
     }
   }
@@ -78,7 +82,7 @@
       const response = await fetch("/news/feed.json",{cache:"no-cache"});
       if (!response.ok) throw Error();
       data=await response.json();
-      if (!params.has("t") && !data.items.length) $("th").value="0";
+
       reset();
     } catch { $("status").textContent=failed; }
   }

@@ -13,7 +13,7 @@
     "rag:index-projects": "node tools/rag/index-projects.mjs",
     "rag:validate": "node tools/rag/validate.mjs",
     "rag:test": "node tools/rag/test-retrieval.mjs",
-    "test": "npm run rag:validate && npm run rag:test && node --test tests/*.test.mjs",
+    "test": "npm run rag:validate && npm run rag:test && node tools/check-links.mjs && node --test tests/*.test.mjs",
     "start": "node tools/serve.js"
   },
   "dependencies": {
