@@ -318,7 +318,7 @@
           S.gatesOpen = S.gates.filter(x=>x.open).length;
           S.score += 25;
         } else {
-          qMsg.innerHTML = `<span class="gh-fail">❌ ${S.lang==="fr"?"Réponse attendue":"Correct answer"}: ${q.answer}</span>`;
+          qMsg.innerHTML = `<span class="gh-fail">❌ ${S.lang==="fr"?"Réponse attendue":"Correct answer"}: ${escapeHTML(q.answer)}</span>`;
           S.lives -= 1;
         }
       });
@@ -360,17 +360,17 @@
       ? "Sie erkunden Paris im Jahr 1789. Beantworten Sie die Fragen richtig, um jede Tür zu öffnen."
       : "You explore Paris in 1789. Answer correctly to open each gate.";
     const facts = [
-      { q: (lang==="fr"?"Quelle date est associée à la prise de la Bastille ?":"Which date is linked to the Storming of the Bastille?"),
+      { q: (lang==="fr"?"Quelle date est associée à la prise de la Bastille ?":lang==="de"?"Wann wurde die Bastille gestürmt?":"Which date is linked to the Storming of the Bastille?"),
         choices: (lang==="de"?["14. Juli 1789", "4. Juli 1776", "1. Januar 1800"]:(lang==="fr"?["14 juillet 1789","4 juillet 1776","1er janvier 1800"]:["July 14, 1789","July 4, 1776","January 1, 1800"])),
         answer: (lang==="fr"?"14 juillet 1789": lang==="de"?"14. Juli 1789":"July 14, 1789"),
         explain: (lang==="fr"?"La Bastille est prise le 14 juillet 1789, symbole du début de la Révolution.": lang==="de"?"Die Bastille wurde am 14. Juli 1789 gestürmt — Symbol des Revolutionsbeginns.":"The Bastille was stormed on July 14, 1789 — symbol of the Revolution’s start.")
       },
-      { q: (lang==="fr"?"Quel texte fondateur est adopté en août 1789 ?":"Which foundational text was adopted in August 1789?"),
+      { q: (lang==="fr"?"Quel texte fondateur est adopté en août 1789 ?":lang==="de"?"Welche grundlegende Erklärung wurde im August 1789 verabschiedet?":"Which foundational text was adopted in August 1789?"),
         choices: (lang==="de"?["Erklärung der Menschen- und Bürgerrechte","Magna Carta","Code Napoléon"]:(lang==="fr"?["Déclaration des droits de l’homme et du citoyen","Magna Carta","Code Napoléon"]:["Declaration of the Rights of Man and of the Citizen","Magna Carta","Napoleonic Code"])),
         answer: (lang==="fr"?"Déclaration des droits de l’homme et du citoyen": lang==="de"?"Erklärung der Menschen- und Bürgerrechte":"Declaration of the Rights of Man and of the Citizen"),
         explain: (lang==="fr"?"Adoptée en août 1789, elle affirme des libertés et des droits fondamentaux.": lang==="de"?"Im August 1789 verabschiedet, bekräftigt sie Grundrechte und -freiheiten.":"Adopted in August 1789, it asserts fundamental rights and liberties.")
       },
-      { q: (lang==="fr"?"Qui était roi de France au début de la Révolution ?":"Who was King of France at the start of the Revolution?"),
+      { q: (lang==="fr"?"Qui était roi de France au début de la Révolution ?":lang==="de"?"Wer war zu Beginn der Revolution König von Frankreich?":"Who was King of France at the start of the Revolution?"),
         choices: (lang==="de"?["Ludwig XVI","Karl X","Napoleon I"]:(lang==="fr"?["Louis XVI","Charles X","Napoléon Ier"]:["Louis XVI","Charles X","Napoleon I"])),
         answer: (lang==="fr"?"Louis XVI": lang==="de"?"Ludwig XVI":"Louis XVI"),
         explain: (lang==="fr"?"Louis XVI règne jusqu’en 1792 ; la monarchie est ensuite abolie.": lang==="de"?"Ludwig XVI regierte bis 1792; danach wurde die Monarchie abgeschafft.":"Louis XVI reigned until 1792; the monarchy was then abolished.")
@@ -411,5 +411,5 @@
     }
   });
 
-  function escapeHTML(s){return (s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+  function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
 })();

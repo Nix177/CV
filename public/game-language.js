@@ -153,7 +153,7 @@
       }
     ];
     return {
-      title, intro,
+      offline:true, title, intro,
       npc: { name: npcName, persona: (lang==="fr")?"Agent serviable, ton formel (vous).":(lang==="de")?"Hilfsbereiter Agent, Sie-Form.":"Helpful agent, polite tone." },
       badges:[{label: t},{label: `Niveau ${level}`}],
       scenes
@@ -163,6 +163,7 @@
   // --- Start mission
   async function startMission(seed){
     S.seed = seed;
+    if (seed.offline) statusEl.textContent = "Exercice local à la gare · évaluation par mots-clés.";
     document.getElementById("mission").hidden = inputForm.hidden = false;
     S.sceneIdx = 0;
     S.score = 0;
@@ -216,6 +217,7 @@
     setBusy(inputForm.querySelector("[data-busy]"), true);
 
     try{
+      if (S.seed.offline) return handleEval(heuristicEval(S.lang, scene, text, {explain,hint}), scene);
       const r = await fetch("/api/lang-reply", {
         method:"POST", headers:{ "Content-Type":"application/json" },
         body: JSON.stringify({
@@ -231,6 +233,7 @@
       if (typeof j?.done !== "boolean") throw Error("Invalid response");
       handleEval(j, scene);
     } catch {
+      statusEl.textContent = "Évaluation locale par mots-clés.";
       // fallback heuristique
       const j = heuristicEval(S.lang, scene, text, {explain, hint});
       handleEval(j, scene);
@@ -268,11 +271,11 @@
 
   // --- Heuristique locale (fallback si pas d'API)
   function heuristicEval(lang, scene, text, {explain, hint}={}){
-    const clean = (s)=> (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const clean = (s)=> String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const u = clean(text);
     const kws = (scene.expected_keywords||[]).map(clean);
     let hit = 0;
-    kws.forEach(k=>{ if (k && u.includes(k)) hit++; });
+    kws.forEach(k=>{ if (k && k.split("/").some(part=>part && u.includes(part))) hit++; });
 
     let ok = hit >= Math.max(1, Math.ceil(kws.length/2));
     const out = {
@@ -296,7 +299,8 @@
       out.feedback = ok ? "You covered the main points." : "Some key words are missing.";
       out.correction = ok ? null : "Excuse me, where can I buy a ticket to the city centre?";
     }
-    if (hint || explain) { out.score_inc = 0; out.done = false; }
+    if (scene.id!=="scene1" && !ok) out.correction = scene.hints?.[0] || null;
+    if (hint || explain) { out.score_inc = 0; out.done = false; out.correction = out.feedback = out.npc_line = null; }
     if (hint){
       out.hint = (scene.hints?.[0]) || ((lang==="fr")?"Utilisez un ton poli et le mot-clé du thème.":"Nutzen Sie Höflichkeitsform und das Schlüsselwort.");
     }

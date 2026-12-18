@@ -28,7 +28,11 @@ export function rankLexicalChunks(query, chunks, options = {}) {
   const projectId = normalizeSearchText(options.projectId).trim();
   const queryText = normalizeSearchText(query).trim();
   const queryTokens = tokenizeSearchText(query);
-  if (!queryTokens.length) return [];
+  // HIS is also an English possessive. Preserve it as a company name only in a job context.
+  const employment = !projectId && (/\bHIS\b/.test(String(query)) || queryText === "his" ||
+    /\b(?:travaille|employeur|emploi|poste|profession|carriere|metier|stage|fachspezialist|employer|occupation|career|job|internship|arbeitgeber|arbeitet|beruf|stelle|praktikum|bnf|unifr|bourg)\b/.test(queryText) ||
+    /\b(?:current role|where does .* work|where is .* employed|work experience|working at|chez his|at his\b$|bei his|aktuelle tatigkeit|berufliche erfahrung)\b/.test(queryText));
+  if (!queryTokens.length && !employment) return [];
 
   return (Array.isArray(chunks) ? chunks : [])
     .map((chunk) => {
@@ -43,7 +47,7 @@ export function rankLexicalChunks(query, chunks, options = {}) {
         chunk.chunkType,
         chunk.implementationStatus
       ].join(" "));
-      let score = 0;
+      let score = employment && chunk.id === "profile:verifiedFacts" ? 50 : 0;
 
       for (const token of queryTokens) {
         const occurrences = countOccurrences(normalizedContent, token);

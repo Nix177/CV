@@ -135,7 +135,7 @@ Le chatbot de profil s'appuie sur deux sources locales : public/cv-text.txt pour
 • Site statique déployé sur Vercel, avec fonctions serverless Node.js/ESM pour les endpoints IA.
 • Chatbot : OpenAI via Responses API, support Gemini, RAG local, i18n FR/EN/DE et messages d'erreur lisibles.
 • AI Lab réel : public/lab.html, avec RAG Glassbox pour inspecter l'ingestion/recherche de PDF et Diff Explorer pour comparer des variations de prompts.
-• Tech News : flux d'actualités EdTech, développement et IA, alimenté par GitHub Actions et analysé par API LLM.
+• Tech News : flux d'actualités EdTech, développement et IA, alimenté par GitHub Actions. Les extraits d’origine sont distingués des résumés générés par IA.
 • Fun Facts : cartes interactives en plusieurs langues pour déconstruire des idées reçues.
 • Passions & Convictions : interfaces visuelles et éléments interactifs autour de l'éducation numérique, de l'IA responsable et de l'esprit critique.
 • Compétences techniques transverses : JavaScript/Node.js, APIs LLM, GitHub, Codex, CI/CD, n8n, debugging de requêtes asynchrones, CORS et documentation.

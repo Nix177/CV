@@ -10,9 +10,11 @@ export default async function handler(req, res){
     }
     const { lang="en", level="A2", topic="travel" } = req.body || {};
 
-    // Fallback direct si pas de clé
+    if (!["fr","de","en"].includes(lang) || !["A1","A2","B1","B2","C1"].includes(level) ||
+        typeof topic !== "string" || topic.length > 80) return res.status(400).json({error:"Invalid settings"});
+    // The browser owns all translated example scenes.
     if (!process.env.OPENAI_API_KEY){
-      return res.status(200).json(fallbackSeed({ lang, level, topic }));
+      return res.status(200).json({ offline: true });
     }
 
     const sys = [
@@ -57,14 +59,18 @@ Contraintes:
     let out = safeParseJSON(data) || {};
     // garde-fous
     if (!out.title || !Array.isArray(out.scenes) || out.scenes.length < 1){
-      out = fallbackSeed({ lang, level, topic });
+      return res.status(200).json({ offline: true });
     }
     out.scenes = out.scenes.slice(0,3);
+    if (!out.scenes.every(scene => scene && Array.isArray(scene.goals) &&
+        Array.isArray(scene.expected_keywords) && (!scene.vocab || Array.isArray(scene.vocab))))
+      return res.status(200).json({ offline: true });
+    out.badges = Array.isArray(out.badges) ? out.badges.filter(Boolean) : [];
     return res.status(200).json(out);
 
   } catch(err){
     console.error("lang-seed unavailable");
-    return res.status(200).json(fallbackSeed({ lang:"en", level:"A2", topic:"travel" }));
+    return res.status(200).json({ offline: true });
   }
 }
 
@@ -91,49 +97,3 @@ async function callOpenAI(system, user){
 }
 
 function safeParseJSON(s){ try{ return JSON.parse(s); }catch{ return null; } }
-
-function fallbackSeed({lang="en", level="A2", topic="travel"}){
-      const t = topic || (lang==="fr"?"voyage":lang==="de"?"Reise":"travel");
-      const npcName = (lang==="fr")?"Agent de gare":(lang==="de")?"Bahnhof-Agent":"Station Agent";
-      const title = (lang==="fr")?("Mission: "+t):(lang==="de")?("Mission: "+t):("Mission: "+t);
-      const intro = (lang==="fr")
-        ? "Vous arrivez dans une gare internationale. Échangez dans la langue cible pour obtenir votre billet et des informations."
-        : (lang==="de")
-        ? "Sie kommen in einem internationalen Bahnhof an. Sprechen Sie in der Zielsprache, um Ticket und Informationen zu erhalten."
-        : "You arrive at an international station. Use the target language to get your ticket and information.";
-      const scenes = fallbackScenesTemplate();
-      return { title, intro, npc:{name:npcName, persona:(lang==="fr")?"Agent serviable, ton formel (vous).":(lang==="de")?"Hilfsbereiter Agent, Sie-Form.":"Helpful agent, polite tone."}, badges:[{label:t},{label:"Niveau "+level}], scenes };
-}
-
-function fallbackScenesTemplate(){
-  // même structure que côté client (les champs textes seront ajustés par le client selon la langue)
-  return [
-    {
-      "id":"scene1",
-      "scene_title":"Find the ticket desk",
-      "situation":"Politely ask where to buy a ticket to the city center.",
-      "goals":["Formulate a polite question","Use transport vocabulary"],
-      "expected_keywords":["where","ticket","city center"],
-      "hints":["Start with 'Excuse me…'","Include the word 'ticket'"],
-      "vocab":[{"term":"ticket desk","translation":"guichet"},{"term":"one-way","translation":"aller simple"}]
-    },
-    {
-      "id":"scene2",
-      "scene_title":"Choose the ticket",
-      "situation":"Ask for a return ticket for today and check the platform.",
-      "goals":["Specify ticket type","Ask for the platform"],
-      "expected_keywords":["return","today","platform"],
-      "hints":["Say 'return ticket'","Ask: 'Which platform?'"],
-      "vocab":[{"term":"platform","translation":"quai"},{"term":"timetable","translation":"horaire"}]
-    },
-    {
-      "id":"scene3",
-      "scene_title":"Unexpected situation",
-      "situation":"The train is delayed. Ask about the delay and an alternative.",
-      "goals":["Ask politely","Understand the alternative"],
-      "expected_keywords":["delay","how long","alternative/next train"],
-      "hints":["Ask 'How long?'","'Is there another train?'"],
-      "vocab":[{"term":"delay","translation":"retard"},{"term":"connection","translation":"correspondance"}]
-    }
-  ];
-}

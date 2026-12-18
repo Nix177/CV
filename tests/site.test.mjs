@@ -118,3 +118,13 @@ test("Offline news job handles RSS and never overwrites a valid feed on analysis
   assert.match(failure.stderr,/News analysis HTTP 503/)
   assert.equal(read(path),local)
 })
+
+test("Current employment is retrieved for HIS and job questions in all three languages", async () => {
+  const {buildMessages} = await import("../api/chat.js")
+  for (const [lang,message] of [["fr","HIS"],["fr","Quel est son poste actuel ?"],["de","Wo arbeitet er jetzt?"],["en","What is his current role?"]]) {
+    const prompt = JSON.stringify(buildMessages({lang,message,liberty:0}))
+    assert.match(prompt,/Fachspezialist KI/)
+    assert.match(prompt,/octobre 2026/)
+    assert.match(prompt,/Université de Fribourg/)
+  }
+})

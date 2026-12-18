@@ -10,9 +10,11 @@ export default async function handler(req, res){
     }
     const { lang="en", scene={}, user_text="", explain=false, hint=false } = req.body || {};
 
-    // Fallback heuristique direct si pas de clé
+    if (!["fr","de","en"].includes(lang) || typeof user_text !== "string" || user_text.length>500 ||
+        !Array.isArray(scene?.goals) || !Array.isArray(scene?.expected_keywords))
+      return res.status(400).json({error:"Invalid scene"});
     if (!process.env.OPENAI_API_KEY){
-      return res.status(200).json(heuristicEval(lang, scene, user_text, { explain, hint }));
+      return res.status(200).json({ offline: true });
     }
 
     // Appel OpenAI pour l'évaluation/correction/feedback + prochaine ligne PNJ
@@ -54,16 +56,17 @@ ${explain ? '- Ajoutez dans "feedback" une explication claire des points clés.'
     const out = safeParseJSON(data) || {};
     // garde-fous min
     if (typeof out.ok !== "boolean"){
-      return res.status(200).json(heuristicEval(lang, scene, user_text, { explain, hint }));
+      return res.status(200).json({ offline: true });
     }
     // bornes
     out.score_inc = clampNumber(out.score_inc, 0, 30, 10);
     if (typeof out.done !== "boolean") out.done = out.ok;
+    if (hint || explain) { out.score_inc = 0; out.done = false; }
     return res.status(200).json(out);
 
   } catch(err){
     console.error("lang-reply unavailable");
-    return res.status(200).json(heuristicEval("en", {}, "", {}));
+    return res.status(200).json({ offline: true });
   }
 }
 
@@ -92,41 +95,3 @@ async function callOpenAI(system, user){
 }
 
 function safeParseJSON(s){ try{ return JSON.parse(s); }catch{ return null; } }
-
-// Fallback local (sans IA)
-function heuristicEval(lang, scene={}, user_text="", { explain=false, hint=false }={}){
-  const clean = (s)=> (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-  const u = clean(user_text);
-  const kws = (scene.expected_keywords||[]).map(clean);
-  let hit = 0; kws.forEach(k=>{ if(k && u.includes(k)) hit++; });
-  const ok = hit >= Math.max(1, Math.ceil(kws.length/2));
-
-  const lineOK = (lang==="fr")?"Très bien, merci.":"Gut, danke.";
-  const lineKO = (lang==="fr")?"Je vous propose une reformulation :":"Ich schlage eine Umformulierung vor:";
-
-  const corrFR = "Exemple possible : « Excusez-moi, où puis-je acheter un billet pour le centre-ville ? »";
-  const corrDE = "Beispiel: „Entschuldigen Sie, wo kann ich ein Ticket für das Stadtzentrum kaufen?“";
-  const corrEN = "Possible: “Excuse me, where can I buy a ticket to the city center?”";
-
-  const out = {
-    ok,
-    met_goals: ok ? (scene.goals||[]) : [],
-    feedback: ok
-      ? (lang==="fr"?"✅ Votre réponse répond à la consigne.":"✅ Ihre Antwort passt zur Aufgabe.")
-      : (lang==="fr"?"❌ Il manque certains éléments clés.":"❌ Einige Schlüsselteile fehlen."),
-    correction: ok ? null : (lang==="fr"?corrFR:(lang==="de"?corrDE:corrEN)),
-    npc_line: ok ? lineOK : lineKO,
-    hint: hint ? ((scene.hints && scene.hints[0]) || ((lang==="fr")?"Utilisez un ton poli et un mot-clé du thème.":"Benutzen Sie die Höflichkeitsform und ein thematisches Schlüsselwort.")) : null,
-    done: ok,
-    score_inc: ok ? 20 : 5
-  };
-
-  if (explain){
-    out.feedback += (lang==="fr")
-      ? " Objectifs : ton poli et au moins deux mots-clés attendus."
-      : (lang==="de")
-      ? " Ziele: höflicher Ton und mindestens zwei erwartete Schlüsselwörter."
-      : " Goals: polite tone and at least two expected keywords.";
-  }
-  return out;
-}

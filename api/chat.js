@@ -128,7 +128,7 @@ function toUserErrorMessage(error) {
     return "Clé Google manquante côté serveur. Configurez GOOGLE_API_KEY dans Vercel ou choisissez OpenAI si OPENAI_API_KEY est disponible.";
   }
 
-  return `Erreur serveur: ${error.message}`;
+  return "Assistant temporairement indisponible. Réessayez dans un instant.";
 }
 
 // --- Utils: File Reading ---
