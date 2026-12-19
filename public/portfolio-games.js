@@ -27,6 +27,14 @@
     const cover = document.getElementById("cover-" + key);
     const root = document.getElementById("root-" + key);
     const label = button.textContent;
+    const bar=root.parentElement.querySelector(".nt-game-bar");
+    const stop=bar?.querySelector(".nt-stop");
+    if(stop) stop.onclick=()=>{
+      window.ntView.leave();
+      dispose?.();
+      dispose=null;
+      button.focus();
+    };
     button.onclick = async () => {
       dispose?.();
       dispose = null;
@@ -46,13 +54,17 @@
           cleanup = () => game.unmount();
         }
         dispose = () => {
+          if(bar) bar.hidden=true;
+          root.querySelectorAll("audio").forEach(el=>el.pause());
           cleanup();
           root.replaceChildren();
           if (cover) cover.hidden = false;
           button.disabled = false;
-          document.querySelectorAll("audio").forEach(el => el.pause());
+
         };
+        if(bar) bar.hidden=false;
         root.focus({preventScroll:true});
+        root.parentElement.scrollIntoView({block:"nearest"});
         button.textContent = label;
       } catch (error) {
         if (cover) cover.hidden = false;

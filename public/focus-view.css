@@ -1,0 +1,86 @@
+html.nt-locked,html.nt-locked body{overflow:hidden!important}
+.nt-game-bar:not([hidden]){display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding:5px 8px;background:#101f32;color:#fff;grid-column:1/-1}
+.nt-game-bar[hidden],.game-cover[hidden],.game-root:empty{display:none!important}
+.nt-game-bar .nt-view,.pf-head .nt-view,.nt-game-bar .gh-key{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid #496077;background:#20354a;color:#f2f7fd;border-radius:9px;font:600 14px/1.2 system-ui;
+  padding:8px 12px;min-height:42px;cursor:pointer;text-decoration:none;touch-action:manipulation
+}
+.nt-view:not(.gh-pause)[aria-pressed]::before{content:"⛶";font-size:19px}
+.nt-view:not(.gh-pause)[aria-pressed=true]::before{content:"↙"}
+.nt-view:is(:hover,:focus-visible),.gh-key:active{outline:2px solid #66cdf4;outline-offset:-2px}
+html.nt-locked .nt-expanded,html.nt-locked #pfOverlay .nt-expanded{
+  box-sizing:border-box;position:fixed!important;inset:0!important;z-index:2147483600!important;
+  width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;min-height:0!important;
+  max-height:none!important;margin:0!important;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;
+  background:#0a1421;color:#e9f1f9;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important
+}
+.nt-expanded>.nt-game-bar{position:sticky;top:0;z-index:80}
+.nt-expanded:is(#mission,#chatBox,#ff_root,main.shell)>:not(.nt-game-bar){margin-inline:clamp(10px,4vw,64px)}
+.nt-expanded:is(#mission,#chatBox,#ff_root,main.shell){display:block}
+#pfOverlay .pf-panel{width:min(1120px,96vw);height:88dvh}
+#pfOverlay .pf-head{flex-wrap:wrap;gap:6px}
+#pfTitle{margin-right:auto;overflow-wrap:anywhere}
+#pfOverlay iframe{width:100%;height:100%;transform:none}
+#pfOverlay .pf-frame{min-height:0}
+.game-root:not(:empty){min-height:0}
+#root-l2:not(:empty),#root-l2 .osselets-level2-shell{min-height:0}
+#root-l2 .osselets-level2-frame{height:80dvh}
+.nt-expanded #root-l2 .osselets-level2-frame{height:calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#root-l3>div>div{height:clamp(340px,65dvh,730px)}
+.nt-expanded #root-l3>div>div{height:calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+#root-runner canvas{display:block}
+#root-runner .mb-2{flex-wrap:wrap}
+#root-runner .w-full>div[style*="inset: 0"]{overflow:auto;align-items:safe center!important}
+#root-runner .bg-white{max-width:100%}
+#root-runner .runner-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px}
+#root-runner .runner-actions button{color:#142436;min-height:44px;touch-action:none;user-select:none}
+.gh-canvas-box .gh-hud{position:static;display:flex;flex-wrap:wrap;gap:4px;padding:5px;font-size:13px}
+.gh-canvas-box .gh-hud .pill{padding:4px 7px;overflow-wrap:anywhere}
+.gh-canvas-box .gh-overlay{overflow:auto;z-index:100;align-items:safe center}
+.gh-overlay .gh-dialog{min-width:0;max-width:100%;background:#13243a}
+.gh-canvas-box .gh-key{flex:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.gh-canvas-box .gh-key[disabled]{opacity:.5}
+.gh-canvas-box.nt-expanded #gh_canvas{height:calc(100dvh - 144px);object-fit:contain}
+.gh-canvas-box:has(.gh-overlay.show) .gh-overlay{background:#071120ed}
+#gl_dialog .msg-row>div{min-width:0}
+@media(max-width:760px),(max-height:510px){
+  #pfOverlay{padding:0}
+  #pfOverlay .pf-panel{width:100%;height:100dvh;border-radius:0;padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+  #pfOverlay .pf-head{padding:6px 8px}
+  #pfTitle{flex-basis:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #pfOverlay .pf-head>*:not(strong){flex:auto;min-height:44px;padding:6px;font-size:13px}
+  .game-card .game-wrap{margin-inline:-12px}
+  #root-runner .mx-auto,#root-runner .bg-white{padding:4px!important}
+  #root-runner .mb-2 h1,#root-runner .text-sm{display:none}
+  #root-runner .mb-2>div{gap:4px!important}
+  #root-runner .mb-2 :is(button,label){padding:6px!important;font-size:13px;min-height:38px}
+  .nt-expanded #root-runner .bg-white{max-width:min(100%,calc((100dvh - 160px)*1.7778));margin:auto}
+  .gh-overlay .gh-choices{grid-template-columns:1fr}
+  .gh-canvas-box .gh-overlay.show{position:fixed;inset:0;z-index:150}
+  .gh-canvas-box .gh-hud{font-size:12px}
+  #hud_title{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .gh-toolbar>*{min-width:0}
+  :is(#mission,#chatBox,main.shell,#ff_root,.gh-toolbar,.assistant-form) :is(input,textarea,select){font-size:16px;max-width:100%;min-width:0}
+  #gl_input .action,.gh-overlay .btn,#ff_root button{min-height:44px}
+}
+#projectSearch{display:block;box-sizing:border-box;width:min(100%,34rem);border:1px solid #53667b;border-radius:12px;color:#f4f8fc;background:#101f32;font:16px/1.4 system-ui;padding:11px 14px;margin:14px 0}
+#projectSearch::placeholder{color:#adc0d5}
+.dice-table>div:first-of-type{flex-wrap:wrap;right:10px;gap:5px!important;left:10px!important;top:8px!important}
+.dice-table>div:first-of-type button{min-height:42px;padding:7px 10px;font-size:14px}
+.dice-table>div:nth-of-type(2){min-width:0!important;width:min(92%,360px);box-sizing:border-box}
+.dice-table .modal-content{max-height:90%;box-sizing:border-box}
+@media(max-height:510px) and (orientation:landscape){
+  .nt-expanded #root-runner .bg-white{max-width:min(100%,calc((100dvh - 115px)*1.7778))}
+  .nt-expanded #root-runner .runner-actions{position:fixed;bottom:6px;left:0;display:grid;width:105px;z-index:9}
+  .nt-expanded #root-runner .bg-white>div:last-child .runner-actions{left:auto;right:0}
+}
+#root-runner .mb-2 label{display:inline-flex;align-items:center;color:#172637}
+#root-runner .mb-2 label input{width:18px;min-height:18px;margin:0}
+#root-runner .runner-actions button:active,.gh-key:active{background:#9ae7f7;color:#0b2130}
+@media(orientation:landscape) and (max-height:540px){
+  .assistant-layout.nt-expanded .voice-controls,.assistant-layout.nt-expanded .assistant-form{order:-1}
+  .assistant-layout.nt-expanded .voice-controls{display:flex;flex-wrap:wrap}
+  .assistant-layout.nt-expanded .voice-controls button:disabled:not(.primary-control){display:none}
+  .assistant-layout.nt-expanded .voice-controls button{min-height:44px;flex:1}
+}

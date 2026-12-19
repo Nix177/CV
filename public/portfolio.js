@@ -162,6 +162,9 @@
     const msg = ensureMsg(ovl);
     const spin = ensureSpinner(ovl);
 
+    const visit = document.getElementById("pfVisit");
+    if (visit) visit.href=url;
+    frame.title=title || T.preview;
     if (titleEl) titleEl.textContent = title || "";
     msg.style.display = "none";
     spin.style.display = "inline-block";
@@ -175,17 +178,19 @@
     frame.setAttribute("sandbox", new URL(url).origin === location.origin ? "allow-scripts" : "allow-scripts allow-popups allow-same-origin");
 
     let loaded = false;
-    const onLoad = () => { loaded = true; spin.style.display = "none"; };
+    const onLoad = () => { loaded = true; msg.style.display="none"; spin.style.display = "none"; };
     frame.addEventListener("load", onLoad, { once: true });
     frame.src = url;
 
     // Si toujours pas chargé après 2s, on affiche le message "refusé"
     const timer = setTimeout(() => {
       if (!loaded) { msg.style.display = "block"; spin.style.display = "none"; }
-    }, 2000);
+    }, 9000);
 
     const closeAll = () => {
+      window.ntView?.leave();
       clearTimeout(timer);
+      frame.removeEventListener("load",onLoad);
       ovl.classList.remove("show");
       document.body.style.overflow = "";
       frame.removeAttribute("src");
@@ -344,6 +349,13 @@
   function renderGrid(items) {
     const grid = document.getElementById("portfolioGrid");
     if (!grid) return;
+    const normalize=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+    const words=normalize(document.getElementById("projectSearch")?.value || "").trim().split(/\s+/);
+    items=items.filter(it=>{
+      const {title, description}=pickI18n(it);
+      const text=normalize([title,description,...(it.tags||[])].join(" "));
+      return words.every(word=>text.includes(word));
+    });
     grid.innerHTML = "";
     const frag = document.createDocumentFragment();
 
@@ -373,6 +385,11 @@
     const items = window.portfolioDataReady
       ? await window.portfolioDataReady
       : loadData();
+    const search=el("input",{type:"search",id:"projectSearch",placeholder:({fr:"Rechercher un projet ou une technologie",en:"Search projects or technologies",de:"Projekte oder Technologien suchen"})[htmlLang]});
+    search.setAttribute("aria-label",search.placeholder);
+    const grid=document.getElementById("portfolioGrid");
+    grid.before(search);
+    search.addEventListener("input",()=>renderGrid(filterPortfolio(items,activeFilter)));
     ensurePortfolioFilters(items);
     renderGrid(filterPortfolio(items, activeFilter));
 

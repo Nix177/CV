@@ -96,7 +96,7 @@ const WALL_HEIGHT = 10.0;
     const { THREE: T, GLTFLoader, CANNON: C } = lib;
 
     // 1. Styles & UI
-    rootEl.innerHTML=""; rootEl.style.position="relative";
+    rootEl.innerHTML=""; rootEl.style.position="relative"; rootEl.classList.add("dice-table");
 
     // Injection styles CSS pour modales et boutons
     // MODIF : Ajout de max-height et overflow-y pour la modale
@@ -209,13 +209,15 @@ const WALL_HEIGHT = 10.0;
     function resize(){
       const w=rootEl.clientWidth, h=rootEl.clientHeight || (w*0.5625);
       renderer.setSize(w,h,false);
-      const zoom = ZOOM_LEVEL; const asp = w/h;
+      if (!w || !h) return;
+      const asp = w/h;
+      const zoom = Math.max(ZOOM_LEVEL, (ARENA_X / 2 + 0.6) / asp);
       cam.left = -zoom * asp; cam.right = zoom * asp; cam.top = zoom; cam.bottom = -zoom; cam.updateProjectionMatrix();
     }
     const ro=new ResizeObserver(resize); ro.observe(rootEl);
 
     scene.add(new T.AmbientLight(0xffffff, 0.5));
-    const spot=new T.SpotLight(0xffffff, 0.6); spot.position.set(5, 15, 5); spot.castShadow=true; spot.shadow.mapSize.set(2048,2048); scene.add(spot);
+    const spot=new T.SpotLight(0xffffff, 0.6); spot.position.set(5, 15, 5); spot.castShadow=true; spot.shadow.mapSize.set(1024,1024); scene.add(spot);
 
     // Physics
     const world=new C.World(); world.gravity.set(0, GRAVITY_Y, 0); world.broadphase = new C.SAPBroadphase(world);
@@ -252,8 +254,9 @@ const WALL_HEIGHT = 10.0;
     // 4. Game Loop
     let isThrowing = false; let throwTime = 0; let lastT = 0;
 
+    let frame;
     function loop(t){
-        requestAnimationFrame(loop); if (!t) t = now(); const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
+        frame=requestAnimationFrame(loop); if (!t) t = now(); const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
         world.step(1/60, dt, 5);
 
         let allSettled = true; let totalSpeed = 0;
@@ -284,7 +287,8 @@ const WALL_HEIGHT = 10.0;
             d.body.quaternion.set(0,0,0,1);
             d.body.velocity.set(0,0,0); d.body.angularVelocity.set(0,0,0); d.body.sleep();
         });
-        loop(now());
+        isThrowing=false; btnThrow.disabled=false;
+        if (!frame) loop(now());
     }
 
     function throwDice(){
@@ -349,7 +353,14 @@ const WALL_HEIGHT = 10.0;
         hud.style.display = 'block';
     }
 
-    return { destroy(){ try { renderer.dispose(); } catch(e){} ro?.disconnect(); rootEl.innerHTML = ""; if(styleEl) styleEl.remove(); } };
+    return { destroy(){ cancelAnimationFrame(frame);
+        const resources = new Set([boardMap]);
+        scene.traverse(obj=>{
+          if(obj.geometry) resources.add(obj.geometry);
+          if(obj.material) [obj.material].flat().forEach(m=>resources.add(m));
+        });
+        resources.forEach(resource=>resource.dispose());
+        try { renderer.dispose(); } catch(e){} ro?.disconnect(); rootEl.innerHTML = ""; if(styleEl) styleEl.remove(); } };
   }
 
   window.OsseletsDice5 = { mount };

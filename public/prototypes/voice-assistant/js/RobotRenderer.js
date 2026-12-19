@@ -34,8 +34,8 @@ export class RobotRenderer {
       this.camera.position.set(this.cameraPosition.x, this.cameraPosition.y, this.cameraPosition.z);
       this.camera.lookAt(this.cameraTarget.x, this.cameraTarget.y, this.cameraTarget.z);
 
-      this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      this.renderer.setPixelRatio(Math.min(2, globalThis.devicePixelRatio || 1));
+      this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: matchMedia("(pointer:coarse)").matches ? "low-power" : "high-performance" });
+      this.renderer.setPixelRatio(Math.min(1.75, globalThis.devicePixelRatio || 1));
       this.renderer.outputEncoding = THREE.sRGBEncoding;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 0.88;
@@ -47,6 +47,16 @@ export class RobotRenderer {
       this.createLighting();
       this.createGroundShadow();
       this.bindObservers();
+      const portrait = document.getElementById("robotFraming");
+      if (portrait) {
+        const toggle=()=>{
+          this.portrait=!this.portrait;
+          portrait.setAttribute("aria-pressed",String(this.portrait));
+          this.resize();
+        };
+        portrait.addEventListener("click",toggle);
+        this.listeners.push([portrait,"click",toggle]);
+      }
       this.resize();
       this.clock = new THREE.Clock();
       this.render();
@@ -72,7 +82,7 @@ export class RobotRenderer {
     const ambient = new THREE.HemisphereLight(0xf5f2e8, 0x5f6770, 1.25);
     ambient.name = "StudioAmbient";
 
-    const key = new THREE.DirectionalLight(0xfff5df, 2.45);
+    const key = new THREE.DirectionalLight(0xfff5df, 1.95);
     key.name = "StudioKey";
     key.position.set(4.6, 6.5, 6.8);
     key.castShadow = true;
@@ -80,11 +90,11 @@ export class RobotRenderer {
     key.shadow.camera.near = 0.1;
     key.shadow.camera.far = 20;
 
-    const fill = new THREE.DirectionalLight(0xa7dff2, 1.15);
+    const fill = new THREE.DirectionalLight(0x86cdec, 1.05);
     fill.name = "StudioFill";
     fill.position.set(-5.5, 3.4, 4.2);
 
-    const rim = new THREE.DirectionalLight(0xb7d8e2, 1.75);
+    const rim = new THREE.DirectionalLight(0x68d9ff, 2.05);
     rim.name = "StudioRim";
     rim.position.set(3.2, 4.6, -5.8);
 
@@ -129,6 +139,9 @@ export class RobotRenderer {
       this.controller.setPointerTarget(x, y);
     };
     const onPointerLeave = () => this.controller.setPointerTarget(0, 0);
+    this.container.addEventListener("pointerdown",onPointerMove,{passive:true});
+    this.container.addEventListener("pointercancel",onPointerLeave);
+    this.listeners.push([this.container,"pointerdown",onPointerMove],[this.container,"pointercancel",onPointerLeave]);
     this.container.addEventListener("pointermove", onPointerMove, { passive: true });
     this.container.addEventListener("pointerleave", onPointerLeave, { passive: true });
     this.listeners.push([this.container, "pointermove", onPointerMove], [this.container, "pointerleave", onPointerLeave]);
@@ -140,6 +153,9 @@ export class RobotRenderer {
     const height = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
+    // Keep the top of the head in frame as the portrait moves closer.
+    this.camera.zoom = (this.portrait ? 1.58 : 1) * Math.min(1, Math.max(0.72,this.camera.aspect/0.9));
+    this.camera.lookAt(this.cameraTarget.x,this.cameraTarget.y+(this.portrait?0.8:0),this.cameraTarget.z);
     this.camera.updateProjectionMatrix();
   }
 

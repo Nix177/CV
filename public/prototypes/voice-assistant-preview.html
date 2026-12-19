@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="/prototypes/voice-assistant/voice-assistant.css">
   <link rel="canonical" href="https://www.nicolastuor.ch/voice-assistant">
   <meta name="description" content="Assistant vocal interactif pour explorer le CV et les projets de Nicolas Tuor.">
+<link rel="stylesheet" href="/focus-view.css">
+<script defer src="/focus-view.js"></script>
 </head>
 <body>
   <header class="preview-bar">
@@ -45,6 +47,7 @@
         </div>
       </div>
 
+      <button type="button" id="robotFraming" aria-pressed="false">Portrait</button>
       <div class="state-readout" aria-live="polite">
         <span class="state-light" aria-hidden="true"></span>
         <span id="stateLabel">Disponible</span>

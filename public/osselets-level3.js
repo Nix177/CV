@@ -14,7 +14,7 @@
           if (!api || !api.mount || !host)
             return;
           api.mount(host).then((inst) => {
-            instance = inst;
+            if (destroyed) inst?.destroy?.(); else instance = inst;
           }).catch(console.error);
         }
         if (!window.OsseletsDice5) {

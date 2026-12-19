@@ -54,18 +54,49 @@
 
   // INPUT
   const keys = { left:false, right:false, up:false };
-  window.addEventListener("keydown", e=>{
-    if (["ArrowLeft","ArrowRight","Space"].includes(e.code)) e.preventDefault();
-    if (e.code === "ArrowLeft") keys.left = true;
-    if (e.code === "ArrowRight") keys.right = true;
-    if (e.code === "Space") keys.up = true;
-    if (e.code === "KeyP") S.paused = !S.paused;
+  const controls = document.createElement("div");
+  controls.className = "nt-game-bar";
+  controls.hidden = true;
+  canvas.tabIndex = 0;
+  canvas.parentElement.append(controls);
+  const pause = document.createElement("button");
+  const release = () => { keys.left=keys.right=keys.up=false; };
+  function togglePause(){
+    if(!S.playing || overlay.classList.contains("show")) return;
+    release();
+    S.paused=!S.paused;
+    pause.textContent=S.paused?"Reprendre":"Pause";
+    pause.setAttribute("aria-pressed", String(S.paused));
+  }
+  for(const [key,label,action] of [["left","←","Gauche"],["right","→","Droite"],["up","Saut","Sauter"]]){
+    const button=document.createElement("button");
+    button.className="gh-key";
+    button.textContent=label;
+    button.setAttribute("aria-label",action);
+    button.onpointerdown=e=>{
+      if(S.paused) return;
+      button.setPointerCapture(e.pointerId);
+      keys[key]=true;
+    };
+    button.onlostpointercapture=button.onpointercancel=button.onpointerup=()=>keys[key]=false;
+    button.onkeydown=e=>{if(["Space","Enter"].includes(e.code)) keys[key]=true;};
+    button.onkeyup=button.onblur=()=>keys[key]=false;
+    controls.append(button);
+  }
+  pause.className="nt-view gh-pause";
+  pause.onclick=togglePause;
+  controls.append(pause);
+  const mapping={ArrowLeft:"left", ArrowRight:"right", ArrowUp:"up", Space:"up"};
+  window.addEventListener("keydown",e=>{
+    if(!S.playing || e.altKey || e.ctrlKey || e.metaKey || overlay.classList.contains("show") ||
+       e.target.closest?.("input,textarea,select,a,[contenteditable]")) return;
+    if(e.code==="KeyP" && !e.repeat) togglePause();
+    if(e.code==="Space" && e.target.closest?.("button")) return;
+    if(mapping[e.code] && !S.paused){e.preventDefault();keys[mapping[e.code]]=true;}
   });
-  window.addEventListener("keyup", e=>{
-    if (e.code === "ArrowLeft") keys.left = false;
-    if (e.code === "ArrowRight") keys.right = false;
-    if (e.code === "Space") keys.up = false;
-  });
+  window.addEventListener("keyup",e=>{if(mapping[e.code]) keys[mapping[e.code]]=false;});
+  window.addEventListener("blur",release);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden && !S.paused) togglePause();});
 
   // PLAYER
   const player = { x:140, y:500, w:36, h:54, vx:0, vy:0, onGround:false };
@@ -196,7 +227,7 @@
 
     // apply
     player.vy += C.G;
-    player.x += player.vx;
+    player.x = Math.max(0, Math.min(1800-player.w,player.x+player.vx));
     player.y += player.vy;
     player.vx *= C.FRICT;
 
@@ -271,9 +302,15 @@
   }
 
   // LOOP
-  function loop(){
+  let frame=0, last=0, accumulated=0;
+  function loop(time){
+    accumulated += Math.min(80, time-last);
+    last=time;
     if (!S.playing) return;
-    if (!S.paused) stepPhysics();
+    while(accumulated >= 1000/60){
+      if (!S.paused) stepPhysics();
+      accumulated -= 1000/60;
+    }
 
     const camx = cameraX();
     // draw
@@ -294,12 +331,15 @@
     hudGate.textContent = `Portes: ${S.gatesOpen}/${S.gates.length}`;
     hudLife.textContent = `Vies: ${S.lives}`;
 
-    requestAnimationFrame(loop);
+    frame=requestAnimationFrame(loop);
   }
 
   // QUESTIONS
   function askQuestion(gate){
+    release();
     S.paused = true;
+    qClose.disabled=true;
+    qClose.textContent="Continuer";
     overlay.classList.add("show");
     const q = S.facts[gate.idx];
     qTitle.textContent = `Porte ${gate.idx+1} — Quiz`;
@@ -311,25 +351,42 @@
       b.className = "btn";
       b.textContent = choice;
       b.addEventListener("click", ()=>{
+        if(gate.open || b.disabled) return;
+        b.disabled=true;
         const ok = (choice === q.answer);
         if (ok){
           qMsg.innerHTML = `<span class="gh-success">✅ Correct</span>`;
           gate.open = true;
           S.gatesOpen = S.gates.filter(x=>x.open).length;
           S.score += 25;
+          qChoices.querySelectorAll("button").forEach(el=>el.disabled=true);
+          qClose.disabled=false;
+          if(S.gatesOpen===3){
+            qTitle.textContent="Parcours terminé · "+S.score+" points";
+            qClose.textContent="Rejouer";
+          }
+          qClose.focus();
         } else {
           qMsg.innerHTML = `<span class="gh-fail">❌ ${S.lang==="fr"?"Réponse attendue":"Correct answer"}: ${escapeHTML(q.answer)}</span>`;
-          S.lives -= 1;
+          if(--S.lives<=0){
+            qChoices.querySelectorAll("button").forEach(el=>el.disabled=true);
+            qTitle.textContent="Fin de partie · "+S.score+" points";
+            qClose.disabled=false;
+            qClose.textContent="Rejouer";
+          }
         }
       });
       qChoices.appendChild(b);
     });
 
+    qChoices.firstElementChild?.focus();
     qExplain.onclick = ()=>{
       qMsg.textContent = q?.explain || (S.lang==="fr" ? "Explication indisponible." : "Explanation unavailable.");
     };
     qClose.onclick = ()=>{
       overlay.classList.remove("show");
+      if(!S.lives || S.gatesOpen===3) resetWorld();
+      canvas.focus({preventScroll:true});
       S.paused = false;
     };
   }
@@ -343,7 +400,9 @@
         body: JSON.stringify({ age, topic, lang, count: 3 })
       });
       const j = await r.json();
-      return j && j.title ? j : fallbackSeed(age, topic, lang);
+      return r.ok && j?.title && Array.isArray(j.facts) && j.facts.length>=3 &&
+        j.facts.slice(0,3).every(f=>f?.q && Array.isArray(f.choices) && f.choices.includes(f.answer))
+        ? j : fallbackSeed(age, topic, lang);
     }catch(e){
       return fallbackSeed(age, topic, lang);
     } finally {
@@ -352,7 +411,7 @@
   }
 
   function fallbackSeed(age, topic, lang){
-    const t = topic || (lang==="fr" ? "Révolution française" : lang==="de" ? "Französische Revolution" : "French Revolution");
+    const t = (lang==="fr" ? "Révolution française" : lang==="de" ? "Französische Revolution" : "French Revolution");
     const title = lang==="fr" ? `1789 — ${t}` : (lang==="de" ? `1789 — ${t}` : `1789 — ${t}`);
     const intro = (lang==="fr")
       ? "Vous explorez Paris en 1789. Pour franchir chaque porte, répondez correctement aux questions liées aux événements de la Révolution."
@@ -390,14 +449,24 @@
     introEl.textContent = seed.intro || "";
     resetWorld();
     S.playing = true; S.paused = false;
-    loop();
+    cancelAnimationFrame(frame);
+    overlay.classList.remove("show");
+    controls.hidden=false;
+    release();
+    pause.textContent="Pause";
+    pause.setAttribute("aria-pressed","false");
+    last=performance.now(); accumulated=0;
+    frame=requestAnimationFrame(loop);
+    canvas.focus({preventScroll:true});
+    canvas.parentElement.scrollIntoView({block:"nearest"});
   }
 
   // FORM submit
   form.addEventListener("submit", async (e)=>{
     e.preventDefault();
     const btn = form.querySelector("[data-busy]");
-    hasUI && UI.setBusy(btn, true);
+    if(btn.disabled) return;
+    btn.disabled=true;
     try{
       const fd = new FormData(form);
       const age = +(fd.get("age") || 12);
@@ -407,7 +476,7 @@
       const seed = await generateSeed(age, topic, lang);
       await startGame(seed);
     } finally {
-      hasUI && UI.setBusy(btn, false);
+      btn.disabled=false;
     }
   });
 

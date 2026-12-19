@@ -303,6 +303,9 @@ export class RobotAnimator {
     this.audioLevel = 0;
     this.audioSpectrum = new Float32Array(this.parts.mouthWaveX?.length || 0);
     this.speechEnergy = 0;
+    this.stateStarted = 0;
+    this.accent = 0;
+    this.lastAccent = -1;
     this.reducedMotion = false;
     this.elapsed = 0;
     this.activeGesture = null;
@@ -367,6 +370,7 @@ export class RobotAnimator {
 
   setState(state) {
     if (!VALID_STATES.has(state) || state === this.state) return;
+    this.stateStarted=this.elapsed;
     this.previousState = this.state;
     if (state === "idle" && this.state === "speaking") {
       this.interruptIdleAction(false);
@@ -772,6 +776,22 @@ export class RobotAnimator {
       transition * 0.25
     );
 
+    // Give consonant attacks a small nod, without oscillating on sustained sounds.
+    if(this.state==="speaking" && targetSpeechEnergy-this.speechEnergy>0.22 && elapsed-this.lastAccent>0.46){
+      this.accent=1;
+      this.lastAccent=elapsed;
+    }
+    this.accent*=Math.exp(-delta*6);
+    const age=elapsed-this.stateStarted;
+    if(!this.reducedMotion){
+      if(this.state==="speaking") statePitch+=this.accent*0.088;
+      if(this.state==="listening"){
+        statePitch+=0.064*Math.sin(age*7)*Math.exp(-age*2.6);
+        stateYaw+=0.012*Math.sin(age*1.9);
+      }
+      eyeOffsetX+=this.pointer.x*0.008;
+      eyeOffsetY-=this.pointer.y*0.005;
+    }
     const pointerYaw = this.pointer.x * 0.15 * motion;
     const pointerPitch = -this.pointer.y * 0.09 * motion;
     parts.headYaw.rotation.y = lerp(
@@ -853,7 +873,7 @@ export class RobotAnimator {
     let amplitude = 0;
     let glow = 0.42;
     if (this.state === "speaking") {
-      amplitude = this.profile.mouthAmplitude * this.speechEnergy * this.tuning.mouthGain;
+      amplitude = this.profile.mouthAmplitude * this.speechEnergy * this.tuning.mouthGain * (this.reducedMotion?0.3:1);
       glow = 0.55 + this.speechEnergy * 1.65;
     }
 
@@ -864,15 +884,18 @@ export class RobotAnimator {
       if (this.state === "speaking") {
         const spectrum = this.audioSpectrum[index] || 0;
         const spectralShape = 0.28 + spectrum * 0.92;
-        const primary = Math.sin(elapsed * 8.4 + index * 0.88);
+        const primary = Math.sin(elapsed * 12 + index * 0.88);
         const secondary = Math.sin(elapsed * 3.1 - index * 1.31) * 0.22;
         target = (primary + secondary)
           * amplitude
           * spectralShape
           * envelope;
       } else if (this.state === "thinking") {
-        target = Math.sin(elapsed * 1.7) * this.profile.mouthAmplitude * 0.04;
+        target = this.reducedMotion ? 0 : Math.sin(elapsed * 4 - normalized*6.28) * envelope * this.profile.mouthAmplitude * 0.16;
         glow = 0.58;
+      }
+      if(this.state==="idle" || this.state==="listening"){
+        target=-envelope*this.profile.mouthAmplitude*(this.state==="listening"?0.15:0.09);
       }
       this.wavePoints[index] = lerp(this.wavePoints[index], target, transition * 0.72);
     }

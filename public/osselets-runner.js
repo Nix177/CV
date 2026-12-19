@@ -284,6 +284,8 @@
     const intro = useRef({ step: 0, t: 0 });
     useEffect(() => {
       function down(e) {
+        if(e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input,textarea,select,[contenteditable],a") ||
+           (e.target.closest?.("button") && [" ","Enter"].includes(e.key))) return;
         if (["ArrowLeft", "ArrowRight", " ", "Space", "m", "M", "p", "P", "s", "S", "c", "C", "w", "W", "o", "O", "Enter"].includes(e.key))
           e.preventDefault();
         if (inIntro) {
@@ -334,9 +336,12 @@
         if (e.key === " " || e.key === "Space")
           keys.current.jump = false;
       }
+      const release=()=>{clearTouchKeys();Object.assign(keys.current,{left:false,right:false,jump:false});};
+      window.addEventListener("blur",release);
       window.addEventListener("keydown", down);
       window.addEventListener("keyup", up);
       return () => {
+        window.removeEventListener("blur",release);
         window.removeEventListener("keydown", down);
         window.removeEventListener("keyup", up);
       };
@@ -1114,7 +1119,7 @@
     }), inIntro && /* @__PURE__ */ React.createElement("button", {
       onClick: startGame,
       style: startBtnStyle
-    }, "Start"), learnModal && /* @__PURE__ */ React.createElement("div", {
+    }, "Jouer"), learnModal && /* @__PURE__ */ React.createElement("div", {
       style: { position: "absolute", inset: 0, background: "rgba(255,255,255,.96)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, zIndex: 6 }
     }, /* @__PURE__ */ React.createElement("div", {
       style: { width: "min(720px,100%)", background: "#fff", border: "1px solid #e5e7eb", borderRadius: 16, padding: 16, boxShadow: "0 8px 24px rgba(0,0,0,.08)" }
@@ -1175,7 +1180,7 @@
       },
       style: primaryBtn(false)
     }, "Retour niveau 1")))), mobileMode && !inIntro && !summaryOpen && !learnModal && /* @__PURE__ */ React.createElement(React.Fragment, null, !oneButton && /* @__PURE__ */ React.createElement("div", {
-      style: { position: "absolute", left: 12, right: 12, bottom: 12, display: "flex", gap: 12, justifyContent: "space-between", pointerEvents: "none" }
+      className:"runner-actions"
     }, /* @__PURE__ */ React.createElement(TouchBtn, {
       label: "\u2190",
       onDown: () => press("left", true),
@@ -1189,9 +1194,10 @@
       onDown: () => press("right", true),
       onUp: () => press("right", false)
     })), oneButton && /* @__PURE__ */ React.createElement("div", {
-      onPointerDown: () => press("jump", true),
+      onPointerDown: e => {e.currentTarget.setPointerCapture(e.pointerId);press("jump", true);},
+      onLostPointerCapture: () => press("jump", false),
       onPointerUp: () => press("jump", false),
-      style: { position: "absolute", inset: 0, pointerEvents: "auto" }
+      style: { position: "absolute", inset: 0, pointerEvents: "auto", touchAction:"none" }
     })), /* @__PURE__ */ React.createElement("audio", {
       ref: musicEl,
       preload: "auto",
@@ -1210,28 +1216,15 @@
       src: AUDIO_BASE + AUDIO.ouch
     })), /* @__PURE__ */ React.createElement("div", {
       style: { fontSize: 12, color: "#6b7280", marginTop: 8 }
-    }, "← →  ·  ↑ / Space"))));
+    }, mobileMode && !inIntro && !learnModal && !summaryOpen ? React.createElement("div",{className:"runner-actions"},
+        (level===1?[["speed","Vitesse"]]:[["oracle","Oracle"]]).concat([["purify","Purifier"],["ward","Bouclier"]]).map(([id,name])=>
+          React.createElement("button",{key:id,style:btn(),onClick:()=>tryActivate(id)},name))) : "← → · ↑ / Espace"))));
     function TouchBtn(props) {
       const events = {
-        onMouseDown: props.onDown,
-        onMouseUp: props.onUp,
-        onMouseLeave: props.onUp,
-        onTouchStart: (e) => {
-          e.preventDefault();
-          props.onDown();
-        },
-        onTouchEnd: (e) => {
-          e.preventDefault();
-          props.onUp();
-        },
-        onPointerDown: (e) => {
-          if (e.pointerType !== "mouse")
-            props.onDown();
-        },
-        onPointerUp: (e) => {
-          if (e.pointerType !== "mouse")
-            props.onUp();
-        }
+        onPointerDown(e){e.currentTarget.setPointerCapture(e.pointerId);props.onDown();},
+        onPointerUp: props.onUp, onPointerCancel: props.onUp, onLostPointerCapture:props.onUp,
+        onKeyDown(e){if(e.key===" " || e.key==="Enter") props.onDown();},
+        onKeyUp:props.onUp, onBlur:props.onUp
       };
       return /* @__PURE__ */ React.createElement("button", {
         ...events,

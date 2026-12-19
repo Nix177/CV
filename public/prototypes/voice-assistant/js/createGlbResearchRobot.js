@@ -34,7 +34,7 @@ function makeMaterialAdapter(THREE, root, leftEye, rightEye, mouthSegments) {
     if (material.color) material.color.copy(color);
     if (material.emissive) material.emissive.copy(color);
     if ("emissiveIntensity" in material) material.emissiveIntensity = intensity;
-    material.needsUpdate = true;
+    // Updating color uniforms does not require recompiling the shader.
   };
 
   return {
@@ -100,7 +100,7 @@ export async function createGlbResearchRobot(
   const mouthWaveSegments = Array.from({ length: 12 }, (_, index) => (
     requirePart(model, `MouthWaveSegment${String(index + 1).padStart(2, "0")}`)
   ));
-  const mouthVerticalOffset = -0.028;
+  const mouthVerticalOffset = -0.023;
   mouthDisplay.position.y += mouthVerticalOffset;
   for (const segment of mouthWaveSegments) segment.position.y += mouthVerticalOffset;
   const mouthWaveX = Array.isArray(rigRoot.userData.mouth_x)
@@ -149,8 +149,8 @@ export async function createGlbResearchRobot(
       statusColors: {
         idle: 0xf0a34a,
         listening: 0xffbd62,
-        thinking: 0x72bfd0,
-        speaking: 0xf0a34a,
+        thinking: 0xb69dff,
+        speaking: 0x54e7fa,
         error: 0xc66b43
       }
     },

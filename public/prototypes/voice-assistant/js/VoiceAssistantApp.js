@@ -113,7 +113,7 @@ export class VoiceAssistantApp {
         controller: this.robotController,
         fallback: this.elements.fallback
       });
-      this.robotRenderer.init();
+      document.getElementById("robotFraming").hidden=!this.robotRenderer.init();
       this.robotController.setReducedMotion(this.elements.reducedMotion.checked);
       this.robotController.setState(this.state || "idle");
       if (this.debugMode) {
@@ -317,6 +317,7 @@ export class VoiceAssistantApp {
   applyLanguage(lang) {
     const copy = I18N[lang];
     document.documentElement.lang = lang;
+    document.getElementById("robotFraming").textContent=lang==="de"?"Porträt":"Portrait";
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = copy[element.dataset.i18n];
       if (typeof value === "string") element.textContent = value;

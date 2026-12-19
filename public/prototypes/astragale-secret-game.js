@@ -408,6 +408,7 @@
   }
 
   function showLoadError(message) {
+    els.loadingNote.hidden = false;
     els.loadingNote.textContent = message;
     els.loadingNote.classList.add("is-error");
   }
@@ -601,6 +602,7 @@
       game.hidden = game.anchors.map(() => false);
       addAnchorMarkers();
       els.loadingNote.textContent = tr.loaded(game.anchors.length);
+      els.loadingNote.hidden = true;
       setLevel(0);
       bindEvents();
       loop();
@@ -638,8 +640,8 @@
     const stage = els.canvas.parentElement;
     const rect = stage.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, VIEW.dprMax);
-    const w = Math.max(320, Math.round(rect.width));
-    const h = Math.max(360, Math.round(rect.height));
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
     game.renderer?.setSize(w, h, false);
     [els.canvas, els.hud].forEach(canvas => {
       canvas.width = Math.round(w * dpr);
