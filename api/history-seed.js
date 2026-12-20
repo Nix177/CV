@@ -72,9 +72,9 @@ async function callOpenAI(system, user){
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
       max_completion_tokens: 1150,
-      temperature: 0.6,
+      reasoning_effort: "none", store: false,
       messages: [
         { role: "system", content: system },
         { role: "user", content: user }

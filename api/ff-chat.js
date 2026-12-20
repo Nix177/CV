@@ -1,6 +1,6 @@
 import { allowAI } from "../lib/guard.js";
 // /api/ff-chat.js — mini-chat pour la page Fun Facts
-// Requiert process.env.OPENAI_API_KEY (modèle: gpt-4o-mini)
+// Requiert process.env.OPENAI_API_KEY (modèle: gpt-6-luna)
 
 export const config = { runtime: 'nodejs' };
 
@@ -56,9 +56,9 @@ ${cards
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
+        model: 'gpt-6-luna',
       max_completion_tokens: 320,
-        temperature: 0.2,
+        reasoning_effort: "none", store: false,
         messages: [
           { role: 'system', content: sys },
           { role: 'user', content: `Question: ${q}\n\n${context}` },

@@ -386,18 +386,14 @@
       <div class="bar">
         <label>Modèle
           <select id="model">
-            <option value="gpt-5">gpt-5</option>
-            <option selected value="gpt-4o-mini">gpt-4o-mini</option>
-            <option value="gpt-4o">gpt-4o</option>
+            <option selected value="gpt-6-luna">GPT-6 Luna</option>
+            <option value="gpt-6.1-terra">GPT-6.1 Terra</option>
           </select>
-        </label>
-        <label class="small">Clé OpenAI perso (optionnel)
-          <input id="userKey" type="password" placeholder="sk-..." style="min-width:260px">
         </label>
         <span class="small muted">Route API : <code class="mono" id="routeHint"></code></span>
       </div>
       <div class="small muted">
-        Le navigateur extrait le texte des 100 premières pages du PDF. Les passages sélectionnés et votre question, ou vos textes à comparer, transitent par Vercel et OpenAI. Utilisez des exemples sans données sensibles. Une clé personnelle éventuelle est transmise au serveur uniquement pour la requête.
+        Le navigateur extrait le texte des 100 premières pages du PDF. Les passages sélectionnés et votre question, ou vos textes à comparer, transitent par Vercel et OpenAI. Utilisez des exemples sans données sensibles. Aucune clé personnelle n’est nécessaire.
       </div>
       <div class="small" style="margin-top:6px;">
         <div><b>1) RAG Glassbox</b> = montrer le pipeline “je pose une question sur un PDF → l’IA répond en se basant
@@ -544,8 +540,7 @@
           <h3>3. Tester les deux sur le même modèle</h3>
           <p class="small muted">
             On envoie <b>deux requêtes</b> à votre API : l’une avec le prompt original, l’autre avec le prompt amélioré.
-            Avec <code>gpt-5</code> ça peut prendre 20–40 s ×2 → regardez la timeline ci-dessous pour savoir où ça en
-            est.
+            Les deux réponses sont générées séparément. Suis leur progression dans la chronologie ci-dessous.
           </p>
           <div class="bar">
             <input id="ctx" style="flex:1"
@@ -592,10 +587,8 @@
     function estTokens(txt) { return Math.max(1, Math.round((txt || '').length / 4)); }
     function sanitize(s) { return (s || '').toString().replace(/[<>&]/g, m => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[m])); }
 
-    async function callLLM(messages, model, extraHeaders = {}) {
-      const headers = { 'Content-Type': 'application/json', ...extraHeaders };
-      const userKey = document.getElementById('userKey').value.trim();
-      if (userKey) headers['x-user-api-key'] = userKey;
+    async function callLLM(messages, model) {
+      const headers = { 'Content-Type': 'application/json' };
       const payload = { model, messages };
       const res = await fetch(API_ROUTE, {
         method: 'POST',
