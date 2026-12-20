@@ -65,6 +65,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
+  <link rel="stylesheet" href="/project-paths.css">
 </head>
 
 <body>
@@ -78,8 +79,11 @@
 </nav>
 
   <main id="main" class="wrap">
-    <div class="pf-intro"><h1>Portfolio — Nicolas Tuor</h1>
-    <p class="muted">Selection of web projects (education, AI, learning games).</p></div>
+    <div class="pf-intro"><h1>Projects, games and tools</h1></div>
+    <nav class="project-paths" aria-label="Try on this site">
+      <div><strong>Play</strong><a href="/game-history">History</a><a href="/game-language">Languages</a><a href="#osselets-runner-card">Amulet run</a><a href="#osselets-l2-card">Write with the bones</a><a href="#osselets-l3-card">Roll the bones</a></div>
+      <div><strong>Explore</strong><a href="/lab">AI Lab</a><a href="/fun-facts-en">Common myths</a><a href="/tech-news-en">Digital news</a><a href="/chatbot-en">Text assistant</a><a href="/voice-assistant?lang=en">Voice assistant</a></div>
+    </nav>
     <section id="sites">
       <div id="portfolioGrid" class="p-grid"></div>
     </section>
@@ -100,8 +104,9 @@
     </div>
 
     <section class="game-card" id="osselets-runner-card">
-      <h2>🎮 Runner 2D – Astragalus amulets: these three games are still early prototypes</h2>
-      <p class="muted">Ongoing educational and museum-oriented project around knucklebones/astragali: school-museum activities, science communication and resources for teachers and museums. The mini-games below are experimental interactive extensions, still to be stabilized and scientifically reviewed.</p>
+      <h2>Amulet run</h2>
+      <p class="muted">Experimental learning games about knucklebones. Pick a game and use full screen to hide the rest of the page.</p>
+      <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/en/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/acteurs/enseignants.html" target="_blank" rel="noopener">Schools</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/acteurs/musees.html" target="_blank" rel="noopener">Museums</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Online resources</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Start</button>
       </div>
@@ -114,7 +119,7 @@
     </section>
 
     <section class="game-card" id="osselets-l2-card">
-      <h2>✍️ Write with the bones — Thread & alphabet</h2>
+      <h2>Write with the bones</h2>
       <p class="muted">A pierced bone can hide a message. Rotate the astragalus, follow the thread, and write the displayed word in the page language.</p>
       <p class="muted">Historical basis: Aeneas Tacticus describes a 24-hole astragalus, six holes per face, linked to Greek letters. Here, visual aids and English words are an educational adaptation, not an ancient reconstruction.</p>
       <div class="row" style="gap:8px;margin:8px 0 10px">
@@ -135,7 +140,7 @@
     </section>
 
     <section class="game-card" id="osselets-l3-card">
-      <h2>🎲 Roll the bones — Venus, Canis, Senio…</h2>
+      <h2>Roll the bones</h2>
       <p class="muted">Throw 4 astragali (faces {1,3,4,6}). Game mode (score) or Oracle (symbolic reading).</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Start</button>
@@ -154,8 +159,8 @@
     © Nicolas Tuor — Portfolio
   </footer>
 
-  <script src="/portfolio-data.js?v=20260714_1"></script>
-  <script src="/portfolio.js?v=20260714_1" defer></script>
-  <script defer src="/portfolio-games.js"></script>
+  <script src="/portfolio-data.js?v=20261220_1"></script>
+  <script src="/portfolio.js?v=20261220_1" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_1"></script>
 </body>
 </html>

@@ -179,8 +179,22 @@ const statusMessages = buildMessages({
   concise: true,
   lang: "fr"
 });
-assert.ok(/mockup|maquette/i.test(statusMessages[1].content));
-assert.ok(/simul/i.test(statusMessages[1].content));
+assert.match(statusMessages[1].content, /projects\.common-ground; status=demo/);
+assert.match(statusMessages[1].content, /compétences et les créneaux/);
+assert.match(statusMessages[1].content, /missions sont des exemples/);
+assert.match(statusMessages[1].content, /choix restent dans le navigateur/);
+assert.doesNotMatch(statusMessages[1].content, /valeur factice pour simuler un match parfait/);
+
+const publicProjects=JSON.parse(readFileSync(path.resolve("public/data/rag-knowledge-base.json"),"utf8")).projects;
+const available=id=>publicProjects.find(project=>project.id===id);
+assert.equal(available("agora-solo").repositories[0].branch, "codex/rpg-aventure-mode");
+assert.match(available("vocal-walls").currentLimitations.join(" "),/serveur HTTPS/);
+assert.match(available("frustra").currentLimitations.join(" "),/stockage de session/);
+assert.equal(available("un-algorithm").status,"demo");
+for (const lang of ["fr","de","en"]) {
+  assert.match(available("agora-solo").display.i18n[lang].description,/50/);
+  assert.ok(available("micro-mentor").display.i18n[lang].description);
+}
 
 const telescopeMessages = buildMessages({
   message: "Le télescope OnStep est-il stable et testé ?",

@@ -82,7 +82,7 @@
   }
 
   function fallbackSeed({lang="en", level="A2", topic="voyage"}){
-    const t = topic || (lang==="fr"?"voyage":lang==="de"?"Reise":"travel");
+    const t=lang==="fr"?"À la gare":lang==="de"?"Am Bahnhof":"At the station";
     const npcName = (lang==="fr")?"Agent de gare":(lang==="de")?"Bahnhof-Agent":"Station Agent";
     const title = (lang==="fr")?`Mission: ${t}`:(lang==="de")?`Mission: ${t}`:`Mission: ${t}`;
     const intro = (lang==="fr")
@@ -101,9 +101,9 @@
           (lang==="fr")?"Formuler une question polie":(lang==="de")?"Höfliche Frage formulieren":"Formulate a polite question",
           (lang==="fr")?"Utiliser le vocabulaire du transport":(lang==="de")?"Wortschatz Verkehr nutzen":"Use transport vocabulary"
         ],
-        expected_keywords: (lang==="fr")?["où","billet","centre-ville"]
-                             :(lang==="de")?["wo","Fahrschein","Stadtzentrum"]
-                             :["where","ticket","city center"],
+        expected_keywords: (lang==="fr")?["où","billet/ticket","centre-ville/centre ville"]
+                             :(lang==="de")?["wo","Fahrschein/Ticket/Billett/Fahrkarte","Stadtzentrum/Innenstadt/Zentrum"]
+                             :["where","ticket","city center/city centre/downtown"],
         hints: (lang==="fr")?["Commencez par « Excusez-moi … »","Incluez le mot « billet »"]
               :(lang==="de")?["Beginnen Sie mit „Entschuldigen Sie …“","Benutzen Sie das Wort „Fahrschein“"]
               :["Start with 'Excuse me…'","Include the word 'ticket'"],
@@ -122,8 +122,8 @@
           (lang==="fr")?"Demander le quai":(lang==="de")?"Nach dem Gleis fragen":"Ask for the platform"
         ],
         expected_keywords: (lang==="fr")?["aller-retour","aujourd’hui","quai"]
-                             :(lang==="de")?["Hin- und Rückfahrt","heute","Gleis"]
-                             :["return","today","platform"],
+                             :(lang==="de")?["Hin- und Rückfahrt/hin und zurück/retour","heute","Gleis/Bahnsteig/Perron"]
+                             :["return/round trip/round-trip","today","platform/track"],
         hints: (lang==="fr")?["Utilisez « aller-retour »","Demandez « Quel quai ? »"]
               :(lang==="de")?["Benutzen Sie „Hin- und Rückfahrt“","Fragen Sie: „Welches Gleis?“"]
               :["Say 'return ticket'","Ask: 'Which platform?'"],
@@ -142,7 +142,7 @@
           (lang==="fr")?"Comprendre l’alternative":(lang==="de")?"Alternative verstehen":"Understand the alternative"
         ],
         expected_keywords: (lang==="fr")?["retard","combien de temps","autre/train suivant"]
-                             :(lang==="de")?["Verspätung","wie lange","Alternative/nächster Zug"]
+                             :(lang==="de")?["Verspätung/verspätet","wie lange","Alternative/nächster Zug/nächsten Zug/anderen Zug"]
                              :["delay","how long","alternative/next train"],
         hints: (lang==="fr")?["Demandez « Combien de temps ? »","Proposez « Y a-t-il un autre train ? »"]
               :(lang==="de")?["Fragen Sie „Wie lange?“","Fragen Sie: „Gibt es einen anderen Zug?“"]
@@ -163,11 +163,11 @@
   // --- Start mission
   async function startMission(seed){
     S.seed = seed;
-    if (seed.offline) statusEl.textContent = "Exercice local à la gare · évaluation par mots-clés.";
+    statusEl.textContent=seed.offline?"Exercice local à la gare · évaluation par mots-clés.":"Mission générée · évaluation en ligne.";
     document.getElementById("mission").hidden = inputForm.hidden = false;
     S.sceneIdx = 0;
     S.score = 0;
-    S.lang = guessLang(); // from select
+    S.lang = seed.exerciseLanguage || guessLang();
 
     // badges + intro
     badgesEl.innerHTML = (seed.badges||[]).map(b=>`<span class="pill">🏷️ ${escapeHTML(b.label||"")}</span>`).join("");
@@ -271,7 +271,7 @@
 
   // --- Heuristique locale (fallback si pas d'API)
   function heuristicEval(lang, scene, text, {explain, hint}={}){
-    const clean = (s)=> String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const clean = (s)=> String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[-‐‑]/g," ").replace(/\s+/g," ");
     const u = clean(text);
     const kws = (scene.expected_keywords||[]).map(clean);
     let hit = 0;
@@ -281,7 +281,7 @@
     const out = {
       ok,
       met_goals: ok ? scene.goals : [],
-      score_inc: ok ? 20 : 5,
+      score_inc: ok ? 20 : 0,
       npc_line: ok
         ? (lang==="fr"?"Bien, merci.":"Gut, danke.")
         : (lang==="fr"?"Je vous propose une reformulation.":"Ich schlage eine Umformulierung vor."),
@@ -326,12 +326,19 @@
       const topic = (fd.get("topic")||"voyage").toString().trim();
 
       S.lang = lang;
-      const seed = await generateSeed({ lang, level, topic });
+      const seed = e.submitter?.id==="local-station" ? fallbackSeed({lang,level}) : await generateSeed({lang,level,topic});
+      seed.exerciseLanguage=lang;
       await startMission(seed);
     } finally {
       setBusy(form.querySelector("[data-busy]"), false);
     }
   });
+
+  document.getElementById("replay").onclick=()=>{
+    if(S.busy||!S.seed)return;
+    userText.value="";
+    startMission(S.seed);userText.focus();
+  };
 
   inputForm.addEventListener("submit", async (e)=>{
     e.preventDefault();

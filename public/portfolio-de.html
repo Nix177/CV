@@ -65,6 +65,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
+  <link rel="stylesheet" href="/project-paths.css">
 </head>
 
 <body>
@@ -78,8 +79,11 @@
 </nav>
 
   <main id="main" class="wrap">
-    <div class="pf-intro"><h1>Portfolio — Nicolas Tuor</h1>
-    <p class="muted">Auswahl an Web-Projekten (Bildung, KI, Lernspiele).</p></div>
+    <div class="pf-intro"><h1>Projekte, Spiele und Werkzeuge</h1></div>
+    <nav class="project-paths" aria-label="Auf dieser Website">
+      <div><strong>Spielen</strong><a href="/game-history">Geschichte</a><a href="/game-language">Sprachen</a><a href="#osselets-runner-card">Amulettlauf</a><a href="#osselets-l2-card">Mit Knochen schreiben</a><a href="#osselets-l3-card">Knochen werfen</a></div>
+      <div><strong>Entdecken</strong><a href="/lab">KI-Labor</a><a href="/fun-facts-de">Irrtümer</a><a href="/tech-news-de">Digitales</a><a href="/chatbot-de">Textassistent</a><a href="/voice-assistant?lang=de">Sprachassistent</a></div>
+    </nav>
     <section id="sites">
       <div id="portfolioGrid" class="p-grid"></div>
     </section>
@@ -100,8 +104,9 @@
     </div>
 
     <section class="game-card" id="osselets-runner-card">
-      <h2>🎮 Runner 2D – Astragalus-Amulette: diese drei Spiele sind noch frühe Prototypen</h2>
-      <p class="muted">Laufendes pädagogisches und museales Projekt rund um Osselets/Astragale: Schule-Museum-Aktivitäten, Wissenschaftskommunikation und Ressourcen für Lehrpersonen und Museen. Die Mini-Spiele unten sind experimentelle interaktive Erweiterungen, noch zu stabilisieren und wissenschaftlich zu prüfen.</p>
+      <h2>Amulettlauf</h2>
+      <p class="muted">Lernspiele mit Astragalen im Versuchsstadium. Wähle ein Spiel und blende den Rest der Seite im Vollbild aus.</p>
+      <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/de/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/acteurs/enseignants.html" target="_blank" rel="noopener">Schulen</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/acteurs/musees.html" target="_blank" rel="noopener">Museen</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Online-Material</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Starten</button>
       </div>
@@ -114,7 +119,7 @@
     </section>
 
     <section class="game-card" id="osselets-l2-card">
-      <h2>✍️ Mit den Knochen schreiben — Faden & Alphabet</h2>
+      <h2>Mit Knochen schreiben</h2>
       <p class="muted">Ein durchbohrter Knochen kann eine Botschaft verbergen. Drehe den Astragalus, folge dem Faden und schreibe das angezeigte Wort in der Seitensprache.</p>
       <p class="muted">Historische Grundlage: Aineias Taktikos beschreibt einen Astragalus mit 24 Löchern, sechs pro Seite, verbunden mit griechischen Buchstaben. Die visuellen Hilfen und deutschen Wörter sind hier eine pädagogische Anpassung, keine antike Rekonstruktion.</p>
       <div class="row" style="gap:8px;margin:8px 0 10px">
@@ -135,7 +140,7 @@
     </section>
 
     <section class="game-card" id="osselets-l3-card">
-      <h2>🎲 Die Knochen werfen — Venus, Canis, Senio…</h2>
+      <h2>Knochen werfen</h2>
       <p class="muted">Wirf 4 Astragali (Seiten {1,3,4,6}). Spielmodus (Punkte) oder Orakel (symbolische Deutung).</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Starten</button>
@@ -154,8 +159,8 @@
     © Nicolas Tuor — Portfolio
   </footer>
 
-  <script src="/portfolio-data.js?v=20260714_1"></script>
-  <script src="/portfolio.js?v=20260714_1" defer></script>
-  <script defer src="/portfolio-games.js"></script>
+  <script src="/portfolio-data.js?v=20261220_1"></script>
+  <script src="/portfolio.js?v=20261220_1" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_1"></script>
 </body>
 </html>

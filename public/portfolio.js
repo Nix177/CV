@@ -12,7 +12,7 @@
   const T = ({
     fr: {
       preview: "Aperçu", visit: "Visiter", close: "Fermer", source: "Code source", details: "État technique et limites", limits: "Limites actuelles", video: "Vidéo", videoFallback: "Votre navigateur ne peut pas lire cette vidéo.",
-      filters: { all: "Tous", ready: "Stables & démos", experimental: "Prototypes expérimentaux" },
+      filters: { all: "Tous", ready: "Outils et démos", experimental: "Prototypes expérimentaux" },
       status: { concept: "Concept", mockup: "Maquette", prototype: "Prototype", demo: "Démo", experimental: "Expérimental", stable: "Stable", archived: "Archivé" },
       empty: "Aucun projet ne correspond à ce filtre.",
       blocked: "Ce site refuse l’aperçu embarqué. ➜ Utilisez « Visiter ».",
@@ -20,7 +20,7 @@
     },
     en: {
       preview: "Preview", visit: "Visit", close: "Close", source: "Source code", details: "Technical status and limits", limits: "Current limits", video: "Video", videoFallback: "Your browser cannot play this video.",
-      filters: { all: "All", ready: "Stable tools & demos", experimental: "Experimental prototypes" },
+      filters: { all: "All", ready: "Tools & demos", experimental: "Experimental prototypes" },
       status: { concept: "Concept", mockup: "Mockup", prototype: "Prototype", demo: "Demo", experimental: "Experimental", stable: "Stable", archived: "Archived" },
       empty: "No project matches this filter.",
       blocked: "This site denies being embedded. ➜ Use “Visit”.",
@@ -28,7 +28,7 @@
     },
     de: {
       preview: "Vorschau", visit: "Besuchen", close: "Schließen", source: "Quellcode", details: "Technischer Stand und Grenzen", limits: "Aktuelle Grenzen", video: "Video", videoFallback: "Ihr Browser kann dieses Video nicht abspielen.",
-      filters: { all: "Alle", ready: "Stabile Tools & Demos", experimental: "Experimentelle Prototypen" },
+      filters: { all: "Alle", ready: "Tools & Demos", experimental: "Experimentelle Prototypen" },
       status: { concept: "Konzept", mockup: "Entwurf", prototype: "Prototyp", demo: "Demo", experimental: "Experimentell", stable: "Stabil", archived: "Archiviert" },
       empty: "Kein Projekt entspricht diesem Filter.",
       blocked: "Diese Seite untersagt Einbettung. ➜ «Besuchen» nutzen.",
@@ -41,6 +41,12 @@
   };
 
   // -------- Helpers --------
+  const [solo,action,play,resultsLabel,resetLabel,appsLabel,projectLabel] = ({
+    fr:["Jouer au Conseil","Mode Action","Ouvrir","Projets","Tout afficher","Démos web","Projets"],
+    en:["Play Council","Action mode","Open","Projects","Show all","Web demos","Projects"],
+    de:["Rat spielen","Action-Modus","Öffnen","Projekte","Alle zeigen","Web-Demos","Projekte"]
+  })[htmlLang];
+  const demos=new Set(["karaoke-studio","ia-news-ethique","agora-multi","agora-solo","vocal-walls","common-ground","micro-mentor","frustra","slow-social","un-algorithm","petnames","documate"]);
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, attrs = {}, children = []) => {
     const n = document.createElement(tag);
@@ -90,6 +96,7 @@
   }
 
   function filterPortfolio(items, filter) {
+    if(filter==="web")return items.filter(it=>demos.has(it.id));
     if (filter === "ready") return items.filter(it => ["stable", "demo"].includes(getStatusKey(it)));
     if (filter === "experimental") return items.filter(isExperimentalProject);
     return items;
@@ -175,7 +182,15 @@
     close.focus();
     // (re)charge l’iframe
     frame.removeAttribute("src");
-    frame.setAttribute("sandbox", new URL(url).origin === location.origin ? "allow-scripts" : "allow-scripts allow-popups allow-same-origin");
+    const origin=new URL(url).origin;
+    const owned=origin==="https://nix177.github.io"||origin==="https://philo-news.ch";
+    frame.setAttribute("sandbox",owned ? "allow-scripts allow-popups allow-same-origin allow-downloads allow-modals allow-forms" : "allow-scripts allow-popups");
+    if(owned)frame.setAttribute("allow","fullscreen");else frame.removeAttribute("allow");
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    const muted=[];
+    for(let node=ovl;node!==document.body;node=node.parentElement){
+      for(const el of node.parentElement.children)if(el!==node && el instanceof HTMLElement && !el.inert){el.inert=true;muted.push(el)}
+    }
 
     let loaded = false;
     const onLoad = () => { loaded = true; msg.style.display="none"; spin.style.display = "none"; };
@@ -194,13 +209,21 @@
       ovl.classList.remove("show");
       document.body.style.overflow = "";
       frame.removeAttribute("src");
-      opener?.focus();
+      muted.forEach(el=>el.inert=false);
+      opener?.focus({preventScroll:true});
       close.removeEventListener("click", closeAll);
       ovl.removeEventListener("click", onBackdrop);
       document.removeEventListener("keydown", onEsc);
     };
     const onBackdrop = (e) => { if (e.target === ovl) closeAll(); };
-    const onEsc = (e) => { if (e.key === "Escape") closeAll(); };
+    const onEsc = (e) => {
+      if(e.key==="Escape"){closeAll();return}
+      if(e.key!=="Tab")return;
+      const focusables=Array.from(ovl.querySelectorAll("button,a[href],iframe"));
+      if(!focusables.length)return;
+      if(e.shiftKey&&document.activeElement===focusables[0]){e.preventDefault();focusables.at(-1).focus()}
+      else if(!e.shiftKey&&document.activeElement===focusables.at(-1)){e.preventDefault();focusables[0].focus()}
+    };
 
     close.addEventListener("click", closeAll);
     ovl.addEventListener("click", onBackdrop);
@@ -225,10 +248,13 @@
     // Actions : Aperçu/Visiter seulement si URL existe
     const actionsChildren = [];
     if (hasUrl) {
-      actionsChildren.push(
-        el("button", { class: "btn linkish", onClick: () => openOverlay(url, title) }, T.preview),
-        el("a", { class: "btn primary", href: url, target: "_blank", rel: "noopener" }, T.visit)
-      );
+      const own=demos.has(it.id);
+      const label=it.id==="agora-solo"?solo:own?play:T.visit;
+      actionsChildren.push(el("a",{class:"btn primary",href:url,target:"_blank",rel:"noopener","aria-label":label+" · "+title},label));
+      if(it.id==="agora-solo"){
+        actionsChildren.push(el("a",{class:"btn",href:new URL("action_rpg_mode/",url).href,target:"_blank",rel:"noopener"},action));
+      }
+      if(own && !["documate","petnames"].includes(it.id)) actionsChildren.push(el("button",{class:"btn linkish",type:"button","aria-label":T.preview+" · "+title,onClick:()=>openOverlay(url,title)},T.preview));
     }
     // Liens additionnels (ex. Rover + Bras)
     if (Array.isArray(it.extraLinks)) {
@@ -241,7 +267,7 @@
     if (Array.isArray(it.repositoryUrls)) {
       it.repositoryUrls.forEach((repositoryUrl) => {
         actionsChildren.push(
-          el("a", { class: "btn", href: repositoryUrl, target: "_blank", rel: "noopener" }, T.source)
+          el("a", { class: "btn", href: it.id==="agora-solo"?repositoryUrl+"/tree/codex/rpg-aventure-mode":repositoryUrl, target: "_blank", rel: "noopener" }, T.source)
         );
       });
     }
@@ -292,7 +318,7 @@
       actionsChildren.length > 0 ? el("div", { class: "p-actions" }, actionsChildren) : null
     ].filter(Boolean));
 
-    return el("div", { class: "p-card" + (hasGallery ? " has-gallery" : "") }, [left, right]);
+    return el("article", { id:it.id, class: "p-card" + (hasGallery ? " has-gallery" : "") }, [left, right]);
   }
 
   // -------- Modal image plein écran --------
@@ -326,8 +352,8 @@
     const grid = document.getElementById("portfolioGrid");
     if (!grid || document.getElementById("portfolioFilters")) return;
 
-    const filters = ["all", "ready", "experimental"].filter(key => filterPortfolio(items, key).length > 0);
-    const bar = el("div", { id: "portfolioFilters", class: "portfolio-filters", "aria-label": "Portfolio filters" },
+    const filters = ["all","web", "ready", "experimental"].filter(key => filterPortfolio(items, key).length > 0);
+    const bar = el("div", { id: "portfolioFilters", class: "portfolio-filters", "aria-label": projectLabel },
       filters.map(key => el("button", {
         type: "button",
         class: "btn portfolio-filter" + (key === activeFilter ? " active" : ""),
@@ -340,9 +366,10 @@
           });
           renderGrid(filterPortfolio(items, activeFilter));
         }
-      }, T.filters?.[key] || key))
+      }, key==="web"?appsLabel:T.filters?.[key] || key))
     );
 
+    bar.append(el("span",{id:"projectCount",role:"status"}));
     grid.parentNode.insertBefore(bar, grid);
   }
 
@@ -353,14 +380,20 @@
     const words=normalize(document.getElementById("projectSearch")?.value || "").trim().split(/\s+/);
     items=items.filter(it=>{
       const {title, description}=pickI18n(it);
-      const text=normalize([title,description,...(it.tags||[])].join(" "));
+      const text=normalize([title,description,it.id,...(it.tags||[]),...Object.values(it.i18n||{}).map(item=>item.title)].join(" "));
       return words.every(word=>text.includes(word));
     });
+    const count=document.getElementById("projectCount");
+    if(count)count.textContent=resultsLabel+" · "+items.length;
     grid.innerHTML = "";
     const frag = document.createDocumentFragment();
 
     if (!items.length) {
       frag.appendChild(el("p", { class: "muted", style: "grid-column: 1 / -1", text: T.empty }));
+      frag.appendChild(el("button",{class:"btn",type:"button",onClick:()=>{
+        const search=document.getElementById("projectSearch");search.value="";
+        document.querySelector('[data-filter="all"]').click();search.focus();
+      }}, resetLabel));
       grid.appendChild(frag);
       return;
     }
@@ -382,9 +415,10 @@
   }
   // -------- Boot --------
   document.addEventListener("DOMContentLoaded", async () => {
-    const items = window.portfolioDataReady
+    const entries = window.portfolioDataReady
       ? await window.portfolioDataReady
       : loadData();
+    const items = [...entries].sort((a,b)=>Number(demos.has(b.id))-Number(demos.has(a.id)));
     const search=el("input",{type:"search",id:"projectSearch",placeholder:({fr:"Rechercher un projet ou une technologie",en:"Search projects or technologies",de:"Projekte oder Technologien suchen"})[htmlLang]});
     search.setAttribute("aria-label",search.placeholder);
     const grid=document.getElementById("portfolioGrid");
@@ -393,6 +427,10 @@
     ensurePortfolioFilters(items);
     renderGrid(filterPortfolio(items, activeFilter));
 
+    const anchor=location.hash.slice(1);
+    if(items.some(item=>item.id===anchor)||anchor.startsWith("osselets-")){
+      requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({block:"start"}));
+    }
     // Filet de sécurité : autres markups avec data-preview-url
     document.addEventListener("click", (e) => {
       const n = e.target.closest?.("[data-preview-url]");

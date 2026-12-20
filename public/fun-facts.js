@@ -149,21 +149,35 @@
     const wrap = document.createElement('div'); wrap.className = 'ff-card'; wrap.tabIndex = 0;
     const inner = document.createElement('div'); inner.className = 'ff-inner';
     const front = document.createElement('div'); front.className = 'ff-face ff-front';
-    front.innerHTML = `<div class="ff-head"><span class="badge">${L.myth}</span></div><p class="ff-text ff-claim">${n.claim || ''}</p><div class="ff-actions"></div>`;
-    const back = document.createElement('div'); back.className = 'ff-face ff-back';
-    const link = n.url ? `<a class="ff-link" href="${n.url}" target="_blank" rel="noopener">${L.source} · ${domain(n.url)}</a>` : '';
-    back.innerHTML = `<p class="ff-text ff-explain">${n.explain || ''}</p><div class="ff-actions">${link}</div>`;
-    inner.append(front, back); wrap.appendChild(inner);
-    const flip = () => wrap.classList.toggle('is-flipped');
-    wrap.addEventListener('click', e => { if (!e.target.closest('a')) flip(); });
-    wrap.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+    const heading=document.createElement('div');heading.className='ff-head';
+    const badge=document.createElement('span');badge.className='badge';badge.textContent=L.myth;heading.append(badge);
+    const claim=document.createElement('p');claim.className='ff-text ff-claim';claim.textContent=n.claim;
+    front.append(heading,claim);
+    const back=document.createElement('div');back.className='ff-face ff-back';
+    const explain=document.createElement('p');explain.className='ff-text ff-explain';explain.textContent=n.explain;
+    const links=document.createElement('div');links.className='ff-actions';
+    if(/^https?:\/\//i.test(n.url)){
+      const link=document.createElement('a');link.className='ff-link';link.href=n.url;link.target='_blank';link.rel='noopener';
+      link.textContent=L.source+' · '+domain(n.url);links.append(link);
+    }
+    back.append(explain,links);
+    inner.append(front,back);wrap.append(inner);
+    const reflect=()=>{
+      const reversed=wrap.classList.contains('is-flipped');
+      front.inert=reversed;back.inert=!reversed;
+      wrap.setAttribute('aria-label',reversed?n.explain:n.claim);
+    };
+    const flip=()=>{wrap.classList.toggle('is-flipped');reflect()};
+    reflect();
+    wrap.addEventListener('click',e=>{if(!e.target.closest('a'))flip()});
+    wrap.addEventListener('keydown',e=>{if(e.target===wrap&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}});
     return wrap;
   };
 
   // ---------- Anti-répétitions (scopé par langue) ----------
   const LS_SEEN = `ff_seen_ids_v2_${LANG}`;
   const loadSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(LS_SEEN) || '[]')); } catch { return new Set(); } };
-  const saveSeen = (set) => { const arr = [...set]; localStorage.setItem(LS_SEEN, JSON.stringify(arr.slice(-600))); };
+  const saveSeen=set=>{try{localStorage.setItem(LS_SEEN,JSON.stringify([...set].slice(-600)))}catch{}};
   let seenIDs = loadSeen();
   let lastKeys = new Set();
 
@@ -379,13 +393,25 @@
     }
   }
 
-  const render = (list) => {
+  const batches=[];
+  let batchIndex=-1;
+  const revisit=document.createElement("button");
+  revisit.type="button";revisit.id="ff_previous";revisit.className="btn";revisit.disabled=true;
+  revisit.textContent=({fr:"Lot précédent",de:"Vorherige Karten",en:"Previous batch"})[LANG];
+  revisit.onclick=()=>{if(batchIndex>0)render(batches[--batchIndex],true)};
+  const render = (list,review=false) => {
     clearSkeleton();
     if (!list || !list.length) {
       GRID.innerHTML = `<p class="muted">${L.noData}</p>`;
       setPending(L.noData);
       return;
     }
+    if(!review){
+      batches.length=batchIndex+1;batches.push(list);
+      if(batches.length>10)batches.shift();
+      batchIndex=batches.length-1;
+    }
+    revisit.disabled=batchIndex<1;
     const normed = list.map(normalize);
     const frag = document.createDocumentFragment();
     normed.forEach((it) => frag.appendChild(card(it)));
@@ -422,10 +448,13 @@
       btn.id = 'ff_random'; btn.className = 'btn primary'; btn.textContent = L.newBatch;
       h1.parentNode.insertBefore(btn, h1.nextSibling);
     }
+    btn.after(revisit);
     btn.addEventListener('click', async (e) => {
+      if(btn.disabled)return;
+      revisit.disabled=btn.disabled=true;
       e.preventDefault();
       btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
-      try { await load(); } finally { btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); }
+      try { await load(); } finally { btn.disabled=false;revisit.disabled=batchIndex<1;btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); }
     });
   };
 

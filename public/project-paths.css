@@ -1,0 +1,48 @@
+.pf-intro{margin-bottom:16px}
+.project-paths{display:grid;gap:2px;margin:0 0 24px;border-block:1px solid #37526d;padding:8px 0}
+.project-paths div{display:flex;gap:3px 6px;flex-wrap:wrap;align-items:center}
+.project-paths strong{min-width:6.5rem;letter-spacing:.02em;color:#a3ebd8}
+.project-paths a{color:#e0f0ff;display:inline-flex;min-height:44px;align-items:center;padding:0 10px;border-radius:8px;font-weight:550;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#6188a480}
+.project-paths a:hover,.project-paths a:focus-visible{color:#fff;background:#21425d}
+.project-paths a:focus-visible,.p-actions a:focus-visible,.p-actions button:focus-visible{outline:3px solid #9bffdf}
+#sites,.game-card,.p-card{scroll-margin-top:90px}
+#portfolioGrid .p-card{min-width:0}
+#portfolioGrid .p-card:target,.game-card:target{outline:2px solid #8cdfca;outline-offset:3px}
+.p-actions>*{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+.p-actions a.btn:not(.primary){color:#e1efff}
+.game-wrap:has(.nt-game-bar[hidden]) .game-root:empty{min-height:0}
+.game-cover[hidden]{display:none!important}
+.game-card .row button{min-height:44px}
+.game-card h2{overflow-wrap:anywhere}
+#pfOverlay{z-index:12000}
+#pfOverlay .pf-panel{box-sizing:border-box}
+#pfOverlay .pf-head strong{min-width:0;overflow-wrap:anywhere;flex:1}
+#pfOverlay .pf-panel:fullscreen{background:#0b2237}
+#projectCount{display:inline-flex;align-items:center;color:#b9d3ed;font-size:.92rem;padding:0 .35rem}
+#projectSearch{max-width:100%;min-height:46px}
+@media(max-width:700px){
+  .project-paths div{column-gap:2px;row-gap:0}
+  .project-paths strong{flex-basis:100%;padding:8px 0 0}
+  .project-paths a{padding:0 7px;font-size:.94rem}
+  .project-paths{margin-bottom:17px}
+  .game-card .row{flex-wrap:wrap}
+  #pfOverlay .pf-head strong{flex-basis:100%;font-size:14px}
+  .portfolio-filter{min-height:44px}
+  #portfolioGrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.project-paths *{transition:none!important}}
+#portfolioGrid .p-card>div:last-child{display:flex;flex-direction:column}
+#portfolioGrid .p-actions{margin-top:auto;padding-top:12px}
+#portfolioGrid a.btn.primary, .game-card button[id^="btn-start-"]{background:#90e3ce;border-color:#90e3ce;color:#082431}
+#portfolioGrid a.btn.primary:hover, .game-card button[id^="btn-start-"]:hover{background:#bffaea}
+#portfolioGrid .p-actions .linkish{color:#d7f0ff;text-decoration-thickness:1px;text-underline-offset:4px}
+#portfolioGrid .p-title{font-weight:650}
+#portfolioGrid .p-desc{line-height:1.5}
+@media(max-width:560px){
+  #portfolioGrid .p-card:not(.has-gallery){grid-template-columns:1fr}
+  #portfolioGrid .p-thumb{background:#091623}
+  #portfolioGrid .p-card:not(.has-gallery) .p-thumb{height:clamp(124px,42vw,195px)}
+}
+.bone-links{display:flex;flex-wrap:wrap;gap:4px 15px;align-items:center;margin:9px 0}
+.bone-links a{display:inline-flex;align-items:center;min-height:44px;color:#a4e4ff;text-underline-offset:4px}
+.bone-links a:first-child{font-weight:700;color:#a3ebd8}

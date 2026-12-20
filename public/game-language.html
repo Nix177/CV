@@ -35,10 +35,12 @@ main{line-height:1.6;padding-bottom:4em!important}h1{margin-top:1em}form{display
 <label>Langue<select name="lang"><option value="en">Anglais</option><option value="de">Allemand</option><option value="fr">Français</option></select></label>
 <label>Niveau<select name="level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
 <label>Thème<input name="topic" maxlength="80" value="Voyage"></label>
-<button class="action primary" data-busy>Commencer</button>
+<button class="action primary" data-busy>Créer une mission avec l’IA</button>
+<button class="action" type="submit" id="local-station" formnovalidate>Jouer sans IA · À la gare</button>
 </form><p id="gl_status" role="status"></p>
 <section hidden id="mission"><div id="gl_badges"></div><p id="gl_intro"></p>
 <strong id="gl_stage"></strong> <span id="gl_score"></span>
+<button id="replay" class="action" type="button">Rejouer cette mission</button>
 <div id="gl_goals"></div><div id="gl_dialog" role="log"></div>
 <form id="gl_input"><label>Ta réponse<input id="user_text" maxlength="500" required autocomplete="off"></label>
 <button class="action primary" data-busy>Envoyer</button>

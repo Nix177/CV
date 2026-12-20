@@ -32,7 +32,16 @@
     const url = new URL(location.href);
     url.searchParams.set("t",$("th").value);
     url.searchParams.set("profile",profile.value);
-    history.replaceState(null,"",url);
+    for(const id of ["view","pageSize","catFilter"]){
+      const input=$(id);
+      if(input.value===input.options[0].value && id!=="pageSize" || id==="pageSize"&&input.value==="20")url.searchParams.delete(id);
+      else url.searchParams.set(id,input.value);
+    }
+    if($("showMeta").checked)url.searchParams.set("meta","1");else url.searchParams.delete("meta");
+    const relative=ranges.map(x=>x.value).join(",");
+    if(relative===presets[profile.value].join(","))url.searchParams.delete("w");
+    else url.searchParams.set("w",relative);
+
     const weights = ranges.map(n=>Number(n.value));
     const total = weights.reduce((a,b)=>a+b,0);
     const q = $("q").value.toLowerCase().trim();
@@ -40,7 +49,7 @@
     const byDay = $("view").value==="days";
     const results = data.items.map(item=>{
       const score = total ? Math.round(100 * axes.reduce((sum,axis,i) =>
-        sum+weights[i]*Math.min(1, (item.breakdown?.[axis]||0)/(data.debug.weightsUsed[axis]||1)),0)/total) : 0;
+        sum+weights[i]*Math.min(1, (item.breakdown?.[axis]||0)/(data.debug?.weightsUsed?.[axis]||1)),0)/total) : 0;
       return {...item,score};
     }).filter(item => item.score>=Number($("th").value) &&
       (!type || classify(item)===type) &&
@@ -50,6 +59,8 @@
     const size = Number($("pageSize").value);
     const pages = Math.max(1, byDay ? days.length : Math.ceil(results.length/size));
     page = Math.min(pages-1, Math.max(0,page));
+    if(page)url.searchParams.set("p",String(page+1));else url.searchParams.delete("p");
+    if(location.href!==url.href)history.replaceState(null,"",url);
     const visible = byDay ? results.filter(x=>x.published?.slice(0,10)===days[page]) : results.slice(page*size,(page+1)*size);
     $("pageSize").disabled=byDay;
     $("status").textContent = dateLabel+" "+date(data.generatedAt)+" · "+results.length+" / "+data.items.length;
@@ -82,8 +93,7 @@
       const response = await fetch("/news/feed.json",{cache:"no-cache"});
       if (!response.ok) throw Error();
       data=await response.json();
-
-      reset();
+      render();
     } catch { $("status").textContent=failed; }
   }
   $("next").onclick=()=>{ page++; render(); };
@@ -95,5 +105,13 @@
   if (Object.hasOwn(presets,params.get("profile"))) profile.value=params.get("profile");
   $("th").value=params.get("t")??"65";
   preset();
+  for(const id of ["view","pageSize","catFilter"]){
+    const val=params.get(id);
+    if(Array.from($(id).options).some(option=>option.value===val))$(id).value=val;
+  }
+  $("showMeta").checked=params.get("meta")==="1";
+  const saved=(params.get("w")||"").split(",");
+  if(saved.length===ranges.length&&saved.every(x=>/^\d{1,3}$/.test(x)&&+x<=100))ranges.forEach((n,i)=>n.value=saved[i]);
+  if(/^\d{1,5}$/.test(params.get("p")))page=Math.max(0,Number(params.get("p"))-1);
   load();
 })();

@@ -521,7 +521,9 @@
         <div class="grid grid-2" style="margin-top:14px;">
           <div class="box">
             <h3>Prompt amélioré (IA)</h3>
-            <textarea id="dst" rows="6" placeholder="La version réécrite apparaîtra ici…"></textarea>
+            <textarea id="dst" rows="6" placeholder="Collez une seconde version ou utilisez la réécriture par IA."></textarea>
+          <button id="localDiff" type="button" class="primary" style="min-height:44px;margin:10px 0">Comparer sans IA</button>
+          <span id="diffStatus" role="status" class="small muted"></span>
             <p class="small muted">Vous pouvez retoucher cette version avant de la tester.</p>
           </div>
           <div class="box">
@@ -783,6 +785,36 @@ Cite sources like [1], [2].`;
     };
 
     /* ===== DIFF ===== */
+    function compareTexts(src,dst){
+      if (window.Diff) {
+          const diffs = Diff.diffWordsWithSpace(src, dst, {timeout: 1500});
+          if (!diffs) throw new Error("Texte trop long pour la comparaison.");
+          const html = diffs.map(({added, removed, value}) => {
+            const op = added ? 1 : removed ? -1 : 0;
+            let text = value;
+            text = sanitize(text);
+            if (op === 1) return `<span class="ins">${text}</span>`;
+            if (op === -1) return `<span class="del">${text}</span>`;
+            return text;
+          }).join('');
+          document.getElementById('diff').innerHTML = html;
+        } else {
+          document.getElementById('diff').innerHTML = '<span class="muted">Comparaison indisponible. Rechargez la page.</span>';
+        }
+    }
+    const comparisonStatus=document.getElementById('diffStatus');
+    for(const id of ['src','dst'])document.getElementById(id).addEventListener('input',()=>{
+      document.getElementById('diff').replaceChildren();comparisonStatus.textContent='';
+    });
+    document.getElementById('localDiff').onclick=()=>{
+      const src=document.getElementById('src').value,dst=document.getElementById('dst').value;
+      if(!src.trim()||!dst.trim()){comparisonStatus.textContent='Renseignez les deux versions du texte.';return}
+      try{
+        if(!window.Diff)throw Error('Comparaison indisponible. Rechargez la page.');
+        compareTexts(src,dst);
+        comparisonStatus.textContent=src===dst?'Les textes sont identiques.':'Comparaison effectuée dans le navigateur.';
+      }catch(err){comparisonStatus.textContent=err.message}
+    };
     document.getElementById('improve').onclick = async () => {
       const src = document.getElementById('src').value.trim();
       const goal = document.getElementById('goal').value || 'Rendre le prompt plus clair, plus détaillé, avec un exemple, en français.';
@@ -812,22 +844,7 @@ ${src}`;
         document.getElementById('dst').value = dst;
         document.getElementById('improveStatus').textContent = '✅ Prompt amélioré généré. Vous pouvez lancer le test sur les 2.';
 
-        if (window.Diff) {
-          const diffs = Diff.diffWordsWithSpace(src, dst, {timeout: 1500});
-          if (!diffs) throw new Error("Texte trop long pour la comparaison.");
-          const html = diffs.map(({added, removed, value}) => {
-            const op = added ? 1 : removed ? -1 : 0;
-            let text = value;
-            text = sanitize(text);
-            if (op === 1) return `<span class="ins">${text}</span>`;
-            if (op === -1) return `<span class="del">${text}</span>`;
-            return text;
-          }).join('');
-          document.getElementById('diff').innerHTML = html;
-        } else {
-          document.getElementById('diff').innerHTML = '<span class="muted">Comparaison indisponible. Rechargez la page.</span>';
-        }
-
+        compareTexts(src,dst);
       } catch (e) {
         document.getElementById('improveStatus').textContent = '⛔ ' + (e.message || e);
         alert(e.message || e);

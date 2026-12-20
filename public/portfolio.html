@@ -69,6 +69,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
+  <link rel="stylesheet" href="/project-paths.css">
 </head>
 
 <body>
@@ -84,8 +85,11 @@
 
   <!-- HERO -->
   <main id="main" class="wrap">
-    <div class="pf-intro"><h1>Portfolio — Nicolas Tuor</h1>
-    <p class="muted">Sélection de projets web (éducation, IA, jeux pédagogiques).</p></div>
+    <div class="pf-intro"><h1>Projets, jeux et outils</h1></div>
+    <nav class="project-paths" aria-label="Expériences sur ce site">
+      <div><strong>Jouer</strong><a href="/game-history">Histoire</a><a href="/game-language">Langues</a><a href="#osselets-runner-card">Course aux amulettes</a><a href="#osselets-l2-card">Écrire avec les os</a><a href="#osselets-l3-card">Lancer les os</a></div>
+      <div><strong>Explorer</strong><a href="/lab">Laboratoire IA</a><a href="/fun-facts">Idées reçues</a><a href="/tech-news">Veille numérique</a><a href="/chatbot">Assistant écrit</a><a href="/voice-assistant">Assistant vocal</a></div>
+    </nav>
     <!-- ===================== AUTRES PROJETS ===================== -->
     <section id="sites">
       <div id="portfolioGrid" class="p-grid"></div>
@@ -110,8 +114,9 @@
     <!-- ===================== JEUX OSSELETS ===================== -->
     <!-- Jeu 1 : Runner 2D -->
     <section class="game-card" id="osselets-runner-card">
-      <h2>🎮 Runner 2D –  Astragale: ces trois jeux sont encore des ébauches en développement et peuvent ne pas marcher</h2>
-      <p class="muted">Projet pédagogique et muséal en cours autour des osselets/astragales : activités école-musée, vulgarisation scientifique et ressources pour enseignants/musées. Les mini-jeux ci-dessous sont des extensions interactives expérimentales, encore à stabiliser et à valider scientifiquement.</p>
+      <h2>Course aux amulettes</h2>
+      <p class="muted">Prototypes pédagogiques autour des osselets. Choisis un jeu, puis utilise le plein écran pour masquer le reste de la page.</p>
+      <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/acteurs/enseignants.html" target="_blank" rel="noopener">Écoles</a><a href="https://histoire-d-os.github.io/Histoire-d-os/acteurs/musees.html" target="_blank" rel="noopener">Musées</a><a href="https://histoire-d-os.github.io/Histoire-d-os/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Ressources en ligne</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Lancer</button>
       </div>
@@ -125,7 +130,7 @@
 
     <!-- Jeu 2 : Écrire avec les os -->
     <section class="game-card" id="osselets-l2-card">
-      <h2>✍️ Écrire avec les os — Fil & alphabet</h2>
+      <h2>Écrire avec les os</h2>
       <p class="muted">Un os percé peut cacher un message. Tourne l’astragale, suis le fil et écris le mot indiqué dans la langue de la page.</p>
       <p class="muted">Base historique : Énée le Tacticien décrit un astragale à 24 trous, six par face, associé aux lettres grecques. Ici, les aides visuelles et les mots en français sont une adaptation pédagogique, non une reconstitution antique.</p>
       <div class="row" style="gap:8px;margin:8px 0 10px">
@@ -147,7 +152,7 @@
 
     <!-- Jeu 3 : Rouler les os -->
     <section class="game-card" id="osselets-l3-card">
-      <h2>🎲 Lancer les os — Vénus, Canis, Senio…</h2>
+      <h2>Lancer les os</h2>
       <p class="muted">Lance 4 astragales (faces {1,3,4,6}). Mode Jeu (score) ou Oracle (lecture symbolique).</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Lancer</button>
@@ -166,8 +171,8 @@
   </footer>
 
   <!-- Données -->
-  <script src="/portfolio-data.js?v=20260714_1"></script>
-  <script src="/portfolio.js?v=20260714_1" defer></script>
-  <script defer src="/portfolio-games.js"></script>
+  <script src="/portfolio-data.js?v=20261220_1"></script>
+  <script src="/portfolio.js?v=20261220_1" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_1"></script>
 </body>
 </html>

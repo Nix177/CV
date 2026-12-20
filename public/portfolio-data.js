@@ -5,28 +5,28 @@
   const lang = document.documentElement.lang;
   const notes = {
   "karaoke-studio": {
-    "en": "Audio support depends on your browser. Processing is local.",
-    "de": "Die Audioformate hängen vom Browser ab. Die Verarbeitung erfolgt lokal."
+    "en": "Processing stays in the browser. Share the exported HTML alongside the original audio file, keeping its name.",
+    "de": "Die Bearbeitung läuft im Browser. Gib den HTML-Player zusammen mit der unverändert benannten Audiodatei weiter."
   },
   "ia-news-ethique": {
-    "en": "External webhooks provide live results. Example items may appear when a source is offline.",
-    "de": "Live-Daten kommen von externen Webhooks. Bei einem Ausfall können Beispiele erscheinen."
+    "en": "The feed and lesson generator use external services. Fictional cases and local guides are clearly marked.",
+    "de": "Nachrichten und generierte Lektionen benötigen externe Dienste. Fiktive Fälle und lokale Leitfäden sind gekennzeichnet."
   },
   "documate": {
-    "en": "No linked repository for independent verification.",
-    "de": "Kein verlinktes Repository zur unabhängigen Prüfung."
+    "en": "This demo uses fictional examples with prewritten explanations. Use the samples without entering personal documents.",
+    "de": "Die Demo verwendet fiktive Beispiele mit vorbereiteten Erklärungen. Verwende die Beispiele ohne eigene Dokumente."
   },
   "petnames": {
-    "en": "The repository has no explicit licence. No code was copied into the index.",
-    "de": "Das Repository hat keine ausdrückliche Lizenz. Der Index enthält keinen Quellcode."
+    "en": "Shared links contain the selected options. Photos and favourites stay in your browser.",
+    "de": "Der Link enthält die gewählten Kriterien. Fotos und Favoriten bleiben im Browser."
   },
   "agora-multi": {
-    "en": "Designed for groups in a classroom, without a multiplayer server.",
-    "de": "Für Gruppen im Klassenzimmer, ohne Mehrspielerserver."
+    "en": "Class totals are entered manually. They cannot show how individual pupils voted. Generated dialogue needs an external service.",
+    "de": "Die Klasse trägt die Summen von Hand ein. Einzelne Stimmen bleiben anonym. Generierte Dialoge benötigen einen externen Dienst."
   },
   "agora-solo": {
-    "en": "The educational impact of this demo has yet to be assessed.",
-    "de": "Die Lernwirkung dieser Demo ist noch offen."
+    "en": "The main adventure saves progress in the browser. Action mode is experimental. Learning outcomes have yet to be evaluated.",
+    "de": "Das Hauptspiel speichert den Fortschritt im Browser. Der Action-Modus ist experimentell. Die Lernwirkung ist noch offen."
   },
   "robotarm": {
     "en": "No linked code repository.",
@@ -45,28 +45,28 @@
     "de": "Die Bilder zeigen ein Fertigungsbeispiel."
   },
   "vocal-walls": {
-    "en": "Deployment status is unconfirmed.",
-    "de": "Der Betriebsstatus ist unbestätigt."
+    "en": "Six tracks and private pins work on the website. Public posting, shared votes and live audio require the HTTPS backend.",
+    "de": "Sechs Hörbeispiele und private Marker funktionieren im Browser. Öffentliches Teilen, gemeinsame Abstimmungen und Live-Audio benötigen den HTTPS-Server."
   },
   "common-ground": {
-    "en": "The matching algorithm simulates a perfect match.",
-    "de": "Der Abgleich simuliert eine perfekte Übereinstimmung."
+    "en": "Sample tasks are ranked using your skills and available time slots. Your choices stay in this browser.",
+    "de": "Der Abgleich der Beispielaufgaben berücksichtigt Fähigkeiten und freie Zeitfenster. Die Auswahl bleibt im Browser."
   },
   "micro-mentor": {
-    "en": "The prototype uses sample data and a simulated balance.",
-    "de": "Der Prototyp nutzt Beispieldaten und einen simulierten Kontostand."
+    "en": "The calendar reminder is private. No invitation is sent. The demo includes sample posts and credits.",
+    "de": "Der Kalendereintrag ist privat. Es wird keine Einladung verschickt. Beiträge und Guthaben enthalten Beispieldaten."
   },
   "frustra": {
-    "en": "Reports and votes disappear when the server restarts.",
-    "de": "Meldungen und Stimmen gehen beim Neustart verloren."
+    "en": "Entries and votes survive a reload when session storage is available. Export the JSON file before closing this tab.",
+    "de": "Mit Sitzungsspeicher bleiben Eingaben und Stimmen beim Neuladen erhalten. Exportiere die JSON-Datei vor dem Schliessen des Tabs."
   },
   "slow-social": {
-    "en": "Local demo with simulated data when feeds are unavailable.",
-    "de": "Lokale Demo mit simulierten Daten bei fehlenden Feeds."
+    "en": "Notebook and favourites stay on this device. The sample feed accepts local posts from 18:00 UTC on Sundays.",
+    "de": "Notizen und Favoriten bleiben auf dem Gerät. Der Beispielfeed nimmt sonntags ab 18 Uhr UTC lokale Beiträge auf."
   },
   "un-algorithm": {
-    "en": "The classifier returns random results and uses sample data.",
-    "de": "Die Klassifikation liefert zufällige Ergebnisse und nutzt Beispieldaten."
+    "en": "The same settings reproduce the same ranking on sample articles. There is no live social feed or AI classifier.",
+    "de": "Die gleichen Einstellungen ergeben dieselbe Reihenfolge der Beispielartikel. Es gibt weder Live-Daten noch eine aktive KI-Klassifikation."
   }
 };
   function toPortfolioItem(project) {

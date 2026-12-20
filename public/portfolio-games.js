@@ -21,6 +21,7 @@
           "/osselets-dice5.js", "/osselets-level3.js"]
   };
   const [loading,retry] = ({en:["Loading…","Try again"],de:["Lädt…","Erneut versuchen"]})[document.documentElement.lang] || ["Chargement…","Réessayer"];
+  const [immersive,preparing]=({fr:['Jouer en plein écran','Chargement du jeu…'],en:['Play full screen','Loading game…'],de:['Im Vollbild spielen','Spiel wird geladen…']})[document.documentElement.lang.slice(0,2)]||['Plein écran','Chargement…'];
   let dispose;
   for (const [key, paths] of Object.entries(games)) {
     const button = document.getElementById("btn-start-" + key);
@@ -29,21 +30,34 @@
     const label = button.textContent;
     const bar=root.parentElement.querySelector(".nt-game-bar");
     const stop=bar?.querySelector(".nt-stop");
+    const full=document.createElement("button");
+    full.type="button";full.textContent=immersive;full.className="btn";
+    full.id="btn-play-wide-"+key;full.dataset.wide="true";button.after(full);
     if(stop) stop.onclick=()=>{
       window.ntView.leave();
       dispose?.();
       dispose=null;
       button.focus();
     };
-    button.onclick = async () => {
+    button.onclick=()=>launch(false);
+    full.onclick=()=>launch(true);
+    async function launch(wide) {
+      window.ntView?.leave();
       dispose?.();
       dispose = null;
-      const buttons = document.querySelectorAll('[id^="btn-start-"]');
+      const buttons = document.querySelectorAll('[id^="btn-start-"],[data-wide="true"]');
       buttons.forEach(b => b.disabled = true);
       button.textContent = loading;
+      if(wide && bar){
+        bar.hidden=false;stop.disabled=true;
+        root.textContent=preparing;
+        if(cover)cover.hidden=true;
+        bar.querySelector(".nt-view")?.click();
+      }
       try {
         for (const path of paths) await script(path);
         if (cover) cover.hidden = true;
+        root.replaceChildren();
         let cleanup;
         if (key === "l2") {
           const app = await window.OsseletsLevel2.mount(root);
@@ -59,7 +73,7 @@
           cleanup();
           root.replaceChildren();
           if (cover) cover.hidden = false;
-          button.disabled = false;
+          button.disabled = full.disabled = false;
 
         };
         if(bar) bar.hidden=false;
@@ -67,11 +81,15 @@
         root.parentElement.scrollIntoView({block:"nearest"});
         button.textContent = label;
       } catch (error) {
+        window.ntView?.leave();
+        if(bar)bar.hidden=true;
+        root.replaceChildren();
         if (cover) cover.hidden = false;
         button.textContent = retry;
         console.error("Game unavailable", error);
       } finally {
-        buttons.forEach(b => b.disabled = b === button && !!dispose);
+        if(stop)stop.disabled=false;
+        buttons.forEach(b => b.disabled = (b===button||b===full) && !!dispose);
       }
     };
   }

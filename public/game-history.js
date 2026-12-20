@@ -435,7 +435,7 @@
         explain: (lang==="fr"?"Louis XVI règne jusqu’en 1792 ; la monarchie est ensuite abolie.": lang==="de"?"Ludwig XVI regierte bis 1792; danach wurde die Monarchie abgeschafft.":"Louis XVI reigned until 1792; the monarchy was then abolished.")
       }
     ];
-    return { title, intro, facts, badges:[{label:t},{label:`Âge ${age}`} ] };
+    return { offline:true, title, intro, facts, badges:[{label:t},{label:`Âge ${age}`} ] };
   }
 
   // START
@@ -466,17 +466,19 @@
     e.preventDefault();
     const btn = form.querySelector("[data-busy]");
     if(btn.disabled) return;
-    btn.disabled=true;
+    const local=document.getElementById("local-history");
+    local.disabled=btn.disabled=true;
     try{
       const fd = new FormData(form);
       const age = +(fd.get("age") || 12);
       const topic = (fd.get("topic") || "Révolution française").trim();
       const lang = (fd.get("lang") || "fr");
       S.lang = lang;
-      const seed = await generateSeed(age, topic, lang);
+      const seed=e.submitter===local?fallbackSeed(age,"Révolution française",lang):await generateSeed(age,topic,lang);
+      statusEl.textContent=seed.offline?"Parcours local · Paris 1789 · sans IA":"Parcours généré";
       await startGame(seed);
     } finally {
-      btn.disabled=false;
+      local.disabled=btn.disabled=false;
     }
   });
 
