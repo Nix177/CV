@@ -46,3 +46,56 @@
 .bone-links{display:flex;flex-wrap:wrap;gap:4px 15px;align-items:center;margin:9px 0}
 .bone-links a{display:inline-flex;align-items:center;min-height:44px;color:#a4e4ff;text-underline-offset:4px}
 .bone-links a:first-child{font-weight:700;color:#a3ebd8}
+/* Entrées directes vers les jeux, dans leurs vraies proportions. */
+.game-shelf {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0 20px}
+.game-shelf nav {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+.game-shelf h2 {grid-column:1/-1;color:#a3ebd8;font:600 1rem/1.4 system-ui;margin:0}
+.game-shelf a {display:block;color:#f0f8ff;font-size:.91rem;line-height:1.35;text-decoration:none;min-width:0;font-weight:550;overflow-wrap:anywhere}
+.game-shelf img {display:block;width:100%;aspect-ratio:1.62;object-fit:cover;border-radius:9px;margin-bottom:7px;background:#0a1d2e;box-shadow:0 0 0 1px #fff2}
+.game-shelf nav:first-child a:nth-of-type(3) img{object-fit:contain;background:#102427}
+.game-shelf a:hover,.game-shelf a:focus-visible {color:#a3ebd8;text-decoration:underline;text-underline-offset:4px}
+.game-shelf a:hover img {box-shadow:0 0 0 2px #a3ebd8}
+.game-shelf a:focus-visible, .p-thumb:focus-visible, .p-gallery button:focus-visible{outline:3px solid #a3ebd8;outline-offset:3px}
+#portfolioGrid .p-card {align-items:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+#portfolioGrid .has-gallery{grid-template-rows:auto}
+#portfolioGrid .p-thumb {display:block;position:relative;width:100%;height:auto;aspect-ratio:8/5;background:#091525;cursor:zoom-in;padding:0;box-sizing:border-box;overflow:hidden;box-shadow:none}
+#portfolioGrid .p-card .p-thumb{height:auto}
+#portfolioGrid .p-thumb img {object-fit:contain}
+#portfolioGrid .p-thumb::after {content:"";position:absolute;bottom:8px;right:8px;width:32px;height:32px;border:1px solid #ffffff60;border-radius:50%;background:#071523dd url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M10 6v8M6 10h8'/%3E%3C/svg%3E") center / 18px no-repeat}
+#portfolioGrid .p-thumb:hover::after {background-color:#135e64}
+#portfolioGrid .p-gallery button {appearance:none;background:none;border:none;min-width:0;padding:0}
+#portfolioGrid .p-gallery-img {display:block;box-sizing:border-box;cursor:zoom-in}
+#imgModal {padding:0;border:1px solid #52738c;border-radius:14px;color:#eaf6ff;background:#0b2237;overflow:auto;max-width:95vw;max-height:96dvh}
+#imgModal::backdrop {background:#010a14e8}
+#imgModal .pf-head {cursor:auto;position:sticky;top:0;background:#0b2237}
+#imgModal .pf-head strong{overflow-wrap:anywhere}
+#imgModal img {display:block;max-width:min(94vw,1350px);max-height:calc(95dvh - 76px);margin:auto;border-radius:0;box-shadow:none}
+.game-card .game-cover{aspect-ratio:auto;object-fit:contain}
+.game-card .game-copy {min-width:0}
+.game-card .game-copy p{line-height:1.55;margin:8px 0 12px}
+@media(min-width:840px){
+  .game-card:has(.game-cover:not([hidden])){display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:20px}
+  .game-card:has(.game-cover:not([hidden])) .game-wrap{min-width:0;grid-row:1;grid-column:1}
+  #portfolioGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #portfolioGrid .has-gallery{grid-column:1/-1}
+}
+@media(max-width:839px){
+  .game-shelf{grid-template-columns:1fr;gap:16px}
+  #portfolioGrid{grid-template-columns:minmax(0,1fr)}
+  .game-shelf nav{gap:8px}
+}
+@media(max-width:450px){.game-shelf a{font-size:.81rem}.game-shelf img{aspect-ratio:1.46}.game-shelf nav:first-child img{object-fit:contain}}
+
+.game-shelf svg {margin-inline-start:4px;vertical-align:baseline;color:#a3ebd8}
+@media(max-width:440px){.game-shelf svg{display:none}}
+@media(max-width:355px){.game-shelf a{font-size:.76rem}html[lang=de] .game-shelf a{font-size:.72rem}}
+dialog[open] {overscroll-behavior:contain}
+
+.game-matches{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.game-matches a,.project-paths .lesson{display:inline-flex;align-items:center;gap:10px;color:#e7f6ff}
+.game-matches a{border:1px solid #52738c;padding:8px;border-radius:8px;flex:1 1 240px}
+.game-matches img,.project-paths .lesson img{display:block;width:80px;height:46px;object-fit:cover;border-radius:5px}
+@media(max-width:500px){
+  .project-paths .lesson img{width:52px;height:34px}
+  .project-paths .lesson{gap:6px}
+}

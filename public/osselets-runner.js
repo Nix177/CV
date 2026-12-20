@@ -16,12 +16,13 @@
     purify: "amulette-purify.png",
     ward: "amulette-ward.png"
   };
-  const START_SCREENSHOT_CANDIDATES = ["start-screenshot.webp", "start-screenshot.png", "start-screenshot.jpg"];
+  const ART = "/assets/games/osselets/art/";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const WORLD_W = 960;
   const WORLD_H = 540;
-  const ANIM_SPEED = 0.1;
-  const HERO_SCALE_X = 1.7;
-  const HERO_SCALE_Y = 1.5;
+
+  const HERO_SCALE_X = 2.28;
+  const HERO_SCALE_Y = 1.41;
   const HERO_FOOT_ADJ_PX = 12;
   const BEAR_SCALE = 1.5;
   const GROUND_Y = 440;
@@ -43,6 +44,9 @@
     });
   }
   async function loadImageSmart(file) {
+    if (/^(bear|amulette-|evil-eye)/.test(file)) {
+      try { return await loadImage(ART + file.replace(".png",".webp")); } catch {}
+    }
     for (const base of IMG_BASES) {
       try {
         return await loadImage(base + file);
@@ -165,18 +169,16 @@
         window.removeEventListener("keydown", firstInteract);
       };
     }, []);
-    const startShotRef = useRef(null);
+    const views = useRef({});
     useEffect(() => {
-      (async () => {
-        for (const name of START_SCREENSHOT_CANDIDATES) {
-          const im = await loadImageSmart(name);
-          if (im) {
-            startShotRef.current = im;
-            break;
-          }
-        }
-      })();
-    }, []);
+      let canceled = false;
+      const city = level === 1 ? "baie" : "oracle";
+      loadImage(ART + city + ".webp").then(im => {
+        if (!canceled) views.current[level] = im;
+      }).catch(() => {}); // the original panorama is the offline fallback
+      loadImageSmart("evil-eye.png").then(im => { if (!canceled) views.current.eye = im; });
+      return () => { canceled = true; };
+    }, [level]);
     const heroAnim = useRef(null);
     const heroState = useRef({ name: "idle", t: 0 });
     useEffect(() => {
@@ -327,8 +329,6 @@
           toggleMusic();
       }
       function up(e) {
-        if (inIntro || learnModal || summaryOpen)
-          return;
         if (e.key === "ArrowLeft")
           keys.current.left = false;
         if (e.key === "ArrowRight")
@@ -438,7 +438,7 @@
         if (reqRef.current)
           cancelAnimationFrame(reqRef.current);
       };
-    }, [paused, inIntro, modalBlocks, level]);
+    }, [paused, inIntro, modalBlocks, level, mobileMode, oneButton, edu]);
     function update(dt, dtSecs) {
       const p = player.current;
       if (active.current.name && performance.now() > active.current.until) {
@@ -490,7 +490,7 @@
       if (heroState.current.name !== nextName)
         heroState.current = { name: nextName, t: 0 };
       else
-        heroState.current.t += dt * ANIM_SPEED;
+        heroState.current.t += dtSecs;
       for (const pk of pickups.current) {
         if (pk.taken)
           continue;
@@ -535,7 +535,7 @@
           bear.current.vx += (desired - bear.current.vx) * 0.04;
           bear.current.x += bear.current.vx * dt * (60 / 60);
           if (bearAnim.current)
-            bearAnim.current.t += dt * ANIM_SPEED;
+            bearAnim.current.t += dtSecs;
           if (bear.current.x + bear.current.w > p.x) {
             p.x += 8;
             p.vx = Math.max(p.vx, 1);
@@ -606,20 +606,41 @@
     function rectOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
       return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
     }
-    function drawCover(ctx, img) {
-      const canvasRatio = WORLD_W / WORLD_H, imgRatio = img.naturalWidth / img.naturalHeight;
-      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
-      if (imgRatio > canvasRatio) {
-        sh = img.naturalHeight;
-        sw = sh * canvasRatio;
-        sx = (img.naturalWidth - sw) / 2;
+    function promenade(ctx, camX) {
+      const pano = views.current[level], day = level === 1;
+      ctx.save();
+      if (pano) {
+        const drift = reduce.matches ? 0 : Math.round(camX / (WORLD_LEN - WORLD_W) * 145);
+        ctx.drawImage(pano, -drift, -22, 1105, 622);
       } else {
-        sw = img.naturalWidth;
-        sh = sw / canvasRatio;
-        sy = (img.naturalHeight - sh) / 2;
+        ctx.fillStyle = "#d9e9f2"; ctx.fillRect(0,0,WORLD_W,WORLD_H);
+        drawMountains(ctx, camX * .18); drawOliveTrees(ctx, camX * .44);
       }
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, WORLD_W, WORLD_H);
+      const brick = (x,y,w,h,color) => {ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+      const left = -Math.round(camX) % 96;
+      brick(0,440,960,100,day?"#653f40":"#172641");
+      for(let x=left-96;x<960;x+=96) {
+        brick(x,440,94,16,day?"#e6b584":"#7d81a7");
+        brick(x,440,94,4,day?"#fff0bb":"#ebd494");
+        brick(x,453,94,3,day?"#ba7e5d":"#475678");
+        brick(x+12,446,12,2,day?"#fdd29e":"#979cbe");
+        brick(x+49,449,29,2,day?"#ce966d":"#626f95");
+        for (const yy of [462,500]){
+          const xx=x+(yy===462?48:0);
+          brick(xx,yy,92,34,day?"#a0604a":"#263b5a");
+          brick(xx,yy,92,3,day?"#bb7857":"#415779");
+          brick(xx+6,yy+8,25,3,day?"#8a5144":"#1f324b");
+        }
+      }
+      // Inlaid meander, staggered stone courses and perspective drift are independent of collisions.
+      brick(0,473,960,31,day?"#6a3934":"#101d37");
+      ctx.strokeStyle = day?"#e6b580":"#92a8ce";ctx.lineWidth=3;
+      for(let x=left-32;x<960;x+=32) {
+        ctx.beginPath();ctx.moveTo(x,498);ctx.lineTo(x+26,498);ctx.lineTo(x+26,484);
+        ctx.lineTo(x+13,484);ctx.lineTo(x+13,491);ctx.lineTo(x+19,491);
+        ctx.moveTo(x,498);ctx.lineTo(x,478);ctx.lineTo(x+32,478);ctx.stroke();
+      }
+      ctx.restore();
     }
     function render(ctx) {
       if (!ctx)
@@ -629,21 +650,10 @@
       const p = player.current;
       const camX = Math.max(0, Math.min(WORLD_LEN - WORLD_W, p.x - WORLD_W * 0.35));
       ctx.clearRect(0, 0, WORLD_W, WORLD_H);
-      const g = ctx.createLinearGradient(0, 0, 0, WORLD_H);
-      g.addColorStop(0, "#f8fafc");
-      g.addColorStop(1, "#e2e8f0");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-      drawMountains(ctx, camX * 0.2);
-      drawOliveTrees(ctx, camX * 0.5);
-      drawFrieze(ctx, camX * 0.8);
-      ctx.fillStyle = "#ede9fe";
-      ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
+      promenade(ctx,camX);
       ctx.save();
-      ctx.translate(-camX, 0);
-      for (let x = 300; x < WORLD_LEN; x += 420)
-        drawColumn(ctx, x, GROUND_Y);
-      ctx.fillStyle = "rgba(16,185,129,.18)";
+      ctx.translate(-Math.round(camX), 0);
+      ctx.fillStyle = "rgba(108,248,137,.8)";
       for (const mz of miasmas.current) {
         ctx.fillRect(mz.x, GROUND_Y - 12, mz.w, 12);
       }
@@ -673,42 +683,25 @@
         if (e.alive)
           drawEvilEye(ctx, e.x, e.y, oracleTimer.current > 0);
       }
+      ctx.fillStyle = "#17232c85";
+      ctx.beginPath();ctx.ellipse(p.x+p.w/2,GROUND_Y+2,24,4,0,0,Math.PI*2);ctx.fill();
       drawHero(ctx, p.x, p.y, p.w, p.h, p.facing, p.dirt, p.runPhase, wardTimer.current);
       ctx.fillStyle = "#94a3b8";
       ctx.fillRect(WORLD_LEN - 40, GROUND_Y - 120, 8, 120);
       ctx.restore();
       drawHUD(ctx);
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "14px ui-sans-serif, system-ui";
-      ctx.fillText(message, 16, 26);
-      if (edu && performance.now() < edu.until)
-        drawEduToast(ctx, edu.msg);
+      if (edu && performance.now() < edu.until) drawEduToast(ctx, edu.msg);
     }
     function renderIntro(ctx) {
-      ctx.clearRect(0, 0, WORLD_W, WORLD_H);
-      const shot = startShotRef.current;
-      if (shot)
-        drawCover(ctx, shot);
-      else {
-        const g = ctx.createLinearGradient(0, 0, 0, WORLD_H);
-        g.addColorStop(0, "#0b1021");
-        g.addColorStop(1, "#0b0f18");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-      }
-      const pad = 40, panelH = Math.min(360, WORLD_H - 2 * pad), panelY = Math.round((WORLD_H - panelH) / 2);
+      promenade(ctx,0);
+      drawHero(ctx,188,GROUND_Y-68,42,68,1,0,0,0);
+      drawAmulet(ctx,715,GROUND_Y-46,level===1?"Vitesse":"Oracle",level===1?amuletsRef.current.speed:null,level===1?"speed":"oracle");
       ctx.save();
-      ctx.globalAlpha = 0.92;
-      ctx.fillStyle = "#fff";
-      ctx.strokeStyle = "#e5e7eb";
-      ctx.lineWidth = 2;
-      ctx.fillRect(pad, panelY, WORLD_W - 2 * pad, panelH);
-      ctx.strokeRect(pad, panelY, WORLD_W - 2 * pad, panelH);
+      ctx.fillStyle = "#0c1e37de";
+      ctx.beginPath();ctx.roundRect(254,36,452,66,16);ctx.fill();
+      ctx.fillStyle = "#fff2c6";
+      centerText(ctx,level===1?"1   ·   La baie des amulettes":"2   ·   Le temple de l’oracle",70,29);
       ctx.restore();
-      ctx.fillStyle = "#0f172a";
-      const title = level === 1 ? "LVL 1 \u2014 Vitesse, Purification, Bouclier" : "LVL 2 \u2014 Oracle (voir l\u2019invisible)";
-      centerText(ctx, title, panelY + 56, 22);
-      centerText(ctx, "\u2192 Start pour jouer", panelY + panelH - 36, 14);
     }
     function centerText(ctx, txt, y, size = 22) {
       ctx.font = `${size}px ui-sans-serif, system-ui`;
@@ -718,25 +711,12 @@
       ctx.textAlign = "start";
       ctx.textBaseline = "alphabetic";
     }
-    function drawColumn(ctx, baseX, groundY) {
-      ctx.save();
-      ctx.translate(baseX, 0);
-      ctx.fillStyle = "#e5e7eb";
-      ctx.fillRect(-12, groundY - 140, 24, 140);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.fillRect(-18, groundY - 140, 36, 10);
-      ctx.fillRect(-18, groundY - 10, 36, 10);
-      ctx.restore();
-    }
     function drawAmulet(ctx, x, y, label, png, type) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.strokeStyle = "#6b7280";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-18, -12);
-      ctx.quadraticCurveTo(0, -24 - 6 * Math.sin(performance.now() * 2e-3), 18, -12);
-      ctx.stroke();
+      const shine=ctx.createRadialGradient(0,0,9,0,0,40);
+      shine.addColorStop(0,"#ffef86fa"); shine.addColorStop(1,"#ffd54700");
+      ctx.fillStyle=shine;ctx.fillRect(-40,-40,80,80);
       if (png) {
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(png, -32, -32, 64, 64);
@@ -753,25 +733,27 @@
         ctx.fillText(type === "oracle" ? "O" : "", 0, 4);
       }
       ctx.fillStyle = "#0f172a";
-      ctx.font = "12px ui-sans-serif, system-ui";
+      ctx.fillRect(-43,26,86,23);
+      ctx.fillStyle="#fff7d6";
+      ctx.font = "bold 15px system-ui";
       ctx.textAlign = "center";
-      ctx.fillText(label, 0, 30);
+      ctx.fillText(label, 0, 43);
       ctx.restore();
     }
     function drawBear(ctx, x, y) {
       const ba = bearAnim.current;
       const W0 = 64, H0 = 60;
-      const Wd = Math.round(W0 * BEAR_SCALE), Hd = Math.round(H0 * BEAR_SCALE);
+      const Wd = 144, Hd = 76;
       ctx.save();
-      ctx.translate(x, y + H0);
+      ctx.translate(x + W0 - Wd, y + H0);
       if (ba && ba.frames && ba.frames.length) {
-        const fps = 10 * ANIM_SPEED;
+        const fps = 10;
         let idx = Math.floor((ba.t || 0) * fps) % ba.frames.length;
         if (!isFinite(idx) || idx < 0)
           idx = 0;
         const im = ba.frames[idx];
         ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 0, -Hd, Wd, Hd);
+        ctx.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight - 3, 0, -Hd, Wd, Hd);
       } else {
         ctx.fillStyle = "#78350f";
         ctx.fillRect(0, -Hd + 20 * BEAR_SCALE, Wd, Hd - 24 * BEAR_SCALE);
@@ -792,6 +774,12 @@
         ctx.beginPath();
         ctx.ellipse(0, 0, 16, 11, 0, 0, Math.PI * 2);
         ctx.stroke();
+      }
+      if (views.current.eye) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(views.current.eye, -23, -23, 46, 46);
+        ctx.restore();
+        return;
       }
       ctx.fillStyle = "#1d4ed8";
       ctx.beginPath();
@@ -826,7 +814,7 @@
       const clip = anim && anim.clips ? anim.clips[heroState.current.name] : null;
       if (clip && clip.frames && clip.frames.length) {
         const count = clip.frames.length;
-        let fps = Number(clip.fps) || 10;
+        let fps = ({idle: 3, run: 11, jump: 14})[heroState.current.name] || clip.fps;
         let tt = Number(heroState.current.t) || 0;
         let idx = Math.floor(tt * fps);
         if (!isFinite(idx) || idx < 0)
@@ -837,7 +825,10 @@
           ctx.scale(-1, 1);
         }
         const ox = anim && anim.origin ? anim.origin[0] : 0.5, oy = anim && anim.origin ? anim.origin[1] : 1;
-        const dx = -ox * dw, dy = -oy * dh + HERO_FOOT_ADJ_PX;
+        // The PNGs already contain vertical motion. Anchor the foot to the simulated arc once.
+        const foot = {idle:[59,59,59,59],run:[55,54,55,55,54,55],jump:[63,55,41,38,48,63,64,64]};
+        const bottom = foot[heroState.current.name]?.[idx] || 59;
+        const dx = -Math.round(ox * dw), dy = -Math.round(oy * dh * bottom / 64);
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(fr.image, fr.sx | 0, fr.sy | 0, fr.sw || fr.image.naturalWidth, fr.sh || fr.image.naturalHeight, dx, dy, dw, dh);
       } else {
@@ -927,32 +918,16 @@
       }
       ctx.restore();
     }
-    function drawFrieze(ctx, off) {
-      ctx.save();
-      ctx.translate(-off, 0);
-      for (let x = 0; x < WORLD_W + WORLD_LEN; x += 180) {
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(x, GROUND_Y - 10);
-        for (let i = 0; i < 6; i++) {
-          const sx = x + i * 24;
-          ctx.lineTo(sx + 12, GROUND_Y - 18);
-          ctx.lineTo(sx + 24, GROUND_Y - 10);
-        }
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
     function drawHUD(ctx) {
       ctx.save();
-      ctx.globalAlpha = 0.95;
-      ctx.fillStyle = "#fff";
-      ctx.strokeStyle = "#e5e7eb";
-      ctx.lineWidth = 2;
-      const barW = level === 1 ? 200 : 260;
-      ctx.fillRect(12, 56, barW, 62);
-      ctx.strokeRect(12, 56, barW, 62);
+      ctx.fillStyle="#081c33db";ctx.beginPath();ctx.roundRect(14,14,225,68,13);ctx.fill();
+      const barW = 225;
+      const xProgress = Math.min(1,player.current.x/(WORLD_LEN-80));
+      ctx.fillStyle="#0c223ce0";ctx.beginPath();ctx.roundRect(685,16,259,42,14);ctx.fill();
+      ctx.fillStyle="#fff0bd";ctx.font="bold 17px system-ui";ctx.textAlign="left";
+      ctx.fillText("Niv. "+level,699,43);
+      ctx.fillStyle="#475f71";ctx.fillRect(765,34,162,7);ctx.fillStyle="#ffcc61";
+      ctx.fillRect(765,34,Math.round(xProgress*162),7);
       const slots = level === 1 ? [
         { key: "speed", label: "Vit.", png: amuletsRef.current.speed, owned: inv.current.speed },
         { key: "purify", label: "Purif.", png: amuletsRef.current.purify, owned: inv.current.purify },
@@ -963,14 +938,14 @@
         { key: "ward", label: "Boucl.", png: amuletsRef.current.ward, owned: inv.current.ward }
       ];
       for (let i = 0; i < slots.length; i++) {
-        const x = 20 + i * 64;
+        const x = 20 + i * 71;
         ctx.strokeStyle = "#cbd5e1";
-        ctx.strokeRect(x, 64, 56, 48);
-        drawAmuletMini(ctx, x + 28, 88, slots[i].png, slots[i].key, slots[i].owned);
-        ctx.fillStyle = "#334155";
-        ctx.font = "10px ui-sans-serif, system-ui";
+        
+        drawAmuletMini(ctx, x + 34, 39, slots[i].png, slots[i].key, slots[i].owned);
+        ctx.fillStyle = "#fff4d2";
+        ctx.font = "bold 15px system-ui";
         ctx.textAlign = "center";
-        ctx.fillText(slots[i].label, x + 28, 116);
+        ctx.fillText(slots[i].label, x + 34, 72);
       }
       ctx.fillStyle = "#0f172a";
       ctx.font = "10px ui-sans-serif, system-ui";
@@ -981,22 +956,10 @@
       if (oracleTimer.current > 0)
         info = `Oracle ${oracleTimer.current.toFixed(1)}s`;
       if (info) {
-        ctx.fillText(info, 12 + barW + 12, 84);
+        ctx.fillStyle="#0c223ce0";ctx.fillRect(249,28,155,36);
+        ctx.fillStyle="#fff2ce";ctx.font="bold 16px system-ui";ctx.fillText(info,258,51);
       }
-      ctx.fillStyle = musicOn ? "#16a34a" : "#ef4444";
-      ctx.beginPath();
-      ctx.arc(12 + barW + 12, 110, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#0f172a";
-      ctx.fillText("Musique (M)", 12 + barW + 26, 114);
       ctx.restore();
-      if (summaryOpen) {
-        const W = WORLD_W, H = WORLD_H;
-        ctx.save();
-        ctx.fillStyle = "rgba(255,255,255,.95)";
-        ctx.fillRect(0, 0, W, H);
-        ctx.restore();
-      }
     }
     function drawAmuletMini(ctx, cx, cy, png, type, owned) {
       ctx.save();
@@ -1164,7 +1127,7 @@
     }, /* @__PURE__ */ React.createElement("button", {
       onClick: () => {
         setSummaryOpen(false);
-        softResetForLevel();
+        softResetForLevel(); setupPickups(); setPaused(false);
       },
       style: btnDark()
     }, "Recommencer le niveau"), level === 1 ? /* @__PURE__ */ React.createElement("button", {
@@ -1200,7 +1163,7 @@
       style: { position: "absolute", inset: 0, pointerEvents: "auto", touchAction:"none" }
     })), /* @__PURE__ */ React.createElement("audio", {
       ref: musicEl,
-      preload: "auto",
+      preload: "none",
       src: AUDIO_BASE + AUDIO.music
     }), /* @__PURE__ */ React.createElement("audio", {
       ref: sfxJumpEl,

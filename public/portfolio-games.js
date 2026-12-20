@@ -15,10 +15,10 @@
 
   const react = ["/vendor/react.production.min.js", "/vendor/react-dom.production.min.js"];
   const games = {
-    runner: [...react, "/osselets-runner.js"],
+    runner: [...react, "/osselets-runner.js?v=art4"],
     l2: ["/osselets-level2.js"],
     l3: [...react, "/prototypes/vendor/three-0.147.0.min.js", "/prototypes/vendor/GLTFLoader-0.147.0.js",
-          "/osselets-dice5.js", "/osselets-level3.js"]
+          "/osselets-dice5.js?v=art4", "/osselets-level3.js"]
   };
   const [loading,retry] = ({en:["Loading…","Try again"],de:["Lädt…","Erneut versuchen"]})[document.documentElement.lang] || ["Chargement…","Réessayer"];
   const [immersive,preparing]=({fr:['Jouer en plein écran','Chargement du jeu…'],en:['Play full screen','Loading game…'],de:['Im Vollbild spielen','Spiel wird geladen…']})[document.documentElement.lang.slice(0,2)]||['Plein écran','Chargement…'];

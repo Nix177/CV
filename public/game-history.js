@@ -21,7 +21,7 @@
     gates: [],   // {x,y,w,h, idx, open}
     coins: [],   // {x,y,r,got}
     plats: [],   // {x,y,w,h}
-    bgHue: 210,
+    paris:true,
     score: 0,
     gatesOpen: 0,
     lives: 3,
@@ -129,91 +129,104 @@
   }
 
   // RENDER helpers
+  const banks = new Image();
+  banks.src="/assets/games/paris-1789.webp";
+  const lessMotion = matchMedia("(prefers-reduced-motion:reduce)");
+  const block=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)};
   function drawParallax(camx){
-    const grd = ctx.createLinearGradient(0,0,0,C.H);
-    grd.addColorStop(0, `hsl(${S.bgHue}, 50%, 12%)`);
-    grd.addColorStop(1, `hsl(${S.bgHue}, 35%, 6%)`);
-    ctx.fillStyle = grd;
-    ctx.fillRect(0,0,C.W,C.H);
-
-    // distant silhouettes
-    ctx.save();
-    ctx.translate(-camx*0.2, 0);
-    ctx.fillStyle = "rgba(255,255,255,.06)";
-    for (let i=0;i<12;i++){
-      const x = i*300 + 80;
-      ctx.fillRect(x, 520, 160, 140);
-      ctx.fillRect(x+120, 560, 80, 100);
+    if (S.paris && banks.naturalWidth) {
+      const width=Math.ceil(C.H*banks.naturalWidth/banks.naturalHeight);
+      ctx.drawImage(banks,-Math.round(camx*(lessMotion.matches?0:.21)),0,width,C.H);
+    } else {
+      // A neutral stage also works with topics unrelated to Paris.
+      const sky=ctx.createLinearGradient(0,0,0,680);
+      sky.addColorStop(0,"#162447");sky.addColorStop(.62,"#673f68");sky.addColorStop(1,"#f09b68");
+      block(sky,0,0,C.W,C.H);
+      for (let i=0;i<56;i++) block("#ffeac9", (i*367)%1279, (i*173)%355, 3, 3);
+      ctx.fillStyle="#ffcd90";ctx.beginPath();ctx.arc(977,249,71,0,2*Math.PI);ctx.fill();
+      for(let layer=0;layer<3;layer++){
+        const step=4+layer*2, shift=lessMotion.matches?0:camx*.13*(layer+1);
+        for(let x=0;x<C.W;x+=step){
+          const t=x+shift, y=392+layer*76+Math.sin(t/97+layer)*48+Math.sin(t/36)*11+Math.sin(t/283)*41;
+          block(["#654063","#3d3554","#1f2842"][layer],x,y,step,C.H-y+1);
+        }
+      }
     }
-    ctx.restore();
-
-    // middle layer
-    ctx.save();
-    ctx.translate(-camx*0.5, 0);
-    ctx.fillStyle = "rgba(255,255,255,.08)";
-    for (let i=0;i<10;i++){
-      ctx.fillRect(i*260+40, 580, 220, 80);
+    // Quayside rail and lamps, behind the playable stone path.
+    const ink="#192439",light="#d7a771";
+    block(ink,0,608,C.W,5);block(light,0,607,C.W,2);
+    for(let i=0;i<32;i++){
+      const x=Math.round(i*76-(lessMotion.matches?0:camx*.74));
+      block(ink,x,604,6,56);block(light,x,604,2,54);
+      if(i%6===0){
+        block(ink,x-1,509,8,152);block(ink,x-10,642,26,18);
+        block(ink,x-13,487,32,36);block("#ffc364",x-9,491,24,24);
+        block("#fff2b4",x-6,492,16,18);block(ink,x-17,484,40,5);
+        block(ink,x-10,477,26,7);block(ink,x-3,469,11,8);
+      }
     }
+  }
+
+  function drawPlatform(p,camx){
+    const x=Math.round(p.x-camx), y=p.y;
+    block("#1b1f32",x,y,p.w,p.h);
+    for(let row=0;row<p.h-5;row+=19){
+      for(let k=-1;k<p.w/44;k++){
+        const start=k*44+(row%2)*21;
+        const left=Math.max(0,start),right=Math.min(p.w,start+42);
+        if(right<=left)continue;
+        block(row===0?"#b77a55":"#614c50",x+left,y+3+row,right-left,Math.min(15,p.h-row-5));
+        block(row===0?"#f4c384":"#987363",x+left,y+3+row,right-left,5);
+      }
+    }
+    block("#ffe5ac",x,y,p.w,3);
+  }
+
+  function drawGate(g,camx){
+    const x=Math.round(g.x-camx)-8,y=g.y,ink="#172338",trim=g.open?"#73ffe5":"#ffbc63";
+    block(ink,x,y,54,g.h);
+    block(g.open?"#216763":"#843e32",x+6,y+6,42,g.h-6);
+    for(const u of [3,46]){block(trim,x+u,y+6,5,g.h-6);block(ink,x+u-3,y+g.h-12,11,12)}
+    for(let k=0;k<3;k++)block(ink,x-4+7*k,y-8-7*k,62-k*14,8);
+    block(trim,x-2,y-5,58,5);
+    block(ink,x+10,y+14,34,36);
+    ctx.save();ctx.font="bold 26px system-ui";ctx.fillStyle=trim;ctx.textAlign="center";
+    ctx.fillText(String(g.idx+1),x+27,y+42);
+    if(g.open) {
+      ctx.strokeStyle=trim;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x+15,y+79);ctx.lineTo(x+24,y+89);ctx.lineTo(x+40,y+66);ctx.stroke();
+    }else {block(trim,x+25,y+62,5,41);block("#ffe8a3",x+37,y+83,6,6)}
     ctx.restore();
   }
-
-  function drawPlatform(p, camx){
-    ctx.fillStyle = "rgba(255,255,255,.12)";
-    ctx.fillRect(Math.floor(p.x - camx), p.y, p.w, p.h);
+  function drawCoin(c,camx){
+    if(c.got)return;
+    const x=Math.round(c.x-camx),y=c.y;
+    for(const [r,tint] of [[14,"#61381c"],[12,"#ffdb59"],[9,"#bd671d"],[7,"#ffbd36"]]){
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=tint;ctx.fill();
+    }
+    block("#fff3a5",x-5,y-7,4,6);block("#ffe987",x-2,y-4,4,9);
   }
-
-  function drawGate(g, camx){
-    const x = Math.floor(g.x - camx), y = g.y;
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.fillStyle = g.open ? "rgba(140,240,167,.9)" : "rgba(255,180,120,.9)";
-    // pilier
-    ctx.fillRect(0, 0, g.w, g.h);
-    // symbole
-    ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.fillRect(6, 8, g.w-12, 22);
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 14px system-ui";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("?", g.w/2, 19);
-    ctx.restore();
-  }
-
-  function drawCoin(c, camx){
-    if (c.got) return;
-    const x = Math.floor(c.x - camx), y = c.y;
-    ctx.save();
-    ctx.translate(x,y);
-    ctx.fillStyle = "#ffd12b";
-    ctx.beginPath();
-    ctx.arc(0,0,c.r,0,Math.PI*2);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(0,0,0,.25)";
-    ctx.stroke();
-    ctx.restore();
-  }
-
+  // Courier. Foot position follows distance travelled so pausing freezes the stride.
+  let facing=1;
   function drawPlayer(camx){
-    const x = Math.floor(player.x - camx), y = player.y;
-    ctx.save();
-    ctx.translate(x,y);
-    // ombre
-    ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.fillRect(-6, player.h-2, player.w+12, 6);
-    // corps
-    ctx.fillStyle = "hsl(200,90%,60%)";
-    ctx.fillRect(0,0,player.w,player.h);
-    // yeux
-    ctx.fillStyle = "#001928";
-    ctx.fillRect(8,12,6,6);
-    ctx.fillRect(player.w-14,12,6,6);
+    if(Math.abs(player.vx)>.25)facing=Math.sign(player.vx);
+    const stride=player.onGround?Math.abs(player.vx)>.5?Math.round(2*Math.sin(player.x/11)):0:2;
+    const ink="#131f35",blue="#215289",trim="#4a9cc6",skin="#ffc48a",scarf="#dd492e";
+    ctx.save();ctx.translate(Math.round(player.x-camx+18),Math.round(player.y));ctx.scale(facing*3,3);
+    if(player.onGround)block("#151b2eaa",-7,17,14,2);
+    for(const side of [-1,1]){
+      const x=side*(2+stride)-1;
+      block(ink,x,12,3,5);block("#e8d5a6",x+1,13,1,3);block(ink,x,16,4,2);
+    }
+    block(ink,-5,6,9,8);block(blue,-4,7,7,6);block(trim,1,8,2,5);
+    block(ink,-6,8,3,5);block("#ae632c",-6,9,3,3);
+    block(ink,-2,8,3,5);block(blue,-2,9,2,3);block(skin,-1,12,2,1);
+    block(ink,-4,1,8,6);block(skin,-2,3,6,3);block(skin,4,5,1,1);block(ink,2,4,1,1);
+    block(scarf,-4,6,8,2);block(scarf,-7,7,4,1);block("#ff7c4c",-4,6,7,1);
+    block(ink,-5,0,7,2);block(ink,-6,1,11,2);block("#f9b446",-5,2,9,1);
+    block("#f4f3ca",-3,1,2,2);block(scarf,-4,1,1,2);
     ctx.restore();
   }
-
   // PHYSICS & COLLISIONS
-  function aabb(a,b){
-    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-  }
 
   function stepPhysics(){
     // input
@@ -273,9 +286,8 @@
     // gates
     for (const g of S.gates){
       if (g.open) continue;
-      const boxP = { x:player.x, y:player.y, w:player.w, h:player.h };
-      const boxG = { x:g.x-10, y:g.y, w:g.w+20, h:g.h };
-      if (aabb(boxP, boxG)){
+      // The quiz must also open when the player jumps over the arch.
+      if (player.x+player.w >= g.x-10 && player.x < g.x+g.w+10){
         // Freeze & ask
         askQuestion(g);
         break;
@@ -443,7 +455,7 @@
     S.title = seed.title || "—";
     S.intro = seed.intro || "";
     S.facts = seed.facts || [];
-    S.bgHue = 205 + Math.floor(Math.random()*50);
+    S.paris=!!seed.offline; facing=1;
     // badges
     badges.innerHTML = (seed.badges||[]).map(b=>`<span class="gh-badge">🏷️ ${escapeHTML(b.label||"")}</span>`).join("");
     introEl.textContent = seed.intro || "";
@@ -460,6 +472,16 @@
     canvas.focus({preventScroll:true});
     canvas.parentElement.scrollIntoView({block:"nearest"});
   }
+
+  // Show the local course before the first game, with no API call or playback.
+  function preview(){
+    if(S.playing)return;
+    resetWorld();player.y=660-player.h;player.onGround=true;
+    drawParallax(0);S.plats.forEach(p=>drawPlatform(p,0));S.coins.forEach(c=>drawCoin(c,0));
+    S.gates.forEach(g=>drawGate(g,0));drawPlayer(0);
+    hudTitle.textContent="Paris 1789";
+  }
+  banks.addEventListener("load",preview,{once:true});preview();
 
   // FORM submit
   form.addEventListener("submit", async (e)=>{

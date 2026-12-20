@@ -34,7 +34,7 @@
     @media (max-width: 840px){ .gh-toolbar{ grid-template-columns:1fr; } }
   </style>
 
-  <script defer src="/game-history.js"></script>
+  <script defer src="/game-history.js?v=art4"></script>
   <link rel="stylesheet" href="/style.css">
 
 <link rel="canonical" href="https://www.nicolastuor.ch/game-history">
@@ -50,6 +50,13 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
+<style>
+.gh-canvas-box .gh-hud {display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 20px)}
+.gh-canvas-box .gh-hud .pill{background:#112136e8;color:#fff;font-size:clamp(12px,1.35vw,16px);padding:5px 9px}
+.gh-overlay.show .gh-dialog{background:#0c2136;overflow:auto;max-height:94%;max-width:100%;box-sizing:border-box}
+.gh-toolbar button{min-height:44px}
+@media(max-width:560px){.gh-canvas-box .gh-hud .pill{font-size:11px;padding:3px 6px}#hud_title{display:none}}
+</style>
 </head>
 <body>
 <nav id="nt-global-nav" aria-label="Navigation">
@@ -62,8 +69,8 @@
 </nav>
 
 <main id="main" class="container section gh-wrap">
-  <h1 class="title">Histoire Aventure — <span class="muted">Plateformer IA</span></h1>
-  <p class="lead">Configurez la partie (âge et thématique). L’IA génère le contexte et les questions. Votre personnage doit franchir les portes en répondant correctement.</p>
+  <h1 class="title">Histoire Aventure</h1>
+  <p class="lead">Traverse Paris en 1789 ou crée un parcours sur un autre thème. Ramasse les pièces et réponds aux trois questions pour ouvrir les portes.</p>
 
   <!-- Barre de configuration -->
   <section class="gh-card pad">
@@ -121,10 +128,10 @@
   <!-- Intro générée -->
   <section class="gh-card pad">
     <div class="gh-flex">
-      <strong>Contexte:</strong>
+      <strong>Contexte</strong>
       <span id="gh_badges" class="row gap"></span>
     </div>
-    <p id="gh_intro" class="gh-note">Configurez puis cliquez sur « Générer & Jouer » pour créer la session.</p>
+    <p id="gh_intro" class="gh-note">Avance avec les flèches. Saute avec la flèche du haut ou la barre d’espace. Sur écran tactile, utilise les boutons sous le jeu.</p>
   </section>
 
   <section class="gh-card pad">

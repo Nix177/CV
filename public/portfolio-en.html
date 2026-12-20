@@ -53,7 +53,7 @@
 <meta property="og:title" content="Portfolio — Nicolas Tuor">
 <meta property="og:description" content="Nicolas Tuor’s projects in education, AI, music and games.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/games/osselets/art/course.webp">
 <meta property="og:url" content="https://www.nicolastuor.ch/portfolio-en">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/navigation.css">
@@ -65,7 +65,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
-  <link rel="stylesheet" href="/project-paths.css">
+  <link rel="stylesheet" href="/project-paths.css?v=art4">
 </head>
 
 <body>
@@ -80,8 +80,20 @@
 
   <main id="main" class="wrap">
     <div class="pf-intro"><h1>Projects, games and tools</h1></div>
+    <div class="game-shelf">
+      <nav aria-label="Knucklebones"><h2>Knucklebones</h2>
+        <a href="#osselets-runner-card"><img src="/assets/games/osselets/art/course.webp" alt="" decoding="async"><span>Amulet run</span></a>
+        <a href="#osselets-l2-card"><img src="/assets/games/osselets/art/alphabet.webp" alt="" decoding="async"><span>Write with the bones</span></a>
+        <a href="#osselets-l3-card"><img src="/assets/games/osselets/art/tali.webp" alt="" decoding="async"><span>Roll the bones</span></a>
+      </nav>
+      <nav aria-label="Philosophy and dilemmas"><h2>Philosophy and dilemmas</h2>
+        <a href="https://nix177.github.io/agora-numerique/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/shogun.webp" alt="" decoding="async"><span>Class debate<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/agora-solo.webp" alt="" decoding="async"><span>The Observatory<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/action_rpg_mode/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/action.webp" alt="" decoding="async"><span>Action RPG<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+      </nav>
+    </div>
     <nav class="project-paths" aria-label="Try on this site">
-      <div><strong>Play</strong><a href="/game-history">History</a><a href="/game-language">Languages</a><a href="#osselets-runner-card">Amulet run</a><a href="#osselets-l2-card">Write with the bones</a><a href="#osselets-l3-card">Roll the bones</a></div>
+      <div><strong>Play</strong><a class="lesson" href="/game-history"><img src="/assets/portfolio/previews/histoire.webp" alt="" decoding="async">History</a><a class="lesson" href="/game-language"><img src="/assets/portfolio/previews/langues.webp" alt="" decoding="async">Languages</a></div>
       <div><strong>Explore</strong><a href="/lab">AI Lab</a><a href="/fun-facts-en">Common myths</a><a href="/tech-news-en">Digital news</a><a href="/chatbot-en">Text assistant</a><a href="/voice-assistant?lang=en">Voice assistant</a></div>
     </nav>
     <section id="sites">
@@ -104,21 +116,23 @@
     </div>
 
     <section class="game-card" id="osselets-runner-card">
+      <div class="game-copy">
       <h2>Amulet run</h2>
-      <p class="muted">Experimental learning games about knucklebones. Pick a game and use full screen to hide the rest of the page.</p>
+      <p class="muted">Jump over obstacles and choose an amulet to escape the bear. At night the Oracle reveals hidden traps.</p>
       <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/en/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/acteurs/enseignants.html" target="_blank" rel="noopener">Schools</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/acteurs/musees.html" target="_blank" rel="noopener">Museums</a><a href="https://histoire-d-os.github.io/Histoire-d-os/en/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Online resources</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Start</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-runner">
         <img loading="lazy" class="game-cover" id="cover-runner"
-             src="/assets/games/osselets/audio/img/start-screenshot.webp"
-             alt="Preview — Runner 2D" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/course.webp" alt="A runner and an amulet on the coastal road."/>
         <div role="group" class="game-root" id="root-runner" tabindex="0" aria-label="Runner 2D game"></div>
       </div>
     </section>
 
     <section class="game-card" id="osselets-l2-card">
+      <div class="game-copy">
       <h2>Write with the bones</h2>
       <p class="muted">A pierced bone can hide a message. Rotate the astragalus, follow the thread, and write the displayed word in the page language.</p>
       <p class="muted">Historical basis: Aeneas Tacticus describes a 24-hole astragalus, six holes per face, linked to Greek letters. Here, visual aids and English words are an educational adaptation, not an ancient reconstruction.</p>
@@ -131,24 +145,25 @@
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l2" class="btn">Start</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l2">
         <img loading="lazy" class="game-cover" id="cover-l2"
-             src="/assets/games/osselets/audio/img/start_screenshot_2.webp"
-             alt="Preview — Write with the bones" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/alphabet.webp" alt="Six letters on one face of a 3D knucklebone."/>
         <div role="group" class="game-root" id="root-l2" tabindex="0" aria-label="Write with the bones game"></div>
       </div>
     </section>
 
     <section class="game-card" id="osselets-l3-card">
+      <div class="game-copy">
       <h2>Roll the bones</h2>
-      <p class="muted">Throw 4 astragali (faces {1,3,4,6}). Game mode (score) or Oracle (symbolic reading).</p>
+      <p class="muted">Roll four knucklebones. Each face scores 1, 3, 4 or 6 points. Look at how the bones land and check your total.</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Start</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l3">
         <img loading="lazy" class="game-cover" id="cover-l3"
-             src="/assets/games/osselets/audio/img/start_screenshot_3.webp"
-             alt="Preview — Roll the bones" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/tali.webp" alt="Four knucklebones on the throwing board."/>
         <div role="group" class="game-root" id="root-l3" tabindex="0" aria-label="Roll the bones game"></div>
       </div>
     </section>
@@ -159,8 +174,8 @@
     © Nicolas Tuor — Portfolio
   </footer>
 
-  <script src="/portfolio-data.js?v=20261220_1"></script>
-  <script src="/portfolio.js?v=20261220_1" defer></script>
-  <script defer src="/portfolio-games.js?v=20261220_1"></script>
+  <script src="/portfolio-data.js?v=20261220_art4"></script>
+  <script src="/portfolio.js?v=20261220_art4" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_art4"></script>
 </body>
 </html>

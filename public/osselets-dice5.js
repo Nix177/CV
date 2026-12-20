@@ -1,17 +1,14 @@
 // /public/osselets-dice5.js
 // --- MODIFICATION : CSS RESPONSIVE POUR LA MODALE RÈGLES ---
 
-const MODEL_PATH = "/assets/games/osselets/level3/3d/astragalus_faces.glb";
+const MODEL_PATH = "/assets/games/osselets/level3/3d/astragalus_faces.glb?v=faces4";
 const CFG_PATH   = "/assets/games/osselets/level3/3d/values.json";
 
-// URL image (laisser null pour le marbre procédural)
-const BOARD_TEXTURE_URL = null;
 
-const ZOOM_LEVEL = 5.5;
 const WALL_HEIGHT = 10.0;
 
 (() => {
-  const log = (...a) => console.log("[L3]", ...a);
+
   const err = (...a) => console.error("[L3]", ...a);
 
   // --- CHARGEMENT DES LIBRAIRIES ---
@@ -32,7 +29,7 @@ const WALL_HEIGHT = 10.0;
   const GRAVITY_Y   = -18.0;
   const RESTITUTION = 0.30;
   const FRICTION    = 0.4;
-  const TARGET_SIZE = 1.5;
+  const TARGET_SIZE = 2.15;
 
   const THROW_POS = { x0:-4.0, z0:-1.5, y: 5.0 };
   const IMPULSE_V = { x: 8.0, y: 1.0, z: 3.0 };
@@ -47,11 +44,37 @@ const WALL_HEIGHT = 10.0;
   const fetchJSON = (u)=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
 
   function createAntiqueTexture() {
-    const cvs = document.createElement('canvas'); cvs.width = 512; cvs.height = 512; const ctx = cvs.getContext('2d');
-    ctx.fillStyle = "#eaddcf"; ctx.fillRect(0,0,512,512);
-    for(let i=0; i<5000; i++){ ctx.fillStyle = Math.random()>0.5 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.1)"; ctx.fillRect(Math.random()*512, Math.random()*512, 2, 2); }
-    ctx.strokeStyle = "#8c5e3c"; ctx.lineWidth = 8; ctx.strokeRect(20, 20, 472, 472); ctx.strokeRect(40, 40, 432, 432);
-    return cvs.toDataURL();
+    const canvas = document.createElement("canvas");
+    canvas.width=1680; canvas.height=1040;
+    const c=canvas.getContext("2d");
+    const ground=c.createRadialGradient(840,480,80,840,520,910);
+    ground.addColorStop(0,"#217470"); ground.addColorStop(.73,"#114f51"); ground.addColorStop(1,"#092e37");
+    c.fillStyle=ground;c.fillRect(0,0,1680,1040);
+    let seed=1701;
+    const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    for(let i=0;i<44000;i++){
+      c.fillStyle=rnd()>.5?"#e1f8c616":"#06213227";
+      c.fillRect(rnd()*1680,rnd()*1040,1+rnd()*2,2);
+    }
+    for(const [inset,weight] of [[10,20],[31,4],[72,3],[82,1]]){
+      c.lineWidth=weight;c.strokeStyle=inset===10?"#754328":"#e9bd72";c.strokeRect(inset,inset,1680-2*inset,1040-2*inset);
+    }
+    c.strokeStyle="#e4b97c"; c.lineWidth=5;
+    for(const [x,y,angle,n] of [[40,40,0,40],[1640,40,1,24],[1640,1000,2,40],[40,1000,3,24]]){
+      c.save();c.translate(x,y);c.rotate(Math.PI/2*angle);c.beginPath();
+      for(let i=0;i<n;i++){
+        const a=i*40;c.moveTo(a,0);c.lineTo(a+34,0);c.lineTo(a+34,18);c.lineTo(a+16,18);
+        c.lineTo(a+16,10);c.lineTo(a+24,10);c.moveTo(a,0);c.lineTo(a,25);c.lineTo(a+40,25);
+      }
+      c.stroke();c.restore();
+    }
+    c.translate(840,520);c.strokeStyle="#dfe5b532";c.lineWidth=3;
+    for(const r of [205,220,238]){c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke()}
+    for(let i=0;i<16;i++){
+      c.rotate(Math.PI/8);c.beginPath();c.moveTo(0,0);
+      c.quadraticCurveTo(73,105,0,197);c.quadraticCurveTo(-73,105,0,0);c.stroke();
+    }
+    return canvas;
   }
 
   // -------- Logique Scoring --------
@@ -66,13 +89,19 @@ const WALL_HEIGHT = 10.0;
     return out;
   }
   function getScoreFromAnchors(anchors, THREE){
-    let best = { key:null, y:-Infinity }; const pos = new THREE.Vector3();
-    for (const k in anchors){ anchors[k].getWorldPosition(pos); if (pos.y > best.y) best = { key:k, y:pos.y }; }
-    return best.key;
+    // Compare directions, not the different distances of the face markers from the centre.
+    const origin = Object.values(anchors)[0].parent.parent.getWorldPosition(new THREE.Vector3());
+    const dir = new THREE.Vector3();
+    let highest=-Infinity, face=null;
+    for(const [key,anchor] of Object.entries(anchors)){
+      const y=anchor.getWorldPosition(dir).sub(origin).normalize().y;
+      if(y > highest){ highest=y; face=key; }
+    }
+    return face;
   }
   function getScoreFromGeometry(mesh, THREE) {
     const up = new THREE.Vector3(0, 1, 0);
-    const localDirs = { dos: new THREE.Vector3(0, 1, 0), ventre: new THREE.Vector3(0, -1, 0), membres: new THREE.Vector3(1, 0, 0), bassin: new THREE.Vector3(-1, 0, 0) };
+    const localDirs = { dos: new THREE.Vector3(0, -1, 0), ventre: new THREE.Vector3(0, 1, 0), membres: new THREE.Vector3(0, 0, -1), bassin: new THREE.Vector3(0, 0, 1) };
     let bestKey = "dos"; let maxDot = -1.0;
     for (const [key, localDir] of Object.entries(localDirs)) {
         const worldDir = localDir.clone().applyQuaternion(mesh.quaternion).normalize();
@@ -82,9 +111,16 @@ const WALL_HEIGHT = 10.0;
     return bestKey;
   }
   function prepareModelAndBox(baseRoot, THREE, CANNON){
-    const root = baseRoot.clone(true); const box = new THREE.Box3().setFromObject(root); const size = new THREE.Vector3(); box.getSize(size); const center = new THREE.Vector3(); box.getCenter(center);
+    const root = baseRoot.clone(true);
+    root.traverse(obj=>{
+      if(obj.isMesh) {
+        obj.material=new THREE.MeshStandardMaterial({color:0xf3dab0,roughness:.92});
+        obj.castShadow=true;obj.receiveShadow=true;
+      }
+    });
+     const box = new THREE.Box3().setFromObject(root); const size = new THREE.Vector3(); box.getSize(size); const center = new THREE.Vector3(); box.getCenter(center);
     const maxDim = Math.max(size.x, size.y, size.z); const scale = (maxDim > 1e-6) ? TARGET_SIZE/maxDim : 1.0;
-    const pivot = new THREE.Group(); root.position.sub(center); root.scale.setScalar(scale); pivot.add(root);
+    const pivot = new THREE.Group(); root.position.copy(center).multiplyScalar(-scale); root.scale.setScalar(scale); pivot.add(root);
     const physSize = size.clone().multiplyScalar(scale * 0.5 * 0.9);
     const shape = new CANNON.Box(new CANNON.Vec3(physSize.x, physSize.y, physSize.z));
     return { pivot, shape };
@@ -144,14 +180,17 @@ const WALL_HEIGHT = 10.0;
 
     // Contrôles
     const ctrl=document.createElement("div"); ctrl.style.cssText="position:absolute;left:16px;top:16px;display:flex;gap:10px;z-index:10";
-    const btnThrow=document.createElement("button"); btnThrow.className="game-btn"; btnThrow.textContent="Lancer (Jacta)";
+    const btnThrow=document.createElement("button"); btnThrow.className="game-btn"; btnThrow.textContent="Lancer";
     const btnReset=document.createElement("button"); btnReset.className="game-btn"; btnReset.textContent="Rejouer";
-    const btnRules=document.createElement("button"); btnRules.className="game-btn"; btnRules.textContent="?";
+    const btnRules=document.createElement("button"); btnRules.className="game-btn"; btnRules.textContent="?"; btnRules.setAttribute("aria-label","Règles du jeu");
     ctrl.append(btnThrow,btnReset, btnRules); rootEl.appendChild(ctrl);
 
     // HUD Score
     const hud=document.createElement("div");
     hud.style.cssText="position:absolute;left:50%;top:50%;transform:translate(-50%, -50%);background:rgba(11,34,55,0.95);color:#f1f5f9;border:2px solid #fbbf24;border-radius:16px;padding:20px 30px;font-family:'Cinzel', serif;text-align:center;display:none;box-shadow:0 10px 25px rgba(0,0,0,0.5);pointer-events:none;z-index:20;min-width:320px;";
+    hud.setAttribute("role","status");
+    hud.style.top="auto";hud.style.bottom="6px";hud.style.transform="translateX(-50%)";
+    hud.style.padding="8px";hud.style.borderWidth="1px";hud.style.background="#0a2030e8";
     rootEl.appendChild(hud);
 
     // Modal Règles
@@ -196,28 +235,30 @@ const WALL_HEIGHT = 10.0;
 
     // 2. Scene & 3D
     const renderer=new T.WebGLRenderer({canvas, antialias:true});
+    renderer.setPixelRatio(Math.min(2,window.devicePixelRatio || 1));
     renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
-    renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=.87; renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping;
 
-    const scene=new T.Scene(); scene.background=new T.Color(0xdbeafe);
-    const cam=new T.OrthographicCamera(-1,1,1,-1,0.1,100); cam.position.set(0, 20, 15); cam.lookAt(0, 0, 0);
+    const scene=new T.Scene(); scene.background=new T.Color(0x0b2028);
+    const cam=new T.OrthographicCamera(-1,1,1,-1,0.1,100); cam.position.set(0, 25, 10); cam.lookAt(0, 0, 0);
 
-    const textureLoader = new T.TextureLoader();
-    const texUrl = BOARD_TEXTURE_URL || createAntiqueTexture();
-    const boardMap = textureLoader.load(texUrl); boardMap.wrapS = boardMap.wrapT = T.RepeatWrapping; if(!BOARD_TEXTURE_URL) boardMap.repeat.set(2, 2);
-
+    const boardMap = new T.CanvasTexture(createAntiqueTexture());
+    boardMap.encoding = T.sRGBEncoding;
     function resize(){
       const w=rootEl.clientWidth, h=rootEl.clientHeight || (w*0.5625);
       renderer.setSize(w,h,false);
       if (!w || !h) return;
       const asp = w/h;
-      const zoom = Math.max(ZOOM_LEVEL, (ARENA_X / 2 + 0.6) / asp);
+      const zoom = Math.max(ARENA_Z * .96 + .18, (ARENA_X + .22) / asp);
       cam.left = -zoom * asp; cam.right = zoom * asp; cam.top = zoom; cam.bottom = -zoom; cam.updateProjectionMatrix();
     }
     const ro=new ResizeObserver(resize); ro.observe(rootEl);
 
-    scene.add(new T.AmbientLight(0xffffff, 0.5));
-    const spot=new T.SpotLight(0xffffff, 0.6); spot.position.set(5, 15, 5); spot.castShadow=true; spot.shadow.mapSize.set(1024,1024); scene.add(spot);
+    scene.add(new T.HemisphereLight(0xfff7ea,0x859cac,.48));
+    const spot=new T.DirectionalLight(0xffefd4,.78);spot.position.set(-5,12,6);spot.castShadow=true;
+    spot.shadow.mapSize.set(1024,1024);
+    Object.assign(spot.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:.1,far:42});
+    spot.shadow.camera.updateProjectionMatrix();spot.shadow.normalBias=.025;scene.add(spot);
 
     // Physics
     const world=new C.World(); world.gravity.set(0, GRAVITY_Y, 0); world.broadphase = new C.SAPBroadphase(world);
@@ -225,10 +266,13 @@ const WALL_HEIGHT = 10.0;
     world.addContactMaterial(new C.ContactMaterial(matFloor, matBone, { friction: FRICTION, restitution: RESTITUTION }));
 
     const floorBody = new C.Body({ mass: 0, material: matFloor }); floorBody.addShape(new C.Plane()); floorBody.quaternion.setFromEuler(-Math.PI/2, 0, 0); world.addBody(floorBody);
-    const geoBoard = new T.BoxGeometry(ARENA_X*2, 0.5, ARENA_Z*2); const matBoard = new T.MeshStandardMaterial({ map: boardMap, roughness:0.8 }); const meshBoard = new T.Mesh(geoBoard, matBoard); meshBoard.position.y = -0.25; meshBoard.receiveShadow = true; scene.add(meshBoard);
+    const geoBoard = new T.BoxGeometry(ARENA_X*2, 0.5, ARENA_Z*2); const matBoard = new T.MeshBasicMaterial({ map: boardMap, toneMapped:false }); const meshBoard = new T.Mesh(geoBoard, matBoard); meshBoard.position.y = -0.25; scene.add(meshBoard);
+    const shade = new T.Mesh(new T.PlaneGeometry(ARENA_X*2, ARENA_Z*2), new T.ShadowMaterial({opacity:.48}));
+    shade.rotation.x=-Math.PI/2;shade.position.y=.004;shade.receiveShadow=true;scene.add(shade);
 
     function addWall(x, z, w, d){ const b = new C.Body({mass:0, material: matFloor}); b.addShape(new C.Box(new C.Vec3(w/2, WALL_HEIGHT/2, d/2))); b.position.set(x, WALL_HEIGHT/2, z); world.addBody(b); }
-    addWall(0, -ARENA_Z - RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(0,  ARENA_Z + RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(-ARENA_X - RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2); addWall( ARENA_X + RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2);
+    const playX = ARENA_X - .95, playZ = ARENA_Z - 1.05;
+    addWall(0, -playZ - RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(0,  ARENA_Z + RIM_T/2, ARENA_X*2 + 2, RIM_T); addWall(-playX - RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2); addWall( playX + RIM_T/2, 0, RIM_T, ARENA_Z*2 + 2);
 
     // 3. Chargement Assets
     const romanValues = { ventre: 1, bassin: 3, membres: 4, dos: 6 };
@@ -241,12 +285,12 @@ const WALL_HEIGHT = 10.0;
     let gltf; try { gltf = await new Promise((res,rej)=> loader.load(MODEL_PATH, res, null, rej)); } catch(e){ err("Model err",e); return; }
     const { pivot: meshTemplate, shape: boneShape } = prepareModelAndBox(gltf.scene, T, C);
     const debugAnchors = collectFaceAnchors(meshTemplate);
-    const hasAnchors = Object.keys(debugAnchors).length > 0;
+    const hasAnchors = Object.keys(debugAnchors).length === 4;
 
     const dices = [];
     for(let i=0; i<COUNT; i++){
         const mesh = meshTemplate.clone(); scene.add(mesh); const anchors = collectFaceAnchors(mesh);
-        const body = new C.Body({ mass: 1, material: matBone, linearDamping: 0.05, angularDamping: 0.05, shape: boneShape });
+        const body = new C.Body({ mass: 1, material: matBone, linearDamping: 0.16, angularDamping: 0.21, shape: boneShape });
         world.addBody(body);
         dices.push({ mesh, body, anchors, settled: false, val: 0 });
     }
@@ -259,20 +303,18 @@ const WALL_HEIGHT = 10.0;
         frame=requestAnimationFrame(loop); if (!t) t = now(); const dt = Math.min(0.05, (t - lastT)/1000); lastT = t;
         world.step(1/60, dt, 5);
 
-        let allSettled = true; let totalSpeed = 0;
+        let totalSpeed = 0;
         dices.forEach(d => {
             d.mesh.position.copy(d.body.position); d.mesh.quaternion.copy(d.body.quaternion);
             const speed = d.body.velocity.length() + d.body.angularVelocity.length(); totalSpeed += speed;
-            if(isThrowing && !d.settled){
-                if(speed < SPEED_EPS || (now() - throwTime > FORCE_SNAP_MS)){
-                    d.settled = true;
-                    let key = hasAnchors ? getScoreFromAnchors(d.anchors, T) : getScoreFromGeometry(d.mesh, T);
-                    d.val = valMap[key] || 0;
-                } else { allSettled = false; }
-            }
         });
-
-        if(isThrowing && allSettled && totalSpeed < 0.1){
+        // Calculate all four values together only when the final pose is displayed.
+        if (isThrowing && ((now()-throwTime > 550 && totalSpeed < SPEED_EPS) || now()-throwTime > FORCE_SNAP_MS)) {
+            for (const d of dices) {
+              d.body.sleep();
+              const key = hasAnchors ? getScoreFromAnchors(d.anchors,T) : getScoreFromGeometry(d.mesh,T);
+              d.val = valMap[key];
+            }
             isThrowing = false; btnThrow.disabled = false;
             showRomanScore();
         }
@@ -283,8 +325,8 @@ const WALL_HEIGHT = 10.0;
         hud.style.display = 'none';
         dices.forEach((d, i) => {
             d.settled = false;
-            d.body.position.set(-3 + i * 2, 1.0, 0);
-            d.body.quaternion.set(0,0,0,1);
+            d.body.position.set(-5.1 + i * 3.4, boneShape.halfExtents.y, (i%2-.5)*1.4);
+            d.body.quaternion.setFromEuler(0,[-.38,.56,-.64,.32][i],0);
             d.body.velocity.set(0,0,0); d.body.angularVelocity.set(0,0,0); d.body.sleep();
         });
         isThrowing=false; btnThrow.disabled=false;
@@ -295,9 +337,9 @@ const WALL_HEIGHT = 10.0;
         if(isThrowing) return; isThrowing = true; throwTime = now(); hud.style.display = 'none'; btnThrow.disabled = true;
         dices.forEach((d, i) => {
             d.settled = false; d.body.wakeUp();
-            d.body.position.set(THROW_POS.x0 + randpm(1), THROW_POS.y + Math.random(), THROW_POS.z0 + randpm(1));
+            d.body.position.set(THROW_POS.x0 + randpm(.45), THROW_POS.y + Math.random(), -3.6 + i*2.4);
             d.body.quaternion.setFromEuler(Math.random()*6, Math.random()*6, Math.random()*6);
-            d.body.velocity.set(IMPULSE_V.x + randpm(2), IMPULSE_V.y + randpm(2), randpm(2));
+            d.body.velocity.set(IMPULSE_V.x + randpm(2), IMPULSE_V.y + randpm(2), randpm(2.6));
             d.body.angularVelocity.set(randpm(SPIN_W), randpm(SPIN_W), randpm(SPIN_W));
         });
     }
@@ -343,12 +385,8 @@ const WALL_HEIGHT = 10.0;
         }).join(" - ");
 
         hud.innerHTML = `
-            <div style="font-size:13px;color:#fbbf24;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;">Résultat</div>
-            <div style="font-size:32px;font-weight:bold;color:${color};margin-bottom:8px;">${title}</div>
-            <div style="font-size:16px;color:#cbd5e1;margin-bottom:12px;font-family:sans-serif;">${desc}</div>
-            <div style="padding-top:12px;border-top:1px solid #334155;font-size:12px;color:#64748b;font-style:italic;">
-                Tirage : ${detailsText}
-            </div>
+            <strong style="font:700 19px system-ui;color:${color}">${title}</strong>
+            <div style="font:14px system-ui;color:#f3e1bc">${isSpecial?desc:detailsText}</div>
         `;
         hud.style.display = 'block';
     }
@@ -364,5 +402,4 @@ const WALL_HEIGHT = 10.0;
   }
 
   window.OsseletsDice5 = { mount };
-  log("Jeu Romain (avec UI Règles FIX) chargé.");
 })();

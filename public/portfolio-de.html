@@ -53,7 +53,7 @@
 <meta property="og:title" content="Portfolio — Nicolas Tuor">
 <meta property="og:description" content="Projekte von Nicolas Tuor zu Bildung, KI, Musik und Spielen.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/games/osselets/art/course.webp">
 <meta property="og:url" content="https://www.nicolastuor.ch/portfolio-de">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/navigation.css">
@@ -65,7 +65,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
-  <link rel="stylesheet" href="/project-paths.css">
+  <link rel="stylesheet" href="/project-paths.css?v=art4">
 </head>
 
 <body>
@@ -80,8 +80,20 @@
 
   <main id="main" class="wrap">
     <div class="pf-intro"><h1>Projekte, Spiele und Werkzeuge</h1></div>
+    <div class="game-shelf">
+      <nav aria-label="Knöchelspiele"><h2>Knöchelspiele</h2>
+        <a href="#osselets-runner-card"><img src="/assets/games/osselets/art/course.webp" alt="" decoding="async"><span>Amulettlauf</span></a>
+        <a href="#osselets-l2-card"><img src="/assets/games/osselets/art/alphabet.webp" alt="" decoding="async"><span>Mit Knochen schreiben</span></a>
+        <a href="#osselets-l3-card"><img src="/assets/games/osselets/art/tali.webp" alt="" decoding="async"><span>Knochen werfen</span></a>
+      </nav>
+      <nav aria-label="Philosophie und Dilemmata"><h2>Philosophie und Dilemmata</h2>
+        <a href="https://nix177.github.io/agora-numerique/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/shogun.webp" alt="" decoding="async"><span>Debatte<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/agora-solo.webp" alt="" decoding="async"><span>Observatorium<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/action_rpg_mode/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/action.webp" alt="" decoding="async"><span>Action-RPG<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+      </nav>
+    </div>
     <nav class="project-paths" aria-label="Auf dieser Website">
-      <div><strong>Spielen</strong><a href="/game-history">Geschichte</a><a href="/game-language">Sprachen</a><a href="#osselets-runner-card">Amulettlauf</a><a href="#osselets-l2-card">Mit Knochen schreiben</a><a href="#osselets-l3-card">Knochen werfen</a></div>
+      <div><strong>Spielen</strong><a class="lesson" href="/game-history"><img src="/assets/portfolio/previews/histoire.webp" alt="" decoding="async">Geschichte</a><a class="lesson" href="/game-language"><img src="/assets/portfolio/previews/langues.webp" alt="" decoding="async">Sprachen</a></div>
       <div><strong>Entdecken</strong><a href="/lab">KI-Labor</a><a href="/fun-facts-de">Irrtümer</a><a href="/tech-news-de">Digitales</a><a href="/chatbot-de">Textassistent</a><a href="/voice-assistant?lang=de">Sprachassistent</a></div>
     </nav>
     <section id="sites">
@@ -104,21 +116,23 @@
     </div>
 
     <section class="game-card" id="osselets-runner-card">
+      <div class="game-copy">
       <h2>Amulettlauf</h2>
-      <p class="muted">Lernspiele mit Astragalen im Versuchsstadium. Wähle ein Spiel und blende den Rest der Seite im Vollbild aus.</p>
+      <p class="muted">Springe über Hindernisse und wähle ein Amulett, um dem Bären zu entkommen. Nachts zeigt dir das Orakel versteckte Fallen.</p>
       <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/de/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/acteurs/enseignants.html" target="_blank" rel="noopener">Schulen</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/acteurs/musees.html" target="_blank" rel="noopener">Museen</a><a href="https://histoire-d-os.github.io/Histoire-d-os/de/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Online-Material</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Starten</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-runner">
         <img loading="lazy" class="game-cover" id="cover-runner"
-             src="/assets/games/osselets/audio/img/start-screenshot.webp"
-             alt="Vorschau — Runner 2D" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/course.webp" alt="Ein Läufer und ein Amulett auf einer Küstenstrasse."/>
         <div role="group" class="game-root" id="root-runner" tabindex="0" aria-label="Runner-Spiel"></div>
       </div>
     </section>
 
     <section class="game-card" id="osselets-l2-card">
+      <div class="game-copy">
       <h2>Mit Knochen schreiben</h2>
       <p class="muted">Ein durchbohrter Knochen kann eine Botschaft verbergen. Drehe den Astragalus, folge dem Faden und schreibe das angezeigte Wort in der Seitensprache.</p>
       <p class="muted">Historische Grundlage: Aineias Taktikos beschreibt einen Astragalus mit 24 Löchern, sechs pro Seite, verbunden mit griechischen Buchstaben. Die visuellen Hilfen und deutschen Wörter sind hier eine pädagogische Anpassung, keine antike Rekonstruktion.</p>
@@ -131,24 +145,25 @@
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l2" class="btn">Starten</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l2">
         <img loading="lazy" class="game-cover" id="cover-l2"
-             src="/assets/games/osselets/audio/img/start_screenshot_2.webp"
-             alt="Vorschau — Mit den Knochen schreiben" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/alphabet.webp" alt="Sechs Buchstaben auf einer Seite des dreidimensionalen Astragalus."/>
         <div role="group" class="game-root" id="root-l2" tabindex="0" aria-label="Schreib-Spiel"></div>
       </div>
     </section>
 
     <section class="game-card" id="osselets-l3-card">
+      <div class="game-copy">
       <h2>Knochen werfen</h2>
-      <p class="muted">Wirf 4 Astragali (Seiten {1,3,4,6}). Spielmodus (Punkte) oder Orakel (symbolische Deutung).</p>
+      <p class="muted">Wirf vier Knöchelchen. Jede Seite zählt 1, 3, 4 oder 6 Punkte. Schau dir an, wie die Knochen landen, und prüfe deine Punktzahl.</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Starten</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l3">
         <img loading="lazy" class="game-cover" id="cover-l3"
-             src="/assets/games/osselets/audio/img/start_screenshot_3.webp"
-             alt="Vorschau — Die Knochen werfen" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/tali.webp" alt="Vier Knöchelchen auf dem Spielbrett."/>
         <div role="group" class="game-root" id="root-l3" tabindex="0" aria-label="Würfel-Spiel"></div>
       </div>
     </section>
@@ -159,8 +174,8 @@
     © Nicolas Tuor — Portfolio
   </footer>
 
-  <script src="/portfolio-data.js?v=20261220_1"></script>
-  <script src="/portfolio.js?v=20261220_1" defer></script>
-  <script defer src="/portfolio-games.js?v=20261220_1"></script>
+  <script src="/portfolio-data.js?v=20261220_art4"></script>
+  <script src="/portfolio.js?v=20261220_art4" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_art4"></script>
 </body>
 </html>

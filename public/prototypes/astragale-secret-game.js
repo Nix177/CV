@@ -5,7 +5,9 @@
   const MODEL_URL = "/assets/astragalus_holes_anchors_copy.glb";
   const VIEW = { minZoom: 0.85, maxZoom: 1.55, dprMax: 2 };
   const FACE_ORDER = ["bassin", "dos", "membres", "ventre"];
-  const FACE_YAWS = { bassin: 0.1, dos: Math.PI, membres: -Math.PI / 2, ventre: Math.PI / 2 };
+  // The Hole_* groups used for writing point along +Z, +Y, −Z and −Y.
+  // Keep the long axis horizontal while bringing each row of six holes to the front.
+  const FACE_PITCH = { bassin: 0.08, dos: Math.PI/2, membres: Math.PI, ventre: -Math.PI/2 };
   const LATIN24 = "ABCDEFGHIJKLMNOPQRSTUVWX".split("");
 
   const I18N = {
@@ -42,7 +44,7 @@
       targetWord: "Mot à écrire",
       bravo: "Bravo !",
       stageNote: "Souris/tactile : glisser pour tourner, molette pour zoomer. Clavier : flèches pour tourner, WASD pour déplacer la vue, +/-, R, F, Entrée.",
-      loading: "Chargement du modèle astragalus_holes_anchors_copy.glb et des anchors Hole_*...",
+      loading: "Préparation de l’astragale…",
       missingThree: "Three.js ou GLTFLoader n'est pas chargé. Vérifie la connexion aux CDN utilisés par la page de test.",
       missingAnchors: "Le modèle est chargé, mais les 24 anchors Hole_* n'ont pas été trouvés.",
       loaded: count => `Modèle chargé : ${count} anchors de trous détectés.`,
@@ -394,6 +396,7 @@
     els.tutorialList.replaceChildren(...tr.tutorial.map(text => el("li", "", text)));
     els.distinctionText.textContent = `${tr.historical} ${tr.adapted}`;
     els.stageNote.textContent = tr.stageNote;
+    els.canvas.parentElement.after(els.stageNote);
     els.loadingNote.textContent = tr.loading;
     document.querySelectorAll("[data-lang-link]").forEach(link => {
       if (link.dataset.langLink === LANG) link.setAttribute("aria-current", "page");
@@ -428,6 +431,7 @@
     game.renderer = new THREE.WebGLRenderer({ canvas: els.canvas, antialias: true, alpha: true });
     game.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, VIEW.dprMax));
     if ("outputColorSpace" in game.renderer) game.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    else game.renderer.outputEncoding = THREE.sRGBEncoding;
 
     game.scene = new THREE.Scene();
     game.camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.01, 100);
@@ -461,8 +465,8 @@
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z);
-    const scale = maxDim > 0 ? 2.45 / maxDim : 1;
-    wrap.position.sub(center);
+    const scale = maxDim > 0 ? 3.03 / maxDim : 1;
+    wrap.position.copy(center).multiplyScalar(-scale);
     wrap.scale.setScalar(scale);
     wrap.updateMatrixWorld(true);
     game.modelWrap = wrap;
@@ -577,6 +581,7 @@
       mesh.scale.setScalar(hover ? 1.55 : selectedHole ? 1.35 : 1);
       mesh.material.color.set(selectedHole ? 0x22c55e : hover ? 0xfacc15 : 0x0ea5a3);
       mesh.material.opacity = game.hidden[index] && !state.xray && !selectedHole ? 0.16 : 0.92;
+      mesh.visible = !!game.projected[index]?.visible;
       mesh.material.depthTest = !state.xray;
     });
   }
@@ -634,6 +639,7 @@
     }, { passive: false });
     els.hud.addEventListener("keydown", keyDown);
     window.addEventListener("resize", syncSizes);
+    if (window.ResizeObserver) new ResizeObserver(syncSizes).observe(els.canvas.parentElement);
   }
 
   function syncSizes() {
@@ -651,6 +657,7 @@
     });
     if (game.camera) {
       game.camera.aspect = w / h;
+      game.camera.position.z = 4.1 / Math.min(1, w/h);
       game.camera.updateProjectionMatrix();
     }
   }
@@ -658,7 +665,7 @@
   function loop() {
     const THREE = game.THREE;
     if (!THREE) return;
-    game.pivot.rotation.x += (game.targetRot.x - game.pivot.rotation.x) * 0.12;
+    game.pivot.rotation.x += angleDelta(game.pivot.rotation.x, game.targetRot.x) * 0.18;
     game.pivot.rotation.y += angleDelta(game.pivot.rotation.y, game.targetRot.y) * 0.12;
     game.pan.x += (game.targetPan.x - game.pan.x) * 0.18;
     game.pan.y += (game.targetPan.y - game.pan.y) * 0.18;
@@ -690,7 +697,7 @@
       const dist = cameraPos.distanceTo(wp);
       game.hidden[index] = hits.length > 0 && hits[0].distance < dist - 0.08;
       screen.copy(wp).project(game.camera);
-      const onScreen = screen.z > -1 && screen.z < 1;
+      const onScreen = screen.z > -1 && screen.z < 1 && Math.abs(screen.x) < 1 && Math.abs(screen.y) < 1;
       const readable = onScreen && !game.hidden[index];
       return {
         index,
@@ -703,12 +710,16 @@
       };
     });
 
+    // Show one alphabet panel at a time. Neighbouring holes can be only a few pixels apart.
     const facing = FACE_ORDER.map(face => {
       const faceAnchors = game.projected.filter(point => point.face === face);
       const visibleCount = faceAnchors.filter(point => !game.hidden[point.index]).length;
       const avgZ = faceAnchors.reduce((sum, point) => sum + point.z, 0) / Math.max(1, faceAnchors.length);
-      return { face, score: visibleCount * 10 - avgZ };
+      return { face, score: visibleCount * .0002 - avgZ };
     }).sort((a, b) => b.score - a.score)[0];
+    if (!state.xray) {
+      for (const p of game.projected) if (p.face !== facing.face) p.visible = false;
+    }
     if (facing && facing.face !== state.face) {
       state.face = facing.face;
       renderFaceMap();
@@ -778,13 +789,13 @@
       const selected = state.path.includes(point.index);
       const hover = state.hover === point.index;
       const showLetter = !isDecodeMode() && point.readable && !!level().setup.showLetters;
-      const radius = hover ? 24 : 19;
+      const radius = (hover ? 20 : 16) * Math.min(2, window.devicePixelRatio || 1) * Math.min(1, Math.max(.76,els.hud.clientWidth / 550));
 
       ctx.save();
       ctx.globalAlpha = game.hidden[point.index] && state.xray ? 0.52 : 1;
       ctx.beginPath();
       ctx.arc(point.x, point.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = selected ? "#16a34a" : "#0ea5a3";
+      ctx.fillStyle = selected ? "#166341" : "#006062";
       ctx.fill();
       ctx.lineWidth = hover ? 6 : 4;
       ctx.strokeStyle = hover ? "#fde047" : "rgba(255,255,255,.9)";
@@ -829,8 +840,8 @@
   }
 
   function recenter() {
-    game.targetRot.x = 0.18;
-    game.targetRot.y = FACE_YAWS[state.face] || 0;
+    game.targetRot.x = FACE_PITCH[state.face];
+    game.targetRot.y = 0;
     game.targetPan.x = 0;
     game.targetPan.y = 0;
     game.zoom = 1;
@@ -839,8 +850,10 @@
   function nextFace() {
     const index = (FACE_ORDER.indexOf(state.face) + 1) % FACE_ORDER.length;
     state.face = FACE_ORDER[index];
-    game.targetRot.x = 0.18;
-    game.targetRot.y = FACE_YAWS[state.face];
+    game.targetRot.x = FACE_PITCH[state.face];
+    game.targetRot.y = 0;
+    game.targetPan.x = game.targetPan.y = 0;
+    game.zoom = 1;
     renderFaceMap();
   }
 
@@ -1120,7 +1133,7 @@
         dist = d;
       }
     }
-    return dist <= 36 ? best : -1;
+    return dist <= 23 * Math.min(2,window.devicePixelRatio || 1) ? best : -1;
   }
 
   function pointerDown(event) {

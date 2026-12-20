@@ -5,7 +5,18 @@
 <link rel="stylesheet" href="/profile.css">
 <style>
 main{line-height:1.6;padding-bottom:4em!important}h1{margin-top:1em}form{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;align-items:end}select,input{display:block;background:#18344c;padding:.55em;border-radius:6px;color:white;border:1px solid #6d889c;font:inherit;max-width:100%}label{min-width:0}label:has(input){flex:1;min-width:min(100%,14rem)}input{width:100%}button,summary{cursor:pointer}button{font:inherit}#gl_goals,.msg{margin:1em 0;padding:1em;background:#152538;border-radius:10px}.me{background:#164238}.meta,.pill{color:#ffc674}.msg-row{display:flex;gap:12px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere}#gl_dialog{max-height:50vh;overflow:auto}button:disabled{opacity:.6}.pill{margin-right:12px}
-</style><script defer src="/game-language.js"></script><link rel="canonical" href="https://www.nicolastuor.ch/game-language">
+
+#gl_station{width:100%;height:auto;max-height:260px;object-fit:cover;object-position:50% 47%;border-radius:16px;margin:6px 0 12px}
+#gl_route{display:flex;gap:8px;margin:10px 0;padding:0;list-style:none}
+#gl_route li{flex:1;min-width:0;overflow-wrap:anywhere;border-top:4px solid #436683;color:#bacee0;font-size:.9rem;padding-top:6px}
+#gl_route [aria-current]{color:#ffda91;border-color:#ffc56d;font-weight:650}
+#gl_route .done{color:#8ff9d5;border-color:#76d3b7}
+#gl_input[hidden]{display:none}
+#mission{scroll-margin-top:82px}
+#gl_form>*{min-width:0;max-width:100%}
+#gl_goals,#gl_intro,#gl_badges,.msg-row{overflow-wrap:anywhere}
+@media(max-width:520px){#gl_route li{font-size:.78rem}#gl_form label:has(input){min-width:100%}}
+</style><script defer src="/game-language.js?v=art4"></script><link rel="canonical" href="https://www.nicolastuor.ch/game-language">
 <meta name="description" content="Exercez une langue en conversation, avec des scénarios et des indices.">
 <meta property="og:title" content="Aventure linguistique — Nicolas Tuor">
 <meta property="og:description" content="Exercez une langue en conversation, avec des scénarios et des indices.">
@@ -38,8 +49,9 @@ main{line-height:1.6;padding-bottom:4em!important}h1{margin-top:1em}form{display
 <button class="action primary" data-busy>Créer une mission avec l’IA</button>
 <button class="action" type="submit" id="local-station" formnovalidate>Jouer sans IA · À la gare</button>
 </form><p id="gl_status" role="status"></p>
-<section hidden id="mission"><div id="gl_badges"></div><p id="gl_intro"></p>
-<strong id="gl_stage"></strong> <span id="gl_score"></span>
+<section hidden id="mission"><img id="gl_station" hidden src="/assets/games/gare.webp" alt="Un train à quai et une agente au guichet d’une gare alpine.">
+<div id="gl_badges"></div><p id="gl_intro"></p>
+<ol id="gl_route" aria-label="Progression"></ol><strong id="gl_stage"></strong> <span id="gl_score"></span>
 <button id="replay" class="action" type="button">Rejouer cette mission</button>
 <div id="gl_goals"></div><div id="gl_dialog" role="log"></div>
 <form id="gl_input"><label>Ta réponse<input id="user_text" maxlength="500" required autocomplete="off"></label>

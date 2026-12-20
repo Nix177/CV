@@ -241,9 +241,13 @@
     const hasUrl = url && url.length > 0;
     const video = it.video && it.video.url ? it.video : null;
 
-    const thumb = img?.replace(/\.(png|jpe?g)$/i, ".webp");
-    const left = el("div", { class:"p-thumb" }, thumb ?
-      el("img", { src:thumb, alt:"", loading:"lazy", decoding:"async" }) : null);
+    const demo = demos.has(it.id);
+    const thumb = demo ? "/assets/portfolio/previews/" + it.id + ".webp" : img?.replace(/\.(png|jpe?g)$/i, ".webp");
+    const enlarge = ({fr:"Agrandir", en:"Enlarge", de:"Vergrössern"})[htmlLang];
+    const left = thumb && !hasGallery
+      ? el("button",{type:"button",class:"p-thumb","aria-label":enlarge+" · "+title,
+          onClick:()=>openImageModal(thumb,title)},el("img",{src:thumb,alt:"",loading:"lazy",decoding:"async"}))
+      : null;
 
     // Actions : Aperçu/Visiter seulement si URL existe
     const actionsChildren = [];
@@ -284,20 +288,15 @@
       : null;
 
     // Galerie d'images pour les entrées avec extraImages
-    const galleryEl = hasGallery ? el("div", { class: "p-gallery" }, [
-      // Image principale
-      el("img", { loading:"lazy", src: img, alt: title + " - résultat", class: "p-gallery-img", onClick: () => openImageModal(img, title + " - résultat") }),
-      // Images supplémentaires
-      ...extraImages.map((imgSrc, i) => {
-        const labels = ["Blender", "ComfyUI", "PrusaSlicer"];
-        const label = labels[i] || `Image ${i + 1}`;
-        return el("img", { loading:"lazy", src: imgSrc, alt: title + " - " + label, class: "p-gallery-img", onClick: () => openImageModal(imgSrc, title + " - " + label) });
-      })
-    ]) : null;
+    const galleryEl = hasGallery ? el("div", {class:"p-gallery"}, [img,...extraImages].map((url,i)=>{
+      const label = i ? title+" · "+(it.id === "3d-printing" ? ["Blender","ComfyUI","PrusaSlicer"][i-1] : i+1) : title;
+      return el("button",{type:"button","aria-label":enlarge+" · "+label,onClick:()=>openImageModal(url,label)},
+        el("img",{loading:"lazy",src:url,alt:"",class:"p-gallery-img"}));
+    })) : null;
 
     const videoEl = video ? el("details", { class: "project-video" }, [
       el("summary", { text: video.label || T.video }),
-      el("video", { class: "project-video-player", controls: "", preload: "metadata", playsinline: "" }, [
+      el("video", { class: "project-video-player", controls: "", preload: "none", poster: it.id==="robotarm" ? "/assets/portfolio/previews/robotarm-video.webp" : null, playsinline: "" }, [
         el("source", { src: video.url, type: video.type || "video/mp4" }),
         T.videoFallback
       ])
@@ -318,32 +317,22 @@
       actionsChildren.length > 0 ? el("div", { class: "p-actions" }, actionsChildren) : null
     ].filter(Boolean));
 
-    return el("article", { id:it.id, class: "p-card" + (hasGallery ? " has-gallery" : "") }, [left, right]);
+    return el("article", { id:it.id, class: "p-card" + (hasGallery ? " has-gallery" : demo ? " is-demo" : "") }, [left, right]);
   }
 
   // -------- Modal image plein écran --------
   function openImageModal(src, alt) {
-    const existing = document.getElementById("imgModal");
-    if (existing) existing.remove();
-
-    const modal = el("div", { id: "imgModal", class: "overlay show", style: "cursor:zoom-out" }, [
-      el("img", { src, alt, style: "max-width:95vw;max-height:95vh;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.5)" })
+    const image = el("img", {src,alt});
+    const close = el("button", {type:"button",class:"btn",text:T.close,autofocus:""});
+    const modal = el("dialog", {id:"imgModal","aria-label":alt}, [
+      el("div",{class:"pf-head"},[el("strong",{text:alt}),close]),image
     ]);
-
-    const closeModal = () => {
-      modal.classList.remove("show");
-      setTimeout(() => modal.remove(), 100);
-    };
-
-    modal.addEventListener("click", closeModal);
-    document.addEventListener("keydown", function onEsc(e) {
-      if (e.key === "Escape") {
-        closeModal();
-        document.removeEventListener("keydown", onEsc);
-      }
+    modal.addEventListener("click", e => {
+      if ([image,close,modal].includes(e.target)) modal.close();
     });
-
+    modal.addEventListener("close",()=>modal.remove(),{once:true});
     document.body.appendChild(modal);
+    modal.showModal();
   }
 
   let activeFilter = "all";
@@ -380,15 +369,28 @@
     const words=normalize(document.getElementById("projectSearch")?.value || "").trim().split(/\s+/);
     items=items.filter(it=>{
       const {title, description}=pickI18n(it);
-      const text=normalize([title,description,it.id,...(it.tags||[]),...Object.values(it.i18n||{}).map(item=>item.title)].join(" "));
+      const aliases=it.id==="agora-solo" ? "philo philosophie philosophy RPG action observatoire observatory observatorium conseil" : it.id==="agora-multi" ? "philo philosophie philosophy shogun éoliennes" : "";
+      const text=normalize([aliases,title,description,it.id,...(it.tags||[]),...Object.values(it.i18n||{}).map(item=>item.title)].join(" "));
       return words.every(word=>text.includes(word));
     });
+    const gameLinks=words[0] && ["all","web"].includes(activeFilter)
+      ? Array.from(document.querySelectorAll(".game-shelf a[href^='#osselets-'],.project-paths a[href^='/game-']")).filter(link=>{
+        const label=link.getAttribute("href");
+        const tags=label.startsWith("#")?"osselets osselet astragale knucklebones knöchelchen antique histoires d’os astragalus Griechenland Grèce"
+          : label.includes("history")?"histoire paris 1789 history geschichte révolution":"langues gare bahnhof station languages sprachen";
+        const title=normalize([tags,link.textContent,label].join(" "));
+        return words.every(word=>title.includes(word));
+      }):[];
     const count=document.getElementById("projectCount");
-    if(count)count.textContent=resultsLabel+" · "+items.length;
+    if(count)count.textContent=resultsLabel+" · "+(items.length+gameLinks.length);
     grid.innerHTML = "";
     const frag = document.createDocumentFragment();
 
-    if (!items.length) {
+    if (gameLinks.length) {
+      const links=gameLinks.map(a=>a.cloneNode(true));
+      frag.appendChild(el("div",{class:"game-matches"},links));
+    }
+    if (!items.length && !gameLinks.length) {
       frag.appendChild(el("p", { class: "muted", style: "grid-column: 1 / -1", text: T.empty }));
       frag.appendChild(el("button",{class:"btn",type:"button",onClick:()=>{
         const search=document.getElementById("projectSearch");search.value="";

@@ -57,7 +57,16 @@
     return "You";
   }
 
-  function updateHUD(){
+  function updateHUD(finished=false){
+    const route=document.getElementById("gl_route");
+    route.replaceChildren(...S.seed.scenes.map((scene,i)=>{
+      const item=document.createElement("li");
+      const done=finished||i<S.sceneIdx;
+      item.textContent=(done?"✓ ":String(i+1)+" · ")+(scene.scene_title || "Scène");
+      if(done)item.className="done";
+      else if(i===S.sceneIdx)item.setAttribute("aria-current","step");
+      return item;
+    }));
     scoreEl.textContent = `⭐ ${S.score}`;
     const total = S.seed?.scenes?.length || 0;
     stageEl.textContent = `Scène ${Math.min(S.sceneIdx+1,total)}/${total}`;
@@ -163,6 +172,7 @@
   // --- Start mission
   async function startMission(seed){
     S.seed = seed;
+    document.getElementById("gl_station").hidden=!seed.offline;
     statusEl.textContent=seed.offline?"Exercice local à la gare · évaluation par mots-clés.":"Mission générée · évaluation en ligne.";
     document.getElementById("mission").hidden = inputForm.hidden = false;
     S.sceneIdx = 0;
@@ -178,6 +188,7 @@
     dialogEl.innerHTML = "";
     addMsg({ who:"npc", text: openingLine(seed) });
     showGoals(seed.scenes[0]);
+    document.getElementById("mission").scrollIntoView({block:"start"});
   }
 
   function openingLine(seed){
@@ -261,7 +272,7 @@
         showGoals(next);
         updateHUD();
       } else {
-        inputForm.hidden = true;
+        inputForm.hidden = true;updateHUD(true);
         addMsg({ who:"npc", text: (S.lang==="fr")?`🏁 Mission terminée ! Score final : ${S.score}`
                                 :(S.lang==="de")?`🏁 Mission abgeschlossen! Endpunktzahl: ${S.score}`
                                 :`🏁 Mission complete! Final score: ${S.score}` });

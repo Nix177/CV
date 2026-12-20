@@ -57,7 +57,7 @@
 <meta property="og:title" content="Portfolio — Nicolas Tuor">
 <meta property="og:description" content="Projets de Nicolas Tuor dans les domaines de l’éducation, de l’IA, de la musique et des jeux.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.nicolastuor.ch/assets/portrait.webp">
+<meta property="og:image" content="https://www.nicolastuor.ch/assets/games/osselets/art/course.webp">
 <meta property="og:url" content="https://www.nicolastuor.ch/portfolio">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/navigation.css">
@@ -69,7 +69,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.nicolastuor.ch/portfolio">
 <link rel="stylesheet" href="/focus-view.css">
 <script defer src="/focus-view.js"></script>
-  <link rel="stylesheet" href="/project-paths.css">
+  <link rel="stylesheet" href="/project-paths.css?v=art4">
 </head>
 
 <body>
@@ -86,8 +86,20 @@
   <!-- HERO -->
   <main id="main" class="wrap">
     <div class="pf-intro"><h1>Projets, jeux et outils</h1></div>
+    <div class="game-shelf">
+      <nav aria-label="Osselets"><h2>Osselets</h2>
+        <a href="#osselets-runner-card"><img src="/assets/games/osselets/art/course.webp" alt="" decoding="async"><span>Course aux amulettes</span></a>
+        <a href="#osselets-l2-card"><img src="/assets/games/osselets/art/alphabet.webp" alt="" decoding="async"><span>Écrire avec les os</span></a>
+        <a href="#osselets-l3-card"><img src="/assets/games/osselets/art/tali.webp" alt="" decoding="async"><span>Lancer les os</span></a>
+      </nav>
+      <nav aria-label="Philosophie et dilemmes"><h2>Philosophie et dilemmes</h2>
+        <a href="https://nix177.github.io/agora-numerique/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/shogun.webp" alt="" decoding="async"><span>Débat en classe<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/agora-solo.webp" alt="" decoding="async"><span>L’Observatoire<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+        <a href="https://nix177.github.io/mode-solo-rpg-ethics/action_rpg_mode/" target="_blank" rel="noopener"><img src="/assets/portfolio/previews/action.webp" alt="" decoding="async"><span>RPG action<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+      </nav>
+    </div>
     <nav class="project-paths" aria-label="Expériences sur ce site">
-      <div><strong>Jouer</strong><a href="/game-history">Histoire</a><a href="/game-language">Langues</a><a href="#osselets-runner-card">Course aux amulettes</a><a href="#osselets-l2-card">Écrire avec les os</a><a href="#osselets-l3-card">Lancer les os</a></div>
+      <div><strong>Jouer</strong><a class="lesson" href="/game-history"><img src="/assets/portfolio/previews/histoire.webp" alt="" decoding="async">Histoire</a><a class="lesson" href="/game-language"><img src="/assets/portfolio/previews/langues.webp" alt="" decoding="async">Langues</a></div>
       <div><strong>Explorer</strong><a href="/lab">Laboratoire IA</a><a href="/fun-facts">Idées reçues</a><a href="/tech-news">Veille numérique</a><a href="/chatbot">Assistant écrit</a><a href="/voice-assistant">Assistant vocal</a></div>
     </nav>
     <!-- ===================== AUTRES PROJETS ===================== -->
@@ -114,22 +126,24 @@
     <!-- ===================== JEUX OSSELETS ===================== -->
     <!-- Jeu 1 : Runner 2D -->
     <section class="game-card" id="osselets-runner-card">
+      <div class="game-copy">
       <h2>Course aux amulettes</h2>
-      <p class="muted">Prototypes pédagogiques autour des osselets. Choisis un jeu, puis utilise le plein écran pour masquer le reste de la page.</p>
+      <p class="muted">Saute les obstacles et choisis ton amulette pour échapper à l’ours. À la nuit tombée, l’Oracle révèle les pièges invisibles.</p>
       <div class="bone-links"><a href="https://histoire-d-os.github.io/Histoire-d-os/" target="_blank" rel="noopener">Histoires d’os ↗</a><a href="https://histoire-d-os.github.io/Histoire-d-os/acteurs/enseignants.html" target="_blank" rel="noopener">Écoles</a><a href="https://histoire-d-os.github.io/Histoire-d-os/acteurs/musees.html" target="_blank" rel="noopener">Musées</a><a href="https://histoire-d-os.github.io/Histoire-d-os/ressources/supports-en-ligne.html" target="_blank" rel="noopener">Ressources en ligne</a></div>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-runner" class="btn">Lancer</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-runner">
         <img loading="lazy" class="game-cover" id="cover-runner"
-             src="/assets/games/osselets/audio/img/start-screenshot.webp"
-             alt="Aperçu — Runner 2D" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/course.webp" alt="Un coureur et une amulette sur une route en bord de mer."/>
         <div role="group" class="game-root" id="root-runner" tabindex="0" aria-label="Jeu Runner 2D"></div>
       </div>
     </section>
 
     <!-- Jeu 2 : Écrire avec les os -->
     <section class="game-card" id="osselets-l2-card">
+      <div class="game-copy">
       <h2>Écrire avec les os</h2>
       <p class="muted">Un os percé peut cacher un message. Tourne l’astragale, suis le fil et écris le mot indiqué dans la langue de la page.</p>
       <p class="muted">Base historique : Énée le Tacticien décrit un astragale à 24 trous, six par face, associé aux lettres grecques. Ici, les aides visuelles et les mots en français sont une adaptation pédagogique, non une reconstitution antique.</p>
@@ -142,25 +156,26 @@
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l2" class="btn">Lancer</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l2">
         <img loading="lazy" class="game-cover" id="cover-l2"
-             src="/assets/games/osselets/audio/img/start_screenshot_2.webp"
-             alt="Aperçu — Écrire avec les os" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/alphabet.webp" alt="Six lettres repérées sur la première face de l’astragale en 3D."/>
         <div role="group" class="game-root" id="root-l2" tabindex="0" aria-label="Jeu Écrire avec les os"></div>
       </div>
     </section>
 
     <!-- Jeu 3 : Rouler les os -->
     <section class="game-card" id="osselets-l3-card">
+      <div class="game-copy">
       <h2>Lancer les os</h2>
-      <p class="muted">Lance 4 astragales (faces {1,3,4,6}). Mode Jeu (score) ou Oracle (lecture symbolique).</p>
+      <p class="muted">Lance quatre astragales. Chaque face vaut 1, 3, 4 ou 6 points. Observe leur position avant de découvrir ton total.</p>
       <div class="row" style="gap:8px;margin-bottom:8px">
         <button id="btn-start-l3" class="btn">Lancer</button>
       </div>
+      </div>
       <div class="game-wrap" id="wrap-l3">
         <img loading="lazy" class="game-cover" id="cover-l3"
-             src="/assets/games/osselets/audio/img/start_screenshot_3.webp"
-             alt="Aperçu — Rouler les os" onerror="this.remove()"/>
+             src="/assets/games/osselets/art/tali.webp" alt="Les quatre astragales sur le plateau de lancer."/>
         <div role="group" class="game-root" id="root-l3" tabindex="0" aria-label="Jeu Rouler les os"></div>
       </div>
     </section>
@@ -171,8 +186,8 @@
   </footer>
 
   <!-- Données -->
-  <script src="/portfolio-data.js?v=20261220_1"></script>
-  <script src="/portfolio.js?v=20261220_1" defer></script>
-  <script defer src="/portfolio-games.js?v=20261220_1"></script>
+  <script src="/portfolio-data.js?v=20261220_art4"></script>
+  <script src="/portfolio.js?v=20261220_art4" defer></script>
+  <script defer src="/portfolio-games.js?v=20261220_art4"></script>
 </body>
 </html>
