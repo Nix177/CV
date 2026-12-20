@@ -1,4 +1,4 @@
-const LIVE_ENDPOINT = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained";
+const LIVE_ENDPOINT = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained";
 
 const LANGUAGE_NAMES = {
   fr: "français",
@@ -81,7 +81,7 @@ export class GeminiLiveClient {
   async connect(lang = "fr") {
     const transcriptionEnabled = this.transcriptionEnabled;
     if (
-      this.socket?.readyState === WebSocket.OPEN
+      !this.connectPromise && this.socket?.readyState === WebSocket.OPEN
       && this.language === lang
       && this.sessionTranscriptionEnabled === transcriptionEnabled
     ) return;
@@ -96,6 +96,8 @@ export class GeminiLiveClient {
     if (this.socket) this.close();
     this.language = lang;
     this.manualClose = false;
+    const attempt=Symbol();
+    this.attempt=attempt;
     this.onConnection?.("connecting");
 
     this.connectPromise = (async () => {
@@ -105,6 +107,7 @@ export class GeminiLiveClient {
         body: JSON.stringify({ lang })
       });
       const payload = await response.json().catch(() => ({}));
+      if(this.attempt!==attempt)throw new Error("Session cancelled");
       if (!response.ok || !payload?.token) {
         throw new Error(payload?.error || `Gemini Live token error (${response.status})`);
       }
@@ -120,6 +123,7 @@ export class GeminiLiveClient {
       this.sessionTranscriptionEnabled = transcriptionEnabled;
 
       socket.addEventListener("open", () => {
+        if(socket!==this.socket)return;
         const setup = {
             model: normalizeModel(payload.model),
             generationConfig: {
@@ -178,13 +182,17 @@ export class GeminiLiveClient {
         socket.send(JSON.stringify({ setup }));
       });
 
-      socket.addEventListener("message", (event) => this.handleMessage(event));
+      socket.addEventListener("message", (event) => { if(socket===this.socket) void this.handleMessage(event,socket); });
       socket.addEventListener("error", () => {
+        if(socket!==this.socket)return;
         const error = new Error("Gemini Live WebSocket error");
         this.rejectSetup?.(error);
         this.onError?.(error);
       });
       socket.addEventListener("close", (event) => {
+        if(socket!==this.socket)return;
+        this.rejectSetup?.(new Error("Gemini Live closed during setup ("+event.code+")"));
+        this.socket=null;
         this.resolveSetup = null;
         this.rejectSetup = null;
         if (!this.manualClose && event.code !== 1000) {
@@ -193,10 +201,14 @@ export class GeminiLiveClient {
         this.onConnection?.("closed");
       });
 
-      const timeout = setTimeout(() => this.rejectSetup?.(new Error("Gemini Live setup timed out")), 12000);
+      const timeout = setTimeout(() => { if(socket===this.socket)this.rejectSetup?.(new Error("Gemini Live setup timed out")); }, 12000);
       try {
         await this.setupPromise;
+        if(socket!==this.socket)throw new Error("Session closed");
         this.onConnection?.("connected");
+      } catch(error){
+        if(this.socket===socket && socket.readyState<WebSocket.CLOSING)socket.close();
+        throw error;
       } finally {
         clearTimeout(timeout);
       }
@@ -205,7 +217,7 @@ export class GeminiLiveClient {
     try {
       await this.connectPromise;
     } finally {
-      this.connectPromise = null;
+      if(this.attempt===attempt)this.connectPromise = null;
     }
   }
 
@@ -253,9 +265,10 @@ export class GeminiLiveClient {
     this.socket.send(JSON.stringify(payload));
   }
 
-  async handleMessage(event) {
+  async handleMessage(event,socket=this.socket) {
     try {
       const raw = typeof event.data === "string" ? event.data : await event.data.text();
+      if(socket!==this.socket)return;
       const message = JSON.parse(raw);
 
       if (message.setupComplete) {
@@ -358,14 +371,17 @@ export class GeminiLiveClient {
   }
 
   close() {
+    this.attempt=null;
     this.manualClose = true;
     this.rejectSetup?.(new Error("Gemini Live session closed"));
     if (this.socket && this.socket.readyState < WebSocket.CLOSING) this.socket.close(1000, "Client closed");
-    this.socket = null;
-    this.connectPromise = null;
-    this.setupPromise = null;
-    this.resolveSetup = null;
-    this.rejectSetup = null;
-    this.sessionTranscriptionEnabled = null;
+    const wasConnected=!!this.socket;
+    this.socket=null;
+    this.connectPromise=null;
+    this.setupPromise=null;
+    this.resolveSetup=null;
+    this.rejectSetup=null;
+    this.sessionTranscriptionEnabled=null;
+    if(wasConnected)this.onConnection?.("closed");
   }
 }

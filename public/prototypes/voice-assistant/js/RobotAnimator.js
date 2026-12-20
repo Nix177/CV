@@ -303,6 +303,7 @@ export class RobotAnimator {
     this.audioLevel = 0;
     this.audioSpectrum = new Float32Array(this.parts.mouthWaveX?.length || 0);
     this.speechEnergy = 0;
+    this.mouthEnergy=0;
     this.stateStarted = 0;
     this.accent = 0;
     this.lastAccent = -1;
@@ -529,6 +530,8 @@ export class RobotAnimator {
     const targetSpeechEnergy = this.state === "speaking"
       ? smoothstep(0.018, 0.34, this.audioLevel)
       : 0;
+    // Les syllabes demandent une réponse plus rapide que les gestes du corps.
+    this.updateArticulation(targetSpeechEnergy,delta);
     const energyRate = targetSpeechEnergy > this.speechEnergy ? 12 : 3.6;
     this.speechEnergy = lerp(
       this.speechEnergy,
@@ -843,7 +846,7 @@ export class RobotAnimator {
 
     this.materials.setStatusColor(statusColor, eyeIntensity * this.tuning.eyeBrightness);
     this.materials.chestGlow.emissiveIntensity = chestIntensity * this.tuning.eyeBrightness;
-    this.updateMouthWave(elapsed, transition);
+    this.updateMouthWave(elapsed, 1-Math.exp(-Math.min(delta,0.1)*30));
     this.updateBlink(elapsed, motion);
   }
 
@@ -865,6 +868,12 @@ export class RobotAnimator {
     }
   }
 
+  updateArticulation(energy,dt) {
+    const rate=energy>this.mouthEnergy?38:19;
+    this.mouthEnergy=lerp(this.mouthEnergy,energy,1-Math.exp(-clamp(dt,0,0.1)*rate));
+    if(this.mouthEnergy<0.003)this.mouthEnergy=0;
+  }
+
   updateMouthWave(elapsed, transition) {
     const segments = this.parts.mouthWaveSegments || [];
     const xValues = this.parts.mouthWaveX || [];
@@ -873,8 +882,8 @@ export class RobotAnimator {
     let amplitude = 0;
     let glow = 0.42;
     if (this.state === "speaking") {
-      amplitude = this.profile.mouthAmplitude * this.speechEnergy * this.tuning.mouthGain * (this.reducedMotion?0.3:1);
-      glow = 0.55 + this.speechEnergy * 1.65;
+      amplitude = this.profile.mouthAmplitude * this.mouthEnergy * this.tuning.mouthGain * (this.reducedMotion?0.3:1);
+      glow = 0.55 + this.mouthEnergy * 1.65;
     }
 
     for (let index = 0; index < xValues.length; index += 1) {
@@ -882,7 +891,7 @@ export class RobotAnimator {
       const envelope = Math.sin(normalized * Math.PI);
       let target = 0;
       if (this.state === "speaking") {
-        const spectrum = this.audioSpectrum[index] || 0;
+        const spectrum = ((this.audioSpectrum[index-1]||0)+2*(this.audioSpectrum[index]||0)+(this.audioSpectrum[index+1]||0))/4;
         const spectralShape = 0.28 + spectrum * 0.92;
         const primary = Math.sin(elapsed * 12 + index * 0.88);
         const secondary = Math.sin(elapsed * 3.1 - index * 1.31) * 0.22;
@@ -936,7 +945,7 @@ export class RobotAnimator {
 
     if (this.blinkStartedAt >= 0) {
       const progress = (elapsed - this.blinkStartedAt) / 0.16;
-      const amount = progress < 0.5 ? progress * 2 : (1 - progress) * 2;
+      const amount = progress < .36 ? smoothstep(0,.36,progress) : 1-smoothstep(.36,1,progress);
       this.setBlinkAmount(clamp(amount, 0, 1));
       if (progress >= 1) this.blinkStartedAt = -1;
     } else {

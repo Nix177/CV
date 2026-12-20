@@ -1,7 +1,7 @@
 import { allowAI } from "../lib/guard.js";
-const DEFAULT_LIVE_MODEL = "gemini-3.1-flash-live-preview";
+const DEFAULT_LIVE_MODEL = "gemini-live-1";
 const DEFAULT_LIVE_VOICE = "Sadaltager";
-const TOKEN_ENDPOINT = "https://generativelanguage.googleapis.com/v1alpha/auth_tokens";
+const TOKEN_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/auth_tokens";
 function envTrim(name) {
   return String(process.env[name] || "").trim();
 }
@@ -17,6 +17,7 @@ export default async function handler(req, res) {
     });
   }
 
+  res.setHeader("Cache-Control","private, no-store");
   const model = envTrim("GEMINI_LIVE_MODEL") || DEFAULT_LIVE_MODEL;
   const voice = envTrim("GEMINI_LIVE_VOICE") || DEFAULT_LIVE_VOICE;
   const now = Date.now();
@@ -24,10 +25,10 @@ export default async function handler(req, res) {
   const newSessionExpireTime = new Date(now + 60 * 1000).toISOString();
 
   try {
-    const response = await fetch(`${TOKEN_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
+    const response = await fetch(TOKEN_ENDPOINT, {
       method: "POST",
       signal: AbortSignal.timeout(12000),
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
         uses: 1,
         expireTime,
